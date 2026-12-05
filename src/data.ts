@@ -16,49 +16,74 @@ export const profile = {
 
 export const skills = [
   ['JavaScript', 'TypeScript', 'Python', 'Java', 'C / C++'],
-  ['React.js', 'Next.js', 'HTML5', 'CSS3', 'Tailwind CSS'],
+  ['React.js', 'Next.js', 'TanStack Start', 'HTML5', 'CSS3', 'Tailwind CSS'],
   ['Node.js', 'MongoDB', 'PostgreSQL', 'Prisma ORM', 'API Development'],
-  ['React Native', 'AI Integration', 'Gemini API', 'OpenAI API'],
-  ['Git', 'GitHub', 'Vercel', 'VS Code'],
+  ['React Native', 'AI Agents', 'MCP Servers', 'AI Integration', 'Gemini API', 'OpenAI API'],
+  ['Git', 'GitHub', 'Docker', 'Cloudflare Workers', 'Vercel', 'VS Code'],
 ]
 
-export const projects = [
+export type Project = {
+  title: string
+  featured: boolean
+  stack: string[]
+  demo: string
+  code?: string
+  logo?: string
+  accent: string
+  kind: 'proof' | 'ring' | 'wave' | 'plan'
+}
+
+export const projects: Project[] = [
+  {
+    title: 'Daliil',
+    featured: true,
+    stack: ['TanStack Start', 'React 19', 'TypeScript', 'Python', 'Pyodide', 'Cloudflare Workers'],
+    demo: 'https://daliil.mahmet5ahmet55.workers.dev/',
+    // no source link: the repository is private
+    logo: '/images/daliil.webp',
+    accent: '#f2a93b',
+    kind: 'proof',
+  },
   {
     title: 'Savor',
     featured: true,
     stack: ['Next.js 15', 'Google Gemini AI', 'PostgreSQL', 'Clerk Auth', 'React Query', 'Zustand'],
     demo: 'https://savor-app.vercel.app/',
-    code: 'https://github.com/saiid799/savor-app',
-    hue: 150,
+    code: 'https://github.com/saiid799/Savor_App',
+    accent: '#d6ff3d',
     kind: 'ring',
   },
   {
     title: 'Speech Spark',
     featured: true,
-    stack: ['Next.js', 'React', 'AI APIs', 'Speech Recognition', 'Web Speech API'],
+    stack: ['Next.js', 'React', 'Google Gemini AI', 'MongoDB', 'Prisma', 'Web Speech API'],
     demo: 'https://speech-spark.vercel.app/',
-    code: 'https://github.com/saiid799/speech-spark',
-    hue: 265,
+    code: 'https://github.com/saiid799/SpeechSpark',
+    accent: '#a597ff',
     kind: 'wave',
   },
   {
     title: 'BodyFlow Planner',
     featured: true,
-    stack: ['Next.js', 'AI Analytics', 'Data Visualization'],
+    stack: ['Next.js', 'React', 'Google Gemini AI', 'React-PDF'],
     demo: 'https://bodyflow-planner.vercel.app/',
-    code: 'https://github.com/saiid799/bodyflow-planner',
-    hue: 20,
-    kind: 'bars',
-  },
-  {
-    title: 'Mini Mind',
-    featured: false,
-    stack: ['Next.js', 'Gemini API', 'Local Storage'],
-    demo: 'https://mini-mind.vercel.app/',
-    code: 'https://github.com/saiid799/mini-mind',
-    hue: 200,
-    kind: 'chat',
+    code: 'https://github.com/saiid799/BodyFlow-Planner',
+    accent: '#7c9cff',
+    kind: 'plan',
   },
 ]
 
-export const techMarquee = ['React', 'Next.js', 'TypeScript', 'Node.js', 'AI / ML', 'PostgreSQL', 'Tailwind', 'React Native']
+/** The four focus areas, in the order of t.focus.items. */
+export const focusAreas = [
+  { accent: '#d9ff43', tags: ['AI Agents', 'MCP', 'LLM APIs', 'Verification'], link: 'https://github.com/saiid799/mcp-verdict' },
+  { accent: '#f2a93b', tags: ['Reconciliation', 'Ledgers', 'EVC Plus · Zaad', 'Audit trail'], link: 'https://daliil.mahmet5ahmet55.workers.dev/' },
+  { accent: '#7de3ff', tags: ['Python', 'PostgreSQL', 'Pipelines', 'Benchmarks'], link: 'https://github.com/saiid799/mcp-vulnbench' },
+  { accent: '#a597ff', tags: ['React', 'Next.js', 'TypeScript', 'Node.js'], link: '#work' },
+]
+
+/** Facts with a source: Daliil's README, mcp-vulnbench's README, the languages above. */
+export const facts = [
+  { value: '685', link: 'https://github.com/saiid799/mcp-vulnbench' },
+  { value: '500', link: 'https://daliil.mahmet5ahmet55.workers.dev/' },
+  { value: '4', link: '#contact' },
+]

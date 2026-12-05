@@ -32,14 +32,19 @@ function LangSwitch({ className = '' }: { className?: string }) {
 }
 
 export function Nav({ show }: { show: boolean }) {
-  const { t } = useI18n()
+  const { t, dir } = useI18n()
+  const origin = dir === 'rtl' ? '10% 5%' : '90% 5%'
   const { scrollY } = useScroll()
   const [hidden, setHidden] = useState(false)
   const [last, setLast] = useState(0)
   const [open, setOpen] = useState(false)
-  useMotionValueEvent(scrollY, 'change', (y) => {
+  const [scrolled, setScrolled] = useState(false)
+  useMotionValueEvent(scrollY, 'change', (v) => {
+    const y = Math.max(0, v) // iOS rubber-banding reports negative values
+    if (Math.abs(y - last) < 8 && y > 24) return // ignore jitter so the bar doesn't flicker
     setHidden(y > last && y > 200)
     setLast(y)
+    setScrolled(y > 24)
   })
 
   useEffect(() => {
@@ -51,6 +56,7 @@ export function Nav({ show }: { show: boolean }) {
 
   const links: [string, string][] = [
     [t.nav.about, '#about'],
+    [t.nav.focus, '#focus'],
     [t.nav.skills, '#skills'],
     [t.nav.work, '#work'],
     [t.nav.journey, '#journey'],
@@ -60,18 +66,20 @@ export function Nav({ show }: { show: boolean }) {
   return (
     <>
       <m.header
-        className="fixed inset-x-0 top-0 z-[70] flex items-center justify-between gap-3 px-4 py-3 mix-blend-difference sm:px-10 sm:py-4"
+        className={`fixed inset-x-0 top-0 z-[70] flex items-center justify-between gap-3 border-b px-4 py-3 transition-colors duration-300 sm:px-10 sm:py-4 ${
+          scrolled && !open ? 'border-white/10 bg-ink/75 backdrop-blur-md' : 'border-transparent'
+        }`}
         initial={{ y: -80, opacity: 0 }}
         animate={show ? { y: hidden && !open ? -90 : 0, opacity: 1 } : {}}
         transition={{ duration: 0.6, ease }}
       >
-        <a href="#top" onClick={() => setOpen(false)} className="font-serif text-2xl italic text-white no-underline" dir="ltr">
+        <a href="#top" onClick={() => setOpen(false)} className="display text-2xl text-white no-underline" dir="ltr">
           Ali<span className="text-acid">.</span>
         </a>
 
-        <nav className="hidden gap-6 lg:flex xl:gap-8">
+        <nav className="hidden gap-4 lg:flex xl:gap-7">
           {links.map(([l, h]) => (
-            <a key={h} href={h} className="group relative font-mono text-xs uppercase tracking-[0.18em] text-white no-underline">
+            <a key={h} href={h} className="group relative font-mono text-[11px] uppercase tracking-[0.1em] text-white no-underline xl:text-xs xl:tracking-[0.18em]">
               {l}
               <span className="absolute -bottom-1 left-0 h-px w-full origin-right scale-x-0 bg-acid transition-transform duration-500 group-hover:origin-left group-hover:scale-x-100" />
             </a>
@@ -83,7 +91,7 @@ export function Nav({ show }: { show: boolean }) {
           <Magnetic strength={0.25}>
             <a
               href="#contact"
-              className="hidden rounded-full border border-white/60 px-4 py-2 font-mono text-xs uppercase tracking-[0.18em] text-white no-underline transition hover:bg-white hover:text-black md:inline-block"
+              className="hidden rounded-full border border-white/60 px-4 py-2 font-mono text-xs uppercase tracking-[0.18em] text-white no-underline transition hover:bg-white hover:text-black md:inline-block lg:hidden xl:inline-block"
             >
               {t.nav.talk}
             </a>
@@ -104,10 +112,10 @@ export function Nav({ show }: { show: boolean }) {
       <AnimatePresence>
         {open && (
           <m.div
-            className="fixed inset-0 z-[65] flex flex-col justify-between bg-ink px-5 pb-8 pt-24 lg:hidden"
-            initial={{ clipPath: 'circle(0% at 90% 5%)' }}
-            animate={{ clipPath: 'circle(150% at 90% 5%)' }}
-            exit={{ clipPath: 'circle(0% at 90% 5%)' }}
+            className="fixed inset-0 z-[65] flex flex-col justify-between gap-6 overflow-y-auto overscroll-contain bg-ink px-5 pb-[max(2rem,env(safe-area-inset-bottom))] pt-24 lg:hidden"
+            initial={{ clipPath: `circle(0% at ${origin})` }}
+            animate={{ clipPath: `circle(150% at ${origin})` }}
+            exit={{ clipPath: `circle(0% at ${origin})` }}
             transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
           >
             <nav className="flex flex-col">
@@ -116,7 +124,7 @@ export function Nav({ show }: { show: boolean }) {
                   key={h}
                   href={h}
                   onClick={() => setOpen(false)}
-                  className="flex items-baseline gap-4 border-b border-white/10 py-3 font-serif text-[clamp(2.4rem,11vw,4.5rem)] leading-tight text-paper no-underline"
+                  className="flex items-baseline gap-4 display border-b border-white/10 py-2.5 text-[clamp(1.5rem,min(9vw,5.4vh),4rem)] leading-tight text-paper no-underline"
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, ease, delay: 0.25 + i * 0.07 }}

@@ -3,7 +3,7 @@ import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
 import { TanStackDevtools } from '@tanstack/react-devtools'
 
 import { LangProvider } from '../i18n'
-import { PerfProvider } from '../perf'
+import { bootScript, PerfProvider } from '../perf'
 import appCss from '../styles.css?url'
 
 export const Route = createRootRoute({
@@ -22,19 +22,25 @@ export const Route = createRootRoute({
       },
       {
         name: 'theme-color',
-        content: '#07070a',
+        content: '#05071a',
       },
       {
         title: 'Ali Mahmoud Ali — Full-Stack & AI Developer',
       },
+      { property: 'og:type', content: 'website' },
+      { property: 'og:title', content: 'Ali Mahmoud Ali — Full-Stack & AI Developer' },
+      { property: 'og:description', content: 'Web apps that feel instant. Next.js · React · Node.js · AI.' },
+      { property: 'og:image', content: '/images/og.jpg' },
+      { name: 'twitter:card', content: 'summary_large_image' },
     ],
     links: [
+      { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
       { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
       { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossOrigin: 'anonymous' },
-      { rel: 'preload', as: 'image', href: '/images/profile.webp', type: 'image/webp' },
+      { rel: 'preload', as: 'image', href: '/images/portrait.webp', type: 'image/webp' },
       {
         rel: 'stylesheet',
-        href: 'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap',
+        href: 'https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap',
       },
       {
         rel: 'stylesheet',
@@ -49,6 +55,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
         <HeadContent />
       </head>
       <body>

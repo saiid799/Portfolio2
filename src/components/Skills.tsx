@@ -9,9 +9,9 @@ export function Skills() {
     <section id="skills" className="section-pad relative py-16 sm:py-24 lg:py-40">
       <Reveal>
         <p className="eyebrow mb-5 sm:mb-6">{t.skills.eyebrow}</p>
-        <h2 className="mb-12 max-w-4xl font-serif text-[clamp(2.1rem,6vw,6rem)] leading-[1] sm:mb-20">
+        <h2 className="mb-12 display max-w-4xl text-[clamp(2.1rem,5.4vw,5.4rem)] leading-[1.02] sm:mb-20">
           {t.skills.a}
-          <span className="italic text-acid">{t.skills.b}</span>
+          <span className="accent">{t.skills.b}</span>
           {t.skills.c}
         </h2>
       </Reveal>
@@ -28,7 +28,7 @@ export function Skills() {
           >
             <div className="flex items-baseline gap-4">
               <span className="font-mono text-xs text-acid" dir="ltr">0{gi + 1}</span>
-              <h3 className="font-serif text-3xl transition-transform duration-500 group-hover:translate-x-3 rtl:group-hover:-translate-x-3 sm:text-4xl">
+              <h3 className="display text-2xl transition-transform duration-500 group-hover:translate-x-3 rtl:group-hover:-translate-x-3 sm:text-3xl">
                 {t.skills.groups[gi]}
               </h3>
             </div>
@@ -41,7 +41,7 @@ export function Skills() {
                     show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.7, ease } },
                   }}
                   whileHover={{ y: -6, rotate: -2 }}
-                  className="rounded-full border border-white/15 bg-white/[0.03] px-4 py-2 text-sm transition-colors hover:border-acid hover:bg-acid hover:text-black sm:px-5 sm:py-2.5 sm:text-base"
+                  className="rounded-full border border-white/15 bg-white/[0.07] px-4 py-2 text-sm transition-colors hover:border-acid hover:bg-acid hover:text-black sm:px-5 sm:py-2.5 sm:text-base"
                 >
                   {s}
                 </m.span>

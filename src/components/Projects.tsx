@@ -2,21 +2,82 @@ import { m, useMotionTemplate, useMotionValue, useScroll, useSpring, useTransfor
 import { useEffect, useRef, useState } from 'react'
 import { useInView } from 'motion/react'
 import { usePerf } from '../perf'
-import { projects } from '../data'
+import { projects, type Project } from '../data'
 import { useI18n } from '../i18n'
 import { Reveal } from './fx'
 
-type P = (typeof projects)[number]
+type P = Project
+
+/* ───────── Daliil: a payment meets its invoice, an arc draws, the proof appears ─────────
+   Illustrative records (the app itself ships with made-up demo data). */
+function Proof({ logo, accent }: { logo: string; accent: string }) {
+  const once = { once: true, amount: 0.5 } as const
+  const out = [0.23, 1, 0.32, 1] as const
+  const records = [
+    { tag: 'bank.csv', name: 'NUUR LOGISTICS', value: '1,250.00 USD' },
+    { tag: 'INV-2026-0168', name: 'Nuur Logistics', value: '1,250.00 USD' },
+  ]
+  return (
+    <div className="relative flex w-[88%] max-w-sm flex-col items-center gap-3 py-5">
+      <img src={logo} alt="Daliil" width={380} height={143} loading="lazy" className="mb-1 h-9 w-auto sm:h-11" />
+      {records.map((r, i) => (
+        <div key={r.tag} className="contents">
+          {i === 1 && (
+            <m.span
+              className="-my-1 flex h-9 w-9 items-center justify-center rounded-full text-lg font-bold text-black"
+              style={{ background: accent }}
+              initial={{ opacity: 0, scale: 0.6 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={once}
+              transition={{ duration: 0.45, delay: 0.85, ease: out }}
+            >
+              =
+            </m.span>
+          )}
+          <m.div
+            className="w-full rounded-xl border border-white/15 bg-white/[0.06] px-4 py-2.5"
+            initial={{ opacity: 0, y: i ? 18 : -18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={once}
+            transition={{ duration: 0.7, delay: 0.15 + i * 0.2, ease: out }}
+          >
+            <div className="font-mono text-[10px] text-mute">{r.tag}</div>
+            <div className="mt-1 flex items-center justify-between gap-3 text-[13px]">
+              <span className="truncate font-semibold">{r.name}</span>
+              <span className="shrink-0 font-mono">{r.value}</span>
+            </div>
+          </m.div>
+        </div>
+      ))}
+      <div className="mt-1 flex flex-wrap justify-center gap-2">
+        {['Same amount', 'Same name', 'Invoice no.'].map((label, i) => (
+          <m.span
+            key={label}
+            className="flex items-center gap-1.5 rounded-full border border-[#2ea99a]/50 bg-[#2ea99a]/15 px-3 py-1 font-mono text-[10px] uppercase tracking-wider"
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={once}
+            transition={{ duration: 0.45, delay: 1.1 + i * 0.12, ease: out }}
+          >
+            <span className="text-[#4fd6c4]">✓</span>
+            {label}
+          </m.span>
+        ))}
+      </div>
+    </div>
+  )
+}
 
 /* ───────── Built-in animated visual per project ───────── */
 function Visual({ p }: { p: P }) {
-  const { lite } = usePerf()
+  const { t } = useI18n()
+  const { weak } = usePerf()
   const box = useRef<HTMLDivElement>(null)
   // infinite loops only run while the card is on screen (and never in lite mode)
   const onScreen = useInView(box, { margin: '100px' })
-  const run = onScreen && !lite
-  const c = `hsl(${p.hue} 90% 62%)`
-  const soft = `hsl(${p.hue} 90% 62% / 0.18)`
+  const run = onScreen && !weak
+  const c = p.accent
+  const soft = `${p.accent}2e`
   const loop = { repeat: run ? Infinity : 0, ease: 'easeInOut' as const }
 
   return (
@@ -46,7 +107,7 @@ function Visual({ p }: { p: P }) {
             />
           </svg>
           <div className="absolute top-[2.6rem] text-center sm:top-[3.3rem]">
-            <div className="font-serif text-4xl sm:text-5xl">1,840</div>
+            <div className="display text-3xl sm:text-4xl">1,840</div>
             <div className="font-mono text-[10px] uppercase tracking-widest text-mute">kcal</div>
           </div>
           <div className="flex gap-2">
@@ -92,54 +153,38 @@ function Visual({ p }: { p: P }) {
         </div>
       )}
 
-      {p.kind === 'bars' && (
-        <div className="relative flex flex-col items-center gap-4">
-          <div className="flex h-32 items-end gap-2 sm:h-40 sm:gap-3">
-            {[40, 62, 48, 80, 66, 94, 76].map((h, i) => (
-              <m.span
-                key={i}
-                className="w-5 origin-bottom rounded-t-md sm:w-6"
-                style={{ height: `${h}%`, background: `linear-gradient(to top, ${soft}, ${c})` }}
-                initial={{ scaleY: 0 }}
-                whileInView={{ scaleY: 1 }}
-                viewport={{ once: false, amount: 0.6 }}
-                transition={{ duration: 0.9, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
-              />
-            ))}
-          </div>
-          <div className="flex gap-2 font-mono text-[10px] uppercase tracking-widest text-mute sm:gap-3">
-            {['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((d, i) => (
-              <span key={i} className="w-5 text-center sm:w-6">{d}</span>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {p.kind === 'chat' && (
-        <div className="relative flex w-[82%] max-w-xs flex-col gap-3">
-          {[
-            { me: true, t: 'Why is the sky blue?' },
-            { me: false, t: 'Sunlight bounces off tiny air bits — blue bounces the most! 🌤️' },
-            { me: true, t: 'Cool! Tell me more' },
-          ].map((msg, i) => (
+      {p.kind === 'plan' && (
+        <div className="relative flex w-[80%] max-w-xs flex-col gap-2.5 py-5">
+          {[1, 2, 3, 4].map((day, i) => (
             <m.div
-              key={i}
-              className={`rounded-2xl px-4 py-2.5 text-sm ${msg.me ? 'self-end rounded-br-sm text-black' : 'self-start rounded-bl-sm border border-white/15 bg-white/5'}`}
-              style={msg.me ? { background: c } : undefined}
-              initial={{ opacity: 0, y: 16, scale: 0.9 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: false, amount: 0.6 }}
-              transition={{ duration: 0.6, delay: 0.3 + i * 0.5, ease: [0.16, 1, 0.3, 1] }}
+              key={day}
+              className="flex items-center gap-3 rounded-xl border border-white/15 bg-white/[0.06] px-4 py-2.5"
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.6 }}
+              transition={{ duration: 0.5, delay: i * 0.09, ease: [0.23, 1, 0.32, 1] }}
             >
-              {msg.t}
+              <span className="font-mono text-[11px] text-mute">Day {day}</span>
+              <span className="h-1.5 flex-1 rounded-full" style={{ background: `linear-gradient(90deg, ${c}, ${soft})`, maxWidth: `${[82, 64, 90, 52][i]}%` }} />
             </m.div>
           ))}
+          <span className="self-center rounded-full px-4 py-1 font-mono text-[11px] font-bold text-black" style={{ background: c }}>
+            PDF ↓
+          </span>
         </div>
       )}
 
-      <span aria-hidden className="pointer-events-none absolute -bottom-10 -right-2 font-serif text-[10rem] italic leading-none opacity-[0.08] sm:text-[12rem]">
-        {p.title[0]}
+      {p.kind === 'proof' && <Proof logo={p.logo!} accent={c} />}
+
+      <span className="absolute bottom-2 start-3 font-mono text-[9px] uppercase tracking-wider text-mute" dir="auto">
+        {t.work.illustration}
       </span>
+
+      {p.kind !== 'proof' && (
+        <span aria-hidden className="pointer-events-none absolute -bottom-10 -right-2 font-serif text-[10rem] italic leading-none opacity-[0.08] sm:text-[12rem]">
+          {p.title[0]}
+        </span>
+      )}
     </div>
   )
 }
@@ -196,10 +241,18 @@ function Card({ p, i, total }: { p: P; i: number; total: number }) {
     ry.set(0)
   }
 
-  const accent = `hsl(${p.hue} 90% 70%)`
+  const accent = p.accent
 
   return (
-    <div ref={wrap} className="mb-6 lg:sticky lg:mb-0" style={{ top: lg ? `${6 + i * 2.2}vh` : undefined, perspective: 1600 }}>
+    <m.div
+      ref={wrap}
+      className="mb-6 lg:sticky lg:mb-0"
+      style={{ top: lg ? `${6 + i * 2.2}vh` : undefined, perspective: 1600 }}
+      initial={{ opacity: 0, y: 56 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.08 }}
+      transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+    >
       <m.div
         ref={card}
         onPointerMove={onMove}
@@ -209,7 +262,7 @@ function Card({ p, i, total }: { p: P; i: number; total: number }) {
           rotateX: rx,
           rotateY: ry,
           transformOrigin: 'top center',
-          background: `linear-gradient(135deg, hsl(${p.hue} 55% 11%), #0b0b10 70%)`,
+          background: `radial-gradient(90% 90% at 100% 110%, ${p.accent}30, transparent 65%), linear-gradient(135deg, #0e1648, #070a16 75%)`,
         }}
         className="relative grid overflow-hidden rounded-[1.5rem] border border-white/10 sm:rounded-[2rem] lg:mb-[10vh] lg:min-h-[68vh] lg:grid-cols-[1.05fr_1fr]"
       >
@@ -228,13 +281,14 @@ function Card({ p, i, total }: { p: P; i: number; total: number }) {
               </span>
               {p.featured && <span className="rounded-full border border-white/20 px-3 py-1 text-paper/70">{t.work.featured}</span>}
             </div>
-            <h3 className="font-serif text-[clamp(2.5rem,5.5vw,5.5rem)] leading-[0.95]" dir="ltr" style={{ textAlign: 'start' }}>
+            <h3 className="display text-[clamp(2.3rem,4.8vw,4.8rem)] leading-[0.98]" dir="ltr" style={{ textAlign: 'start' }}>
               {p.title}
             </h3>
             <p className="mt-2 font-serif text-xl italic sm:text-2xl" style={{ color: accent }}>
               {info.subtitle}
             </p>
-            <p className="mt-5 max-w-md text-[15px] leading-relaxed text-paper/75 sm:mt-6 sm:text-base">{info.description}</p>
+            <p className="mt-5 max-w-md text-lg font-medium leading-snug text-paper sm:mt-6 sm:text-xl">{info.plain}</p>
+            <p className="mt-3 max-w-md text-sm leading-relaxed text-paper/70">{info.description}</p>
             <div className="mt-5 flex flex-wrap gap-2 sm:mt-6" dir="ltr">
               {p.stack.map((s) => (
                 <span key={s} className="rounded-full border border-white/15 px-3 py-1 font-mono text-[11px] text-paper/70">
@@ -255,14 +309,16 @@ function Card({ p, i, total }: { p: P; i: number; total: number }) {
             >
               {t.work.live}
             </a>
-            <a
-              href={p.code}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-full border border-white/25 px-6 py-3 text-sm font-medium text-paper no-underline transition hover:border-acid hover:text-acid"
-            >
-              {t.work.code}
-            </a>
+            {p.code && (
+              <a
+                href={p.code}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full border border-white/25 px-6 py-3 text-sm font-medium text-paper no-underline transition hover:border-acid hover:text-acid"
+              >
+                {t.work.code}
+              </a>
+            )}
           </div>
         </div>
 
@@ -270,7 +326,7 @@ function Card({ p, i, total }: { p: P; i: number; total: number }) {
           <Visual p={p} />
         </div>
       </m.div>
-    </div>
+    </m.div>
   )
 }
 
@@ -280,9 +336,9 @@ export function Projects() {
     <section id="work" className="section-pad relative py-16 sm:py-24 lg:py-40">
       <Reveal>
         <p className="eyebrow mb-5 sm:mb-6">{t.work.eyebrow}</p>
-        <h2 className="mb-12 max-w-4xl font-serif text-[clamp(2.1rem,6vw,6rem)] leading-[1] sm:mb-20">
+        <h2 className="mb-12 display max-w-5xl text-[clamp(2.1rem,5.4vw,5.4rem)] leading-[1.02] sm:mb-20">
           {t.work.a}
-          <span className="italic text-acid">{t.work.b}</span>
+          <span className="accent">{t.work.b}</span>
         </h2>
       </Reveal>
       {projects.map((p, i) => (

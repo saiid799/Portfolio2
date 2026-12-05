@@ -28,43 +28,50 @@ export function Preloader({ onDone }: { onDone: () => void }) {
       seen = sessionStorage.getItem('seen') === '1'
       sessionStorage.setItem('seen', '1')
     } catch {}
+    const duration = seen ? 0.25 : hintedLite() ? 0.6 : 1.2
+    let done = false
+    const finish = () => {
+      if (done) return
+      done = true
+      setN(100)
+      setGone(true)
+      document.documentElement.style.overflow = ''
+      if (!window.location.hash) window.scrollTo(0, 0)
+      onDone()
+    }
     const c = animate(0, 100, {
-      duration: seen ? 0.3 : hintedLite() ? 0.7 : 1.5,
+      duration,
       ease: [0.65, 0, 0.35, 1],
       onUpdate: (v) => setN(Math.round(v)),
-      onComplete: () => {
-        setGone(true)
-        document.documentElement.style.overflow = ''
-        window.scrollTo(0, 0)
-        onDone()
-      },
+      onComplete: finish,
     })
+    // frames can stall (background tab, power saving): never leave the curtain down
+    const fallback = setTimeout(finish, duration * 1000 + 900)
     return () => {
       c.stop()
+      clearTimeout(fallback)
       document.documentElement.style.overflow = ''
     }
   }, [onDone])
 
   return (
-    <m.div
+    <div
       dir="ltr"
-      className="fixed inset-0 z-[100] flex items-end justify-between gap-4 bg-ink p-5 sm:p-12"
-      initial={{ y: 0 }}
-      animate={gone ? { y: '-100%' } : { y: 0 }}
-      transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}
-      style={{ pointerEvents: gone ? 'none' : 'auto' }}
+      className={`preloader fixed inset-0 z-[100] flex items-end justify-between gap-4 bg-ink p-5 transition-[transform,visibility] duration-[850ms] ease-[cubic-bezier(0.76,0,0.24,1)] sm:p-12 ${
+        gone ? 'pointer-events-none invisible -translate-y-full' : ''
+      }`}
     >
       <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-mute sm:text-xs">
         {t.name}
         <br />
         {t.preloader} — {new Date().getFullYear()}
       </div>
-      <div className="font-serif text-[26vw] leading-[0.8] text-paper sm:text-[16vw]">
+      <div className="display text-[22vw] leading-[0.8] text-paper sm:text-[13vw]">
         {String(n).padStart(2, '0')}
-        <span className="text-acid">%</span>
+        <span className="accent">%</span>
       </div>
-      <m.div className="absolute inset-x-0 bottom-0 h-1 origin-left bg-acid" style={{ scaleX: n / 100 }} />
-    </m.div>
+      <div className="absolute inset-x-0 bottom-0 h-1 origin-left bg-acid" style={{ transform: `scaleX(${n / 100})` }} />
+    </div>
   )
 }
 
@@ -118,7 +125,7 @@ export function Cursor() {
         animate={{
           width: label ? 88 : big ? 56 : 34,
           height: label ? 88 : big ? 56 : 34,
-          backgroundColor: label ? 'rgba(200,255,61,1)' : big ? 'rgba(200,255,61,0.15)' : 'rgba(200,255,61,0)',
+          backgroundColor: label ? 'rgba(217,255,67,1)' : big ? 'rgba(217,255,67,0.15)' : 'rgba(217,255,67,0)',
         }}
         transition={{ duration: 0.25, ease }}
       >
@@ -180,17 +187,30 @@ export function SplitLetters({
   className?: string
   start?: boolean
 }) {
-  const { lite } = usePerf()
-  if (lite) {
+  const perf = usePerf()
+  // frozen once the intro starts, so a late tier change never replays it
+  const mode = useRef(perf.lite)
+  if (!start) mode.current = perf.lite
+  if (mode.current) {
+    const words = text.split(' ')
     return (
-      <m.span
-        className={`inline-block ${className}`}
-        initial={{ opacity: 0, y: 16 }}
-        animate={start ? { opacity: 1, y: 0 } : undefined}
-        transition={{ duration: 0.6, ease, delay: Math.min(delay, 0.6) }}
-      >
-        {text}
-      </m.span>
+      <span className={className} aria-label={text}>
+        {words.map((w, i) => (
+          <span key={i} aria-hidden>
+            <span className="-my-[0.14em] inline-block overflow-hidden py-[0.14em] align-bottom">
+              <m.span
+                className="inline-block"
+                initial={{ y: '115%' }}
+                animate={start ? { y: '0%' } : undefined}
+                transition={{ duration: 0.85, ease, delay: delay * 0.7 + i * 0.08 }}
+              >
+                {w}
+              </m.span>
+            </span>
+            {i < words.length - 1 ? ' ' : ''}
+          </span>
+        ))}
+      </span>
     )
   }
   const byWord = ARABIC.test(text)
@@ -223,8 +243,8 @@ export function SplitLetters({
 
 /* ───────── Scroll-scrubbed word reveal ───────── */
 export function ScrubText({ text, className = '' }: { text: string; className?: string }) {
-  const { lite } = usePerf()
-  if (lite) return <p className={className}>{text}</p>
+  const { weak } = usePerf()
+  if (weak) return <p className={className}>{text}</p>
   return <ScrubTextFull text={text} className={className} />
 }
 function ScrubTextFull({ text, className = '' }: { text: string; className?: string }) {
@@ -302,7 +322,7 @@ export function Counter({ to, suffix = '' }: { to: number; suffix?: string }) {
 }
 
 /* ───────── Velocity-reactive marquee (always LTR so the loop works in RTL pages) ───────── */
-export function Marquee({ items, className = '' }: { items: string[]; className?: string }) {
+export function Marquee({ items, className = '', mark = 'text-acid' }: { items: string[]; className?: string; mark?: string }) {
   const { lite } = usePerf()
   const { scrollY } = useScroll()
   const velocity = useVelocity(scrollY)
@@ -311,11 +331,11 @@ export function Marquee({ items, className = '' }: { items: string[]; className?
   const row = [...items, ...items]
   return (
     <m.div dir="ltr" style={{ skewX: lite ? 0 : skew }} className={`overflow-hidden ${className}`}>
-      <div className="marquee-track flex w-max gap-8 whitespace-nowrap sm:gap-10">
+      <div className="marquee-track flex w-max gap-8 whitespace-nowrap pe-8 sm:gap-10 sm:pe-10">
         {row.map((t, i) => (
           <span key={i} className="flex items-center gap-8 sm:gap-10">
             {t}
-            <span className="text-acid">✦</span>
+            <span aria-hidden className={mark}>✦</span>
           </span>
         ))}
       </div>

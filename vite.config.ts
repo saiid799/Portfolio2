@@ -8,6 +8,8 @@ import tailwindcss from '@tailwindcss/vite'
 
 const config = defineConfig({
   resolve: { tsconfigPaths: true },
+  // keep older phones working (iOS 15+, Android WebViews from 2020 on)
+  build: { target: ['es2020', 'safari14', 'chrome87'], cssTarget: ['safari15', 'chrome99'] },
   plugins: [devtools(), tailwindcss(), tanstackStart(), viteReact()],
 })
 

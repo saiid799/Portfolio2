@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Daliil mark">
+  <!-- Daliil mark: two pillars ("ii") whose amber dots are joined = two records that match, with evidence -->
+  <rect width="96" height="96" rx="24" fill="#F6F1E7"/>
+  <path d="M35 29 Q48 15 61 29" fill="none" stroke="#F2A93B" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="35" cy="31" r="6.5" fill="#F2A93B"/>
+  <circle cx="61" cy="31" r="6.5" fill="#F2A93B"/>
+  <rect x="28" y="45" width="14" height="33" rx="7" fill="#16151D"/>
+  <rect x="54" y="45" width="14" height="33" rx="7" fill="#16151D"/>
+</svg>

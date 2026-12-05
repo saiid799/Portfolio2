@@ -1,84 +1,72 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 
 /**
- * Adaptive performance. "full" = all effects. "lite" = no grain / blur blobs / per-letter text
- * animation / parallax / tilt, shorter preloader. The tier is chosen by:
- *   1. a saved result from a previous visit (instant, no flash of jank),
- *   2. device hints: reduced-motion, data-saver, slow network, ≤4 GB RAM, ≤4 CPU cores,
- *   3. a live frame-rate probe during the first seconds — if the page can't hold ~40 fps it drops to lite
- *      (and remembers that for next time).
+ * Two independent signals:
+ *   lite — phones/small touch screens and modest hardware: no grain, backdrop blur, parallax,
+ *          tilt or per-letter text. Entrance and ambient animations (transform/opacity) stay.
+ *   weak — reduced-motion, data-saver, very low-end hardware or a measured low frame rate:
+ *          ambient loops stop too.
+ * `bootScript` applies both (plus the saved language) before first paint, so nothing jumps.
  */
-export type Tier = 'full' | 'lite'
+export const bootScript = `(function(){var d=document.documentElement;try{
+var n=navigator,c=n.connection||{},mq=function(q){return window.matchMedia(q).matches};
+var slow=false;try{slow=sessionStorage.getItem('weak')==='1'}catch(e){}
+var weak=slow||mq('(prefers-reduced-motion: reduce)')||!!c.saveData||/(^|-)2g$|3g/.test(c.effectiveType||'')||(n.deviceMemory||8)<=2||(n.hardwareConcurrency||8)<=2;
+var lite=weak||(mq('(pointer: coarse)')&&window.innerWidth<1024)||(n.deviceMemory||8)<=4||(n.hardwareConcurrency||8)<=4;
+d.setAttribute('data-perf',lite?'lite':'full');if(weak)d.setAttribute('data-weak','');
+var l=null;try{l=localStorage.getItem('lang')}catch(e){}
+var p=[].concat(n.languages||[],n.language||'');
+for(var i=0;!l&&i<p.length;i++){var b=String(p[i]).toLowerCase().split('-')[0];if(/^(en|ar|tr|so)$/.test(b))l=b}
+if(l==='ar'){d.lang='ar';d.dir='rtl'}
+}catch(e){}
+setTimeout(function(){if(!d.hasAttribute('data-ready'))d.classList.add('noanim')},9000)})()`
 
-type NetInfo = { saveData?: boolean; effectiveType?: string }
-
-export function hintedLite(): boolean {
-  if (typeof window === 'undefined') return false
-  // phones & small touch tablets: decorative effects (parallax, tilt, grain, blur) are desktop-oriented anyway
-  if (window.matchMedia('(pointer: coarse)').matches && window.innerWidth < 1024) return true
-  const nav = navigator as Navigator & { deviceMemory?: number; connection?: NetInfo }
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return true
-  if (nav.connection?.saveData) return true
-  if (['slow-2g', '2g', '3g'].includes(nav.connection?.effectiveType ?? '')) return true
-  if (nav.deviceMemory && nav.deviceMemory <= 4) return true
-  if (nav.hardwareConcurrency && nav.hardwareConcurrency <= 4) return true
-  return false
-}
-
-const Ctx = createContext<{ tier: Tier; lite: boolean }>({ tier: 'full', lite: false })
+const Ctx = createContext({ lite: false, weak: false })
 export const usePerf = () => useContext(Ctx)
 
+/** Only meaningful in the browser (used for the preloader length). */
+export const hintedLite = () => typeof document !== 'undefined' && document.documentElement.dataset.perf === 'lite'
+
 export function PerfProvider({ children }: { children: ReactNode }) {
-  // server + first client render are "full" (hydration-safe); the real tier is applied right after mount
-  const [tier, setTier] = useState<Tier>('full')
+  // server + first client render are "full" (hydration-safe); the booted tier is read right after mount
+  const [perf, setPerf] = useState({ lite: false, weak: false })
 
   useEffect(() => {
-    let saved: string | null = null
-    try {
-      saved = localStorage.getItem('perf')
-    } catch {}
-    if (saved === 'lite' || (saved !== 'full' && hintedLite())) {
-      setTier('lite')
-      return
-    }
+    const root = document.documentElement
+    const weak = root.hasAttribute('data-weak')
+    setPerf({ lite: root.dataset.perf === 'lite', weak })
+    if (weak) return
 
-    // frame-rate probe: sample 60 frames after the page settles; sustained <40 fps → lite
+    // frame-rate probe, after the intro has finished; a hidden tab throttles frames, so it never counts
     let raf = 0
     let frames = 0
     let start = 0
-    let cancelled = false
     const warmup = setTimeout(() => {
       const tick = (t: number) => {
-        if (cancelled) return
+        if (document.hidden) return
         if (!start) start = t
         frames++
         const elapsed = t - start
-        if (elapsed >= 1200) {
-          const fps = (frames * 1000) / elapsed
-          if (fps < 40) {
-            setTier('lite')
-            try {
-              localStorage.setItem('perf', 'lite')
-            } catch {}
-          }
-          return
+        if (elapsed < 1500) {
+          raf = requestAnimationFrame(tick)
+        } else if ((frames * 1000) / elapsed < 28) {
+          root.dataset.perf = 'lite'
+          root.setAttribute('data-weak', '')
+          setPerf({ lite: true, weak: true })
+          try {
+            sessionStorage.setItem('weak', '1')
+          } catch {}
         }
-        raf = requestAnimationFrame(tick)
       }
       raf = requestAnimationFrame(tick)
-    }, 600)
+    }, 3500)
 
     return () => {
-      cancelled = true
       clearTimeout(warmup)
       cancelAnimationFrame(raf)
     }
   }, [])
 
-  useEffect(() => {
-    document.documentElement.dataset.perf = tier
-  }, [tier])
-
-  const value = useMemo(() => ({ tier, lite: tier === 'lite' }), [tier])
+  const value = useMemo(() => perf, [perf])
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>
 }

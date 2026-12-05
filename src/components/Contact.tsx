@@ -22,12 +22,12 @@ export function Contact() {
 
   return (
     <section id="contact" className="relative overflow-hidden pt-16 sm:pt-24 lg:pt-40">
-      <div aria-hidden className="blob-acid-soft pointer-events-none absolute left-1/2 top-1/3 h-[60vw] w-[60vw] -translate-x-1/2 rounded-full" />
+      <div aria-hidden className="blob-blue pointer-events-none absolute left-1/2 top-1/3 h-[60vw] w-[60vw] -translate-x-1/2 rounded-full" />
       <div className="section-pad relative">
         <Reveal>
           <p className="eyebrow mb-5 sm:mb-6">{t.contact.eyebrow}</p>
         </Reveal>
-        <h2 className="font-serif text-[clamp(2.8rem,12vw,12rem)] leading-[0.95]">
+        <h2 className="display text-[clamp(2.6rem,9vw,9.5rem)] leading-[1]">
           <m.span
             className="block"
             initial={{ y: '40%', opacity: 0 }}
@@ -38,7 +38,7 @@ export function Contact() {
             {t.contact.l1}
           </m.span>
           <m.span
-            className="block italic text-acid"
+            className="accent block"
             initial={{ y: '40%', opacity: 0 }}
             whileInView={{ y: 0, opacity: 1 }}
             viewport={{ once: true }}
@@ -65,7 +65,7 @@ export function Contact() {
               target="_blank"
               rel="noopener noreferrer"
               data-cursor="Chat"
-              className="inline-flex items-center gap-3 rounded-full border border-[#25D366]/60 bg-[#25D366]/10 px-6 py-4 text-base font-medium text-[#25D366] no-underline transition hover:bg-[#25D366] hover:text-black sm:px-8 sm:py-5 sm:text-lg"
+              className="inline-flex items-center gap-3 rounded-full glass px-6 py-4 text-base font-medium text-paper no-underline transition hover:border-[#25D366] [&>svg]:text-[#25D366] sm:px-8 sm:py-5 sm:text-lg"
             >
               <WhatsAppIcon className="h-5 w-5" />
               {t.contact.wa}
@@ -90,16 +90,16 @@ export function Contact() {
           </button>
         </Reveal>
 
-        <div className="mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 sm:mt-24 lg:grid-cols-4">
+        <div className="mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 backdrop-blur-sm sm:mt-24 lg:grid-cols-4">
           {links.map((h, i) => (
             <a
               key={h}
               href={h}
               target={h.startsWith('http') ? '_blank' : undefined}
               rel="noopener noreferrer"
-              className="group flex items-center justify-between gap-2 bg-ink p-5 text-paper no-underline transition-colors hover:bg-acid hover:text-black sm:p-8"
+              className="group flex items-center justify-between gap-2 bg-ink/70 p-5 text-paper no-underline transition-colors hover:bg-acid hover:text-black sm:p-8"
             >
-              <span className="font-serif text-xl sm:text-3xl">{t.contact.social[i]}</span>
+              <span className="display text-lg sm:text-2xl">{t.contact.social[i]}</span>
               <span className="text-xl transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 rtl:group-hover:-translate-x-1 sm:text-2xl">↗</span>
             </a>
           ))}

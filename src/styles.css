@@ -1,31 +1,123 @@
 @import "tailwindcss";
 
+/* Identity taken from the LinkedIn banner: navy studio, electric blue glow, lime accent */
 @theme {
-  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Inter Tight", "Geist", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
-  --color-ink: #07070a;
-  --color-ink-2: #0e0e14;
-  --color-paper: #f2efe9;
-  --color-mute: #8b8b96;
-  --color-acid: #c8ff3d;
-  --color-violet: #8b5cf6;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+  --color-ink: #05071a;
+  --color-ink-2: #0c1240;
+  --color-paper: #f6f7ff;
+  --color-mute: #a9b0da;
+  --color-acid: #d9ff43;
+  --color-electric: #4452ff;
+  --color-violet: #8b7dff;
+}
+
+/* headings: tight bold grotesk; the highlighted words: lime italic serif ("feel *instant.*") */
+.display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.038em;
+  text-wrap: balance;
+}
+.accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.14em;
+  letter-spacing: -0.01em;
+  color: var(--color-acid);
+}
+
+/* fixed studio backdrop behind every section */
+.backdrop {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 100vh;
+  height: 100lvh; /* constant while the mobile address bar slides */
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60vmax 46vmax at 90% 104%, rgba(68, 82, 255, 0.5) 0%, rgba(38, 44, 170, 0.22) 44%, transparent 72%),
+    radial-gradient(46vmax 34vmax at 78% -14%, rgba(104, 76, 232, 0.3), transparent 70%),
+    radial-gradient(30vmax 30vmax at -6% 22%, rgba(217, 255, 67, 0.055), transparent 70%),
+    radial-gradient(44vmax 40vmax at -4% 108%, rgba(20, 34, 110, 0.75), transparent 70%),
+    linear-gradient(168deg, #05071a 0%, #080b24 48%, #0b1040 100%);
+}
+.gridlines {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px) 0 0 / 5rem 100%;
+  mask-image: linear-gradient(90deg, transparent 15%, #000 70%, transparent);
+}
+[dir="rtl"] .gridlines { transform: scaleX(-1); }
+
+/* frosted pills, as on the banner ("Open to work", tech chips) */
+.glass {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.05));
+  border: 1px solid rgba(190, 198, 255, 0.22);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.orb {
+  border-radius: 999px;
+  background: radial-gradient(circle at 35% 35%, #efffa0, var(--color-acid) 55%, #a9d600);
+  box-shadow: 0 0 60px 12px rgba(217, 255, 67, 0.18);
+}
+/* ───────── Portrait arch ───────── */
+.arch { border-radius: 50% 50% 28px 28px / 40% 40% 28px 28px; }
+.portrait-frame .arch:first-child {
+  background: var(--color-ink-2);
+  box-shadow: 0 50px 100px -40px rgba(68, 82, 255, 0.85);
+  /* keeps the rounded clip while the photo scales (iOS) */
+  isolation: isolate;
+  -webkit-mask-image: -webkit-radial-gradient(white, black);
+}
+.portrait-light {
+  background:
+    linear-gradient(180deg, transparent 62%, rgba(5, 7, 26, 0.72) 100%),
+    radial-gradient(60% 50% at -6% 46%, rgba(217, 255, 67, 0.14), transparent 70%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14), inset -14px 0 34px -18px rgba(110, 126, 255, 0.9), inset 10px 0 28px -18px rgba(217, 255, 67, 0.55);
+}
+.portrait-glow {
+  background:
+    radial-gradient(closest-side, rgba(68, 82, 255, 0.42), transparent),
+    radial-gradient(34% 30% at 22% 38%, rgba(217, 255, 67, 0.12), transparent 70%);
+}
+.portrait-card { background-color: rgba(10, 14, 52, 0.82); box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.7); }
+.arc-line { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.8s cubic-bezier(0.77, 0, 0.175, 1) 0.35s; }
+.arc-line.is-drawn { stroke-dashoffset: 0; }
+.noanim .arc-line { stroke-dashoffset: 0; }
+
+:focus-visible {
+  outline: 2px solid var(--color-acid);
+  outline-offset: 3px;
 }
 
 :root {
+  --svh: 1vh;
   color-scheme: dark;
   --mx: 50vw;
   --my: 40vh;
 }
 
+@supports (height: 100svh) {
+  :root { --svh: 1svh; }
+}
+
 html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
   background: var(--color-ink);
   scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
-  background: var(--color-ink);
   color: var(--color-paper);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -59,11 +151,11 @@ body {
 
 /* cursor-following spotlight */
 .spotlight {
-  background: radial-gradient(600px circle at var(--mx) var(--my), rgba(200, 255, 61, 0.07), transparent 60%);
+  background: radial-gradient(600px circle at var(--mx) var(--my), rgba(122, 107, 255, 0.16), transparent 60%);
 }
 
 .outline-text {
-  -webkit-text-stroke: 1px rgba(242, 239, 233, 0.35);
+  -webkit-text-stroke: 1px rgba(153, 160, 255, 0.35);
   color: transparent;
 }
 
@@ -99,13 +191,15 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .grain::after, .marquee-track { animation: none; }
+  .grain::after, .marquee-track, .float-anim { animation: none !important; }
+  .arc-line { transition: none; }
 }
 
 /* ───────── Arabic / RTL ───────── */
 html[lang="ar"] {
-  --font-sans: "IBM Plex Sans Arabic", "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Amiri", "Instrument Serif", ui-serif, Georgia, serif;
+  --font-sans: "IBM Plex Sans Arabic", "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "IBM Plex Sans Arabic", "Inter Tight", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "IBM Plex Sans Arabic", "Instrument Serif", ui-serif, Georgia, serif;
 }
 /* Arabic letters must stay joined: no tracking, no forced caps, roomier line-height */
 html[lang="ar"] * {
@@ -125,34 +219,71 @@ html[lang="ar"] .font-mono:not([dir="ltr"]) {
   font-family: var(--font-sans);
 }
 /* the display serif has no real italics in Arabic */
-html[lang="ar"] .italic {
+html[lang="ar"] .italic,
+html[lang="ar"] .accent {
   font-style: normal;
 }
+html[lang="ar"] .accent { font-size: 1em; font-weight: 700; }
 
 /* phones: avoid horizontal scroll from decorative overflow, respect notches */
 html, body { max-width: 100%; }
+/* nothing decorative may widen the page (that makes phones zoom out on load); clip keeps sticky working */
+main { overflow-x: hidden; }
+@supports (overflow: clip) {
+  main { overflow-x: clip; }
+}
+a, button { touch-action: manipulation; }
+a.rounded-full:active, button:active { scale: 0.96; }
+
+.hero { height: 100vh; height: calc(var(--svh) * 100); }
+
+/* phones held sideways: copy and portrait side by side */
+@media (orientation: landscape) and (max-height: 560px) and (max-width: 1023px) {
+  .hero { height: auto; min-height: max(100vh, 400px); grid-template-columns: 1.25fr 1fr; grid-template-rows: 1fr auto; }
+  .hero-copy { order: 1; justify-content: center; padding-top: 4.5rem; padding-bottom: 1rem; }
+  .hero-art { order: 2; }
+  .hero-art > div { width: min(30vw, 52vh); }
+  .hero-marquee { order: 3; grid-column: 1 / -1; }
+}
+
+/* safety net: if scripts fail or stall, show the content instead of a frozen curtain */
+.noanim .preloader { display: none; }
+.noanim [style*="opacity:0"] { opacity: 1 !important; transform: none !important; }
 .section-pad {
   padding-inline: max(clamp(1.1rem, 5vw, 5rem), env(safe-area-inset-left));
 }
 
 /* ───────── Cheap glows: radial gradients instead of blur() filters ───────── */
-.blob-violet { background: radial-gradient(circle, rgba(139, 92, 246, 0.34), transparent 68%); }
-.blob-acid { background: radial-gradient(circle, rgba(200, 255, 61, 0.2), transparent 68%); }
-.blob-acid-soft { background: radial-gradient(circle, rgba(200, 255, 61, 0.09), transparent 66%); }
-.disc-glow { box-shadow: 0 0 100px rgba(200, 255, 61, 0.3); }
-.face-shadow { filter: drop-shadow(0 24px 30px rgba(0, 0, 0, 0.45)); }
+.blob-violet { background: radial-gradient(circle, rgba(91, 59, 214, 0.42), transparent 68%); }
+.blob-blue { background: radial-gradient(circle, rgba(58, 70, 255, 0.4), transparent 68%); }
 .float-anim { animation: float 7s ease-in-out infinite; }
 
 /* ───────── Lite mode (weak devices / low fps / data-saver / reduced motion) ───────── */
 [data-perf="lite"] .grain::after,
 [data-perf="lite"] .spotlight { display: none; }
-[data-perf="lite"] .disc-glow { box-shadow: none; }
-[data-perf="lite"] .face-shadow { filter: none; }
-[data-perf="lite"] .float-anim { animation: none; }
-[data-perf="lite"] .mix-blend-difference { mix-blend-mode: normal; background: rgba(7, 7, 10, 0.82); }
+[data-perf="lite"] .glass { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(40, 48, 110, 0.7); }
+[data-perf="lite"] .orb { box-shadow: none; }
+[data-perf="lite"] .portrait-card { background-color: rgba(14, 20, 66, 0.95); }
 [data-perf="lite"] .marquee-track { animation-duration: 45s; }
-[data-perf="lite"] html, html[data-perf="lite"] { scroll-behavior: auto; }
 
-@keyframes spin { to { transform: rotate(360deg); } }
-.ring-spin { animation: spin 40s linear infinite; will-change: transform; }
-[data-perf="lite"] .ring-spin { animation: none; will-change: auto; }
+[data-weak] .float-anim { animation: none; }
+html[data-weak] { scroll-behavior: auto; }
+
+/* ───────── Hero ribbon ───────── */
+.ribbon { box-shadow: 0 -18px 50px -24px rgba(217, 255, 67, 0.45); }
+.ribbon-mark { color: var(--color-electric); }
+.ribbon:hover .marquee-track,
+.ribbon:focus-visible .marquee-track { animation-play-state: paused; }
+.ribbon:focus-visible { outline-color: var(--color-paper); outline-offset: -5px; }
+html[lang="ar"] .ribbon .marquee-track { line-height: 1.5; }
+[data-perf="lite"] .ribbon { box-shadow: none; }
+
+/* focus icons: one small movement each, only for people who have motion switched on */
+@media (prefers-reduced-motion: no-preference) {
+  .ai-bob { animation: ai-bob 3.2s ease-in-out infinite; }
+  .ai-blink { animation: ai-blink 4s linear infinite; transform-box: fill-box; transform-origin: center; }
+  .ai-rise { animation: ai-bob 2.8s ease-in-out infinite; }
+  [data-weak] .ai-bob, [data-weak] .ai-blink, [data-weak] .ai-rise { animation: none; }
+}
+@keyframes ai-bob { 50% { transform: translateY(-3px); } }
+@keyframes ai-blink { 0%, 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.1); } }
