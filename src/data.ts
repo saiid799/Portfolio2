@@ -16,6 +16,7 @@ export const profile = {
 
 export const skills = [
   ['JavaScript', 'TypeScript', 'Python', 'Java', 'C / C++'],
+  ['Data Structures & Algorithms', 'Operating Systems', 'Computer Networks', 'Databases & SQL', 'Software Engineering', 'Computer Architecture', 'Digital Logic'],
   ['React.js', 'Next.js', 'TanStack Start', 'HTML5', 'CSS3', 'Tailwind CSS'],
   ['Node.js', 'MongoDB', 'PostgreSQL', 'Prisma ORM', 'API Development'],
   ['React Native', 'AI Agents', 'MCP Servers', 'AI Integration', 'Gemini API', 'OpenAI API'],

@@ -46,7 +46,7 @@ const en = {
       { label: 'languages I work in', story: 'English, Arabic, Somali and Turkish — so you can explain your idea in your own words.' },
     ],
   },
-  ribbon: ['AI Agents', 'Fintech', 'Data Engineering', 'Full-Stack', 'AI Security', 'Offline-first apps'],
+  ribbon: ['AI Agents', 'Fintech', 'Data Engineering', 'Full-Stack', 'AI Security', 'Offline-first apps', 'Computer Engineering', 'CNC Machining'],
   focus: {
     eyebrow: '( 02 ) Focus 2027',
     a: 'Skills for what ',
@@ -106,7 +106,7 @@ const en = {
     a: 'Tools I use to bring ',
     b: 'ideas',
     c: ' to life.',
-    groups: ['Programming', 'Frontend', 'Backend', 'Mobile & AI', 'Tools', 'CNC Machining'],
+    groups: ['Programming', 'Computer Engineering', 'Frontend', 'Backend', 'Mobile & AI', 'Tools', 'CNC Machining'],
   },
   work: {
     illustration: 'Illustration · made-up data',
@@ -189,7 +189,7 @@ const ar: Dict = {
       { label: 'لغات أعمل بها', story: 'العربية والإنجليزية والصومالية والتركية — فاشرح فكرتك بلغتك.' },
     ],
   },
-  ribbon: ['وكلاء الذكاء الاصطناعي', 'التقنية المالية', 'هندسة البيانات', 'تطوير متكامل', 'أمن الذكاء الاصطناعي', 'تطبيقات تعمل دون إنترنت'],
+  ribbon: ['وكلاء الذكاء الاصطناعي', 'التقنية المالية', 'هندسة البيانات', 'تطوير متكامل', 'أمن الذكاء الاصطناعي', 'تطبيقات تعمل دون إنترنت', 'هندسة الحاسوب', 'التشغيل الآلي CNC'],
   focus: {
     eyebrow: '( 02 ) تركيزي 2027',
     a: 'مهارات لما هو ',
@@ -249,7 +249,7 @@ const ar: Dict = {
     a: 'الأدوات التي أحوّل بها ',
     b: 'الأفكار',
     c: ' إلى واقع.',
-    groups: ['لغات البرمجة', 'الواجهة الأمامية', 'الخلفية', 'الجوال والذكاء الاصطناعي', 'الأدوات', 'التشغيل الآلي CNC'],
+    groups: ['لغات البرمجة', 'هندسة الحاسوب', 'الواجهة الأمامية', 'الخلفية', 'الجوال والذكاء الاصطناعي', 'الأدوات', 'التشغيل الآلي CNC'],
   },
   work: {
     illustration: 'رسم توضيحي · بيانات مصطنعة',
@@ -331,7 +331,7 @@ const tr: Dict = {
       { label: 'dilde çalışıyorum', story: 'İngilizce, Arapça, Somalice ve Türkçe — fikrinizi kendi cümlelerinizle anlatın.' },
     ],
   },
-  ribbon: ['Yapay Zekâ Ajanları', 'Fintech', 'Veri Mühendisliği', 'Full-Stack', 'Yapay Zekâ Güvenliği', 'Çevrimdışı uygulamalar'],
+  ribbon: ['Yapay Zekâ Ajanları', 'Fintech', 'Veri Mühendisliği', 'Full-Stack', 'Yapay Zekâ Güvenliği', 'Çevrimdışı uygulamalar', 'Bilgisayar Mühendisliği', 'CNC İşleme'],
   focus: {
     eyebrow: '( 02 ) Odak 2027',
     a: 'Geleceğin ',
@@ -391,7 +391,7 @@ const tr: Dict = {
     a: 'Fikirleri ',
     b: 'hayata',
     c: ' geçirmek için kullandığım araçlar.',
-    groups: ['Programlama', 'Ön yüz', 'Arka yüz', 'Mobil ve Yapay Zekâ', 'Araçlar', 'CNC İşleme'],
+    groups: ['Programlama', 'Bilgisayar Mühendisliği', 'Ön yüz', 'Arka yüz', 'Mobil ve Yapay Zekâ', 'Araçlar', 'CNC İşleme'],
   },
   work: {
     illustration: 'Temsili görsel · uydurma veri',
@@ -473,7 +473,7 @@ const so: Dict = {
       { label: 'luuqadood oo aan ku shaqeeyo', story: 'Ingiriis, Carabi, Soomaali iyo Turki — fikraddaada ku sharax luuqaddaada.' },
     ],
   },
-  ribbon: ['Wakiillada AI', 'Fintech', 'Injineerinka Xogta', 'Full-Stack', 'Amniga AI', 'Apps internet la’aan ah'],
+  ribbon: ['Wakiillada AI', 'Fintech', 'Injineerinka Xogta', 'Full-Stack', 'Amniga AI', 'Apps internet la’aan ah', 'Injineernimada Kombuyuutarka', 'Mashiinka CNC'],
   focus: {
     eyebrow: '( 02 ) Diiradda 2027',
     a: 'Xirfadaha ',
@@ -533,7 +533,7 @@ const so: Dict = {
     a: 'Qalabka aan u isticmaalo inaan ',
     b: 'fikradaha',
     c: ' nolosha u soo celiyo.',
-    groups: ['Barnaamijyo', 'Frontend', 'Backend', 'Mobile & AI', 'Qalab', 'Mashiinka CNC'],
+    groups: ['Barnaamijyo', 'Injineernimada Kombuyuutarka', 'Frontend', 'Backend', 'Mobile & AI', 'Qalab', 'Mashiinka CNC'],
   },
   work: {
     illustration: 'Sawir tusaale ah · xog la sameeyay',
