@@ -18,7 +18,7 @@ export const Route = createRootRoute({
       },
       {
         name: 'description',
-        content: 'Portfolio of Ali Mahmoud Ali — full-stack developer and AI integrator based in Konya, Türkiye.',
+        content: 'Portfolio of Ali Mahmoud Ali — full-stack developer and AI integrator.',
       },
       {
         name: 'theme-color',

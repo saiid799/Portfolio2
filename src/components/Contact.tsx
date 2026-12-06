@@ -5,6 +5,24 @@ import { useI18n } from '../i18n'
 import { ease, Magnetic, Marquee, Reveal } from './fx'
 import { WhatsAppIcon } from './WhatsApp'
 
+/** GitHub: code brackets · LinkedIn: person badge · Email: envelope · WhatsApp: its own mark */
+function SocialIcon({ index }: { index: number }) {
+  if (index === 3) return <WhatsAppIcon className="h-5 w-5" />
+  const paths =
+    index === 0
+      ? ['M8 8l-4 4 4 4', 'M16 8l4 4-4 4', 'M13.5 5.5l-3 13']
+      : index === 1
+        ? ['M4 4h16v16H4z', 'M8 10v7', 'M8 7v.01', 'M12 17v-4a2 2 0 0 1 4 0v4', 'M12 10v7']
+        : ['M3 6h18v12H3z', 'M3 7l9 6 9-6']
+  return (
+    <svg aria-hidden viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      {paths.map((d) => (
+        <path key={d} d={d} />
+      ))}
+    </svg>
+  )
+}
+
 export function Contact() {
   const { t } = useI18n()
   const [copied, setCopied] = useState(false)
@@ -47,6 +65,9 @@ export function Contact() {
             {t.contact.l2}
           </m.span>
         </h2>
+        <Reveal>
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-paper/75 sm:mt-8 sm:text-xl">{t.contact.intro}</p>
+        </Reveal>
 
         <Reveal className="mt-10 flex flex-wrap items-center gap-4 sm:mt-14 sm:gap-6">
           <Magnetic>
@@ -99,7 +120,10 @@ export function Contact() {
               rel="noopener noreferrer"
               className="group flex items-center justify-between gap-2 bg-ink/70 p-5 text-paper no-underline transition-colors hover:bg-acid hover:text-black sm:p-8"
             >
-              <span className="display text-lg sm:text-2xl">{t.contact.social[i]}</span>
+              <span className="flex items-center gap-3">
+                <SocialIcon index={i} />
+                <span className="display text-lg sm:text-2xl">{t.contact.social[i]}</span>
+              </span>
               <span className="text-xl transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 rtl:group-hover:-translate-x-1 sm:text-2xl">↗</span>
             </a>
           ))}
