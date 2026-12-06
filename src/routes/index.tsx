@@ -10,6 +10,7 @@ import { Hero } from '../components/Hero'
 import { Journey } from '../components/Journey'
 import { Nav } from '../components/Nav'
 import { Projects } from '../components/Projects'
+import { Story } from '../components/Story'
 import { Skills } from '../components/Skills'
 import { WhatsAppFab } from '../components/WhatsApp'
 
@@ -38,6 +39,7 @@ function App() {
       <Hero start={ready} />
       <About />
       <Focus />
+      <Story />
         <Play />
       <Skills />
       <Projects />

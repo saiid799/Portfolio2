@@ -20,6 +20,7 @@ export const skills = [
   ['Node.js', 'MongoDB', 'PostgreSQL', 'Prisma ORM', 'API Development'],
   ['React Native', 'AI Agents', 'MCP Servers', 'AI Integration', 'Gemini API', 'OpenAI API'],
   ['Git', 'GitHub', 'Docker', 'Cloudflare Workers', 'Vercel', 'VS Code'],
+  ['CNC Lathe Programming', 'FANUC 18-T', 'Doosan Lynx', 'G-code (G71 · G76 · G92)', 'Threading & Grooving', 'Reading Technical Drawings'],
 ]
 
 export type Project = {

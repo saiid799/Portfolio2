@@ -13,6 +13,7 @@ var n=navigator,c=n.connection||{},mq=function(q){return window.matchMedia(q).ma
 var slow=false;try{slow=sessionStorage.getItem('weak')==='1'}catch(e){}
 var weak=slow||mq('(prefers-reduced-motion: reduce)')||!!c.saveData||/(^|-)2g$|3g/.test(c.effectiveType||'')||(n.deviceMemory||8)<=2||(n.hardwareConcurrency||8)<=2;
 var lite=weak||(mq('(pointer: coarse)')&&window.innerWidth<1024)||(n.deviceMemory||8)<=4||(n.hardwareConcurrency||8)<=4;
+if(/[?&]perf=full/.test(location.search)){weak=false;lite=false}
 d.setAttribute('data-perf',lite?'lite':'full');if(weak)d.setAttribute('data-weak','');
 var l=null;try{l=localStorage.getItem('lang')}catch(e){}
 var p=[].concat(n.languages||[],n.language||'');
@@ -35,7 +36,7 @@ export function PerfProvider({ children }: { children: ReactNode }) {
     const root = document.documentElement
     const weak = root.hasAttribute('data-weak')
     setPerf({ lite: root.dataset.perf === 'lite', weak })
-    if (weak) return
+    if (weak || new URLSearchParams(location.search).get('perf') === 'full') return // ?perf=full: preview the full tier
 
     // frame-rate probe, after the intro has finished; a hidden tab throttles frames, so it never counts
     let raf = 0

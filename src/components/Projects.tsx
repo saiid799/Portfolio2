@@ -1,6 +1,7 @@
-import { m, useMotionTemplate, useMotionValue, useScroll, useSpring, useTransform } from 'motion/react'
+import { AnimatePresence, m, useMotionTemplate, useMotionValue, useScroll, useSpring, useTransform } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 import { useInView } from 'motion/react'
+import { createPortal } from 'react-dom'
 import { usePerf } from '../perf'
 import { projects, type Project } from '../data'
 import { useI18n } from '../i18n'
@@ -189,6 +190,100 @@ function Visual({ p }: { p: P }) {
   )
 }
 
+/* ───────── Focused view: the card's visual grows from where it sits into a clean detail panel ───────── */
+function Focus({ p, i, from, onClose }: { p: P; i: number; from: DOMRect | null; onClose: () => void }) {
+  const { t } = useI18n()
+  const { lite } = usePerf()
+  const info = t.work.items[i]
+  const closeBtn = useRef<HTMLButtonElement>(null)
+
+  useEffect(() => {
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    closeBtn.current?.focus()
+    const key = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
+    window.addEventListener('keydown', key)
+    return () => {
+      document.body.style.overflow = prev
+      window.removeEventListener('keydown', key)
+    }
+  }, [onClose])
+
+  // start at the card's centre, a little smaller; settle in the middle of the screen
+  const dx = from && !lite ? from.left + from.width / 2 - window.innerWidth / 2 : 0
+  const dy = from && !lite ? from.top + from.height / 2 - window.innerHeight / 2 : 24
+  const out = [0.16, 1, 0.3, 1] as const
+
+  return createPortal(
+    <m.div
+      className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-8"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.25 }}
+      role="dialog"
+      aria-modal="true"
+      aria-label={p.title}
+    >
+      <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" onClick={onClose} />
+      <m.div
+        className="relative grid max-h-full w-full max-w-5xl overflow-y-auto rounded-[1.5rem] border border-white/10 sm:rounded-[2rem] lg:grid-cols-[1fr_1.1fr]"
+        style={{ background: `radial-gradient(90% 90% at 100% 110%, ${p.accent}30, transparent 65%), linear-gradient(135deg, #0e1648, #070a16 75%)` }}
+        initial={{ opacity: 0, x: dx, y: dy, scale: 0.6 }}
+        animate={{ opacity: 1, x: 0, y: 0, scale: 1 }}
+        exit={{ opacity: 0, scale: 0.94, y: 16 }}
+        transition={{ duration: 0.6, ease: out }}
+      >
+        <button
+          ref={closeBtn}
+          type="button"
+          onClick={onClose}
+          aria-label={t.work.close}
+          className="glass absolute end-3 top-3 z-20 flex h-10 w-10 items-center justify-center rounded-full text-lg"
+        >
+          ✕
+        </button>
+        <div className="p-4 pb-0 pt-14 sm:p-6 sm:pt-16 lg:p-8 lg:pt-8">
+          <Visual p={p} />
+        </div>
+        <div className="flex flex-col justify-between p-5 sm:p-8 lg:p-10">
+          <div>
+            <div className="mb-4 font-mono text-xs uppercase tracking-[0.18em]" style={{ color: p.accent }} dir="ltr">
+              {String(i + 1).padStart(2, '0')}
+            </div>
+            <h3 className="display text-[clamp(2rem,4vw,3.6rem)] leading-[0.98]" dir="ltr" style={{ textAlign: 'start' }}>
+              {p.title}
+            </h3>
+            <p className="mt-2 font-serif text-xl italic" style={{ color: p.accent }}>
+              {info.subtitle}
+            </p>
+            <p className="mt-5 text-lg font-medium leading-snug text-paper">{info.plain}</p>
+            <p className="mt-3 text-sm leading-relaxed text-paper/70">{info.description}</p>
+            <div className="mt-5 flex flex-wrap gap-2" dir="ltr">
+              {p.stack.map((s) => (
+                <span key={s} className="rounded-full border border-white/15 px-3 py-1 font-mono text-[11px] text-paper/70">
+                  {s}
+                </span>
+              ))}
+            </div>
+          </div>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a href={p.demo} target="_blank" rel="noopener noreferrer" className="rounded-full px-6 py-3 text-sm font-medium text-black no-underline" style={{ background: p.accent }}>
+              {t.work.live}
+            </a>
+            {p.code && (
+              <a href={p.code} target="_blank" rel="noopener noreferrer" className="rounded-full border border-white/25 px-6 py-3 text-sm font-medium text-paper no-underline transition hover:border-acid hover:text-acid">
+                {t.work.code}
+              </a>
+            )}
+          </div>
+        </div>
+      </m.div>
+    </m.div>,
+    document.body,
+  )
+}
+
 function useIsLg() {
   const { lite } = usePerf()
   const [lg, setLg] = useState(false)
@@ -208,7 +303,15 @@ function useIsLg() {
 
 function Card({ p, i, total }: { p: P; i: number; total: number }) {
   const { t } = useI18n()
+  const { lite } = usePerf()
   const lg = useIsLg()
+  const [open, setOpen] = useState(false)
+  const [from, setFrom] = useState<DOMRect | null>(null)
+  const visualBox = useRef<HTMLDivElement>(null)
+  const openFocus = () => {
+    setFrom(visualBox.current?.getBoundingClientRect() ?? null)
+    setOpen(true)
+  }
   const wrap = useRef<HTMLDivElement>(null)
   const card = useRef<HTMLDivElement>(null)
   const info = t.work.items[i]
@@ -248,10 +351,11 @@ function Card({ p, i, total }: { p: P; i: number; total: number }) {
       ref={wrap}
       className="mb-6 lg:sticky lg:mb-0"
       style={{ top: lg ? `${6 + i * 2.2}vh` : undefined, perspective: 1600 }}
-      initial={{ opacity: 0, y: 56 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      // scatter → settle: each card arrives tilted and off to one side, then snaps into place
+      initial={lite ? { opacity: 0, y: 40 } : { opacity: 0, y: 90, x: i % 2 ? -70 : 70, rotate: i % 2 ? -5 : 5 }}
+      whileInView={{ opacity: 1, y: 0, x: 0, rotate: 0 }}
       viewport={{ once: true, amount: 0.08 }}
-      transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+      transition={lite ? { duration: 0.7, ease: [0.16, 1, 0.3, 1] } : { type: 'spring', stiffness: 70, damping: 15, mass: 0.9 }}
     >
       <m.div
         ref={card}
@@ -322,10 +426,20 @@ function Card({ p, i, total }: { p: P; i: number; total: number }) {
           </div>
         </div>
 
-        <div className="relative z-10 p-4 pt-0 sm:p-6 sm:pt-0 lg:p-8">
+        <div
+          ref={visualBox}
+          role="button"
+          tabIndex={0}
+          aria-label={`${t.work.expand}: ${p.title}`}
+          data-cursor="Open"
+          onClick={openFocus}
+          onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), openFocus())}
+          className="relative z-10 cursor-pointer p-4 pt-0 sm:p-6 sm:pt-0 lg:p-8"
+        >
           <Visual p={p} />
         </div>
       </m.div>
+      <AnimatePresence>{open && <Focus p={p} i={i} from={from} onClose={() => setOpen(false)} />}</AnimatePresence>
     </m.div>
   )
 }

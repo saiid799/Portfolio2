@@ -31,6 +31,32 @@ function LangSwitch({ className = '' }: { className?: string }) {
   )
 }
 
+/** A− / A+ : three text sizes, remembered. Everything is rem-based, so scaling the root scales the whole page. */
+const SIZES = [100, 115, 130]
+function TextSize({ className = '' }: { className?: string }) {
+  const { t } = useI18n()
+  const [i, setI] = useState(0)
+  useEffect(() => {
+    const saved = Number(localStorage.getItem('fs'))
+    if (saved >= 0 && saved < SIZES.length) setI(saved)
+  }, [])
+  useEffect(() => {
+    document.documentElement.style.fontSize = SIZES[i] === 100 ? '' : `${SIZES[i]}%`
+    localStorage.setItem('fs', String(i))
+  }, [i])
+  const btn = 'flex h-8 w-8 items-center justify-center rounded-full font-mono text-white/80 transition-colors hover:text-white disabled:opacity-30'
+  return (
+    <div dir="ltr" className={`items-center rounded-full border border-white/25 p-0.5 ${className}`} role="group" aria-label={t.nav.textSize}>
+      <button type="button" className={`${btn} text-[11px]`} disabled={i === 0} onClick={() => setI(i - 1)} aria-label={`${t.nav.textSize} −`}>
+        A−
+      </button>
+      <button type="button" className={`${btn} text-sm`} disabled={i === SIZES.length - 1} onClick={() => setI(i + 1)} aria-label={`${t.nav.textSize} +`}>
+        A+
+      </button>
+    </div>
+  )
+}
+
 export function Nav({ show }: { show: boolean }) {
   const { t, dir } = useI18n()
   const origin = dir === 'rtl' ? '10% 5%' : '90% 5%'
@@ -87,6 +113,7 @@ export function Nav({ show }: { show: boolean }) {
         </nav>
 
         <div className="flex items-center gap-2 sm:gap-3">
+          <TextSize className="hidden md:flex" />
           <LangSwitch className="hidden sm:flex" />
           <Magnetic strength={0.25}>
             <a
@@ -135,6 +162,7 @@ export function Nav({ show }: { show: boolean }) {
               ))}
             </nav>
             <div className="flex flex-col items-start gap-5">
+              <TextSize className="flex" />
               <LangSwitch className="sm:hidden" />
               <a
                 href="#contact"

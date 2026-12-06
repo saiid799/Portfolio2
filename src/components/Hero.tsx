@@ -3,8 +3,7 @@ import { useEffect, useRef } from 'react'
 import { profile } from '../data'
 import { useI18n } from '../i18n'
 import { usePerf } from '../perf'
-import { ease, Magnetic, Marquee, SplitLetters } from './fx'
-import { KonyaClock } from './KonyaClock'
+import { Counter, ease, Magnetic, Marquee, SplitLetters } from './fx'
 import { Portrait } from './Portrait'
 
 /**
@@ -70,7 +69,6 @@ export function Hero({ start }: { start: boolean }) {
             <span className="relative inline-flex h-2 w-2 rounded-full bg-acid" />
           </span>
           {t.hero.available}
-          <KonyaClock city={t.hero.city} />
         </m.p>
 
         <h1 className="display leading-[0.98] text-[calc(clamp(2.2rem,min(11.5vw,calc(var(--svh)*8)),7.5rem)*var(--hf))] lg:text-[calc(clamp(2.6rem,min(7vw,calc(var(--svh)*12.5)),8.4rem)*var(--hf))]">
@@ -115,6 +113,14 @@ export function Hero({ start }: { start: boolean }) {
           </Magnetic>
         </m.div>
 
+        {/* newest project: on small screens it lives here instead of covering the photo */}
+        <m.a {...fadeUp(1.45)} href="#work" className="mt-4 inline-flex items-center gap-2 self-start font-mono text-[11px] uppercase tracking-[0.12em] text-paper/80 no-underline lg:hidden">
+          <img src="/favicon-daliil.svg" alt="" width={24} height={24} className="h-6 w-6 rounded-lg" />
+          <span className="text-acid">{t.hero.latest}</span>
+          <bdi>Daliil</bdi>
+          <span aria-hidden className="rtl:-scale-x-100">↗</span>
+        </m.a>
+
         {/* real numbers, only where the screen is tall enough */}
         <m.dl {...fadeUp(1.5)} className="mt-[calc(var(--svh)*4.5)] hidden gap-10 border-t border-white/10 pt-[calc(var(--svh)*2.2)] [@media(min-width:1024px)_and_(min-height:700px)]:flex">
           {[0, 2, 3].map((i) => (
@@ -122,14 +128,29 @@ export function Hero({ start }: { start: boolean }) {
               <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-mute">{t.about.stats[i]}</dt>
               <dd className="display m-0 text-3xl">
                 <bdi dir="ltr">
-                  {profile.stats[i].value}
-                  <span className="text-acid">{profile.stats[i].suffix}</span>
+                  <Counter to={profile.stats[i].value} suffix={profile.stats[i].suffix} />
                 </bdi>
               </dd>
             </div>
           ))}
         </m.dl>
       </m.div>
+
+      {/* scroll cue: a line that keeps drawing down, desktop only */}
+      {!lite && (
+        <m.a
+          href="#about"
+          aria-label={t.nav.about}
+          className="absolute bottom-[calc(var(--svh)*14)] start-[clamp(1.25rem,5vw,5rem)] z-10 hidden flex-col items-center gap-2 no-underline [@media(min-width:1024px)_and_(min-height:700px)]:flex"
+          initial={{ opacity: 0 }}
+          animate={start ? { opacity: 1 } : {}}
+          transition={{ delay: 2, duration: 0.8 }}
+        >
+          <span className="relative h-12 w-px overflow-hidden bg-white/20">
+            <span className="scroll-cue-line absolute inset-x-0 top-0 h-1/2 bg-acid" />
+          </span>
+        </m.a>
+      )}
 
       {/* the lime band: what I do, one glance; leads to the focus section */}
       <a href="#focus" aria-label={t.nav.focus} className="hero-marquee ribbon relative z-10 block bg-acid text-ink no-underline">
