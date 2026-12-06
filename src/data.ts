@@ -89,3 +89,6 @@ export const facts = [
   { value: '500', link: 'https://daliil.mahmet5ahmet55.workers.dev/' },
   { value: '4', link: '#contact' },
 ]
+
+/** where each in-demand area leads on this page */
+export const demandLinks = ['#focus', '#focus', '#work', '#work', '#work', '#skills']
