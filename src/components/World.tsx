@@ -41,6 +41,21 @@ function sphere(n: number): Pt[] {
 
 const easeOutCubic = (x: number) => 1 - Math.pow(1 - x, 3)
 
+/**
+ * Only truly constrained devices keep the planet still: a measured low frame rate, data-saver,
+ * a slow connection or very weak hardware. A reduced-motion OS setting alone does not stop it.
+ */
+function lowEnd(): boolean {
+  const n = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean; effectiveType?: string } }
+  let measuredSlow = false
+  try {
+    measuredSlow = sessionStorage.getItem('weak') === '1'
+  } catch {
+    /* storage can be blocked: ignore */
+  }
+  return measuredSlow || !!n.connection?.saveData || /2g|3g/.test(n.connection?.effectiveType || '') || (n.deviceMemory ?? 8) <= 2 || (n.hardwareConcurrency ?? 8) <= 2
+}
+
 export function World({ className = '' }: { className?: string }) {
   const { lite, weak } = usePerf()
   const ref = useRef<HTMLCanvasElement>(null)
@@ -60,6 +75,7 @@ export function World({ className = '' }: { className?: string }) {
     let raf = 0
     let visible = true
     const t0 = performance.now()
+    const still = lowEnd()
     const ct = Math.cos(TILT)
     const st = Math.sin(TILT)
 
@@ -81,7 +97,7 @@ export function World({ className = '' }: { className?: string }) {
     }
 
     const draw = (now: number) => {
-      const t = weak ? 2 : (now - t0) / 1000
+      const t = still ? 2 : (now - t0) / 1000
       const intro = easeOutCubic(Math.min(1, t / INTRO))
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
       ctx.clearRect(0, 0, w, h)
@@ -221,7 +237,7 @@ export function World({ className = '' }: { className?: string }) {
       raf = 0
       if (!visible || document.hidden) return
       draw(now)
-      if (!weak) raf = requestAnimationFrame(loop)
+      if (!still) raf = requestAnimationFrame(loop)
     }
     const start = () => {
       if (!raf) raf = requestAnimationFrame(loop)
@@ -230,7 +246,7 @@ export function World({ className = '' }: { className?: string }) {
     size()
     const ro = new ResizeObserver(() => {
       size()
-      if (weak) draw(performance.now())
+      if (still) draw(performance.now())
     })
     ro.observe(cv)
     const io = new IntersectionObserver(([e]) => {
