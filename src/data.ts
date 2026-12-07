@@ -28,11 +28,14 @@ export type Project = {
   title: string
   featured: boolean
   stack: string[]
-  demo: string
+  /** live demo; repositories without one only have `code` */
+  demo?: string
   code?: string
   logo?: string
+  /** internal page that tells the story of the project */
+  story?: string
   accent: string
-  kind: 'proof' | 'ring' | 'wave' | 'plan'
+  kind: 'proof' | 'scan' | 'bench' | 'ring' | 'wave' | 'plan'
 }
 
 export const projects: Project[] = [
@@ -43,21 +46,38 @@ export const projects: Project[] = [
     demo: 'https://daliil.mahmet5ahmet55.workers.dev/',
     // no source link: the repository is private
     logo: '/images/daliil.webp',
+    story: '/daliil',
     accent: '#f2a93b',
     kind: 'proof',
   },
   {
-    title: 'Savor',
+    title: 'mcp-verdict',
     featured: true,
+    stack: ['MCP', 'AI Security', 'OSV.dev', 'SARIF', 'Zero dependencies'],
+    code: 'https://github.com/saiid799/mcp-verdict',
+    accent: '#d6ff3d',
+    kind: 'scan',
+  },
+  {
+    title: 'mcp-vulnbench',
+    featured: true,
+    stack: ['Benchmark', 'TypeScript', 'OSV.dev', 'npm · PyPI'],
+    code: 'https://github.com/saiid799/mcp-vulnbench',
+    accent: '#7de3ff',
+    kind: 'bench',
+  },
+  {
+    title: 'Savor',
+    featured: false,
     stack: ['Next.js 15', 'Google Gemini AI', 'PostgreSQL', 'Clerk Auth', 'React Query', 'Zustand'],
     demo: 'https://savor-app.vercel.app/',
     code: 'https://github.com/saiid799/Savor_App',
-    accent: '#d6ff3d',
+    accent: '#ff9ecb',
     kind: 'ring',
   },
   {
     title: 'Speech Spark',
-    featured: true,
+    featured: false,
     stack: ['Next.js', 'React', 'Google Gemini AI', 'MongoDB', 'Prisma', 'Web Speech API'],
     demo: 'https://speech-spark.vercel.app/',
     code: 'https://github.com/saiid799/SpeechSpark',
@@ -66,7 +86,7 @@ export const projects: Project[] = [
   },
   {
     title: 'BodyFlow Planner',
-    featured: true,
+    featured: false,
     stack: ['Next.js', 'React', 'Google Gemini AI', 'React-PDF'],
     demo: 'https://bodyflow-planner.vercel.app/',
     code: 'https://github.com/saiid799/BodyFlow-Planner',

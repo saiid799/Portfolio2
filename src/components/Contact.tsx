@@ -4,6 +4,7 @@ import { profile } from '../data'
 import { useI18n } from '../i18n'
 import { ease, Magnetic, Marquee, Reveal } from './fx'
 import { WhatsAppIcon } from './WhatsApp'
+import { openCv } from './Cv'
 
 /** GitHub: code brackets · LinkedIn: person badge · Email: envelope · WhatsApp: its own mark */
 function SocialIcon({ index }: { index: number }) {
@@ -92,6 +93,9 @@ export function Contact() {
               {t.contact.wa}
             </a>
           </Magnetic>
+          <button type="button" onClick={openCv} className="glass h-12 rounded-full px-6 font-medium text-paper transition hover:border-acid hover:text-acid sm:h-14">
+            {t.cv.open}
+          </button>
           <button
             onClick={copy}
             className="relative h-12 min-w-36 rounded-full border border-white/25 px-6 font-mono text-xs uppercase tracking-[0.18em] transition hover:border-acid hover:text-acid sm:h-14"

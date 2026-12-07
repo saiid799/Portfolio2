@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Ali Mahmoud Ali — CV</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Instrument+Serif:ital@1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* One column on purpose: reads the same to a person and to an applicant tracking system.
+   Open cv.html?nophoto to export the version without a photo. */
+@page { size: A4; margin: 0 }
+* { margin:0; padding:0; box-sizing:border-box; -webkit-print-color-adjust:exact; print-color-adjust:exact }
+body { width:210mm; height:297mm; overflow:hidden; display:flex; flex-direction:column; font:9.6pt/1.48 Geist,Arial,sans-serif; color:#23263f; background:#fff }
+a { color:inherit; text-decoration:none }
+b { font-weight:600; color:#05071a }
+
+header { position:relative; overflow:hidden; background:#05071a; color:#f6f7ff; padding:10mm 14mm 9mm; display:flex; justify-content:space-between; align-items:center; gap:8mm }
+header::before { content:''; position:absolute; right:-25mm; top:-35mm; width:120mm; height:110mm; background:radial-gradient(closest-side,#3a3fd0,transparent) }
+header > * { position:relative }
+.open { display:inline-flex; align-items:center; gap:1.8mm; font:500 7.6pt 'Geist Mono',monospace; letter-spacing:.14em; text-transform:uppercase; color:#d9ff43 }
+.open i { width:1.8mm; height:1.8mm; border-radius:50%; background:#d9ff43 }
+h1 { margin-top:2.4mm; font:800 31pt/1 'Inter Tight',Arial; letter-spacing:-.028em }
+.role { margin-top:2.6mm; font:600 11.5pt 'Inter Tight' }
+.tag { font:italic 400 17pt/1.15 'Instrument Serif'; color:#d9ff43; margin-top:1mm }
+.contact { margin-top:4.5mm; display:grid; grid-template-columns:auto auto; justify-content:start; gap:.8mm 9mm; font-size:8.6pt; color:#d3d6f5; list-style:none }
+.contact span { display:inline-block; width:15mm; font:400 7pt 'Geist Mono',monospace; text-transform:uppercase; letter-spacing:.08em; color:#8b90c4 }
+.arch { flex:none; padding:1.6mm; border:.3mm solid rgba(217,255,67,.35); border-radius:21mm 21mm 4mm 4mm }
+.photo { display:block; width:34mm; height:43mm; border-radius:19mm 19mm 3mm 3mm; border:.7mm solid #d9ff43; object-fit:cover }
+.nophoto .arch { display:none }
+
+.stats { display:grid; grid-template-columns:1.05fr 1.05fr 1fr 1fr; background:#d9ff43; color:#05071a; padding:3.4mm 14mm }
+.stats div { display:flex; align-items:center; gap:2.6mm; padding:0 3.4mm; border-left:.3mm solid rgba(5,7,26,.22) }
+.stats div:first-child { padding-left:0; border:0 }
+.stats strong { font:800 19pt/1 'Inter Tight'; letter-spacing:-.02em }
+.stats span { font-size:7.4pt; line-height:1.28; font-weight:500 }
+
+main { flex:1; display:flex; flex-direction:column; justify-content:space-between; padding:5mm 14mm 8mm }
+.summary { font-size:10.2pt; line-height:1.5 }
+h2 { margin-bottom:2.4mm; font:700 8.6pt 'Inter Tight'; letter-spacing:.18em; text-transform:uppercase; color:#3a46e8; display:flex; align-items:center; gap:3mm }
+h2::after { content:''; flex:1; height:.3mm; background:#e1e3f0 }
+.item { position:relative; padding-left:4.4mm; margin-bottom:3mm }
+.item:last-child { margin-bottom:0 }
+.item::before { content:''; position:absolute; left:0; top:1mm; bottom:.6mm; width:1mm; border-radius:1mm; background:var(--c,#3a46e8) }
+.top { display:flex; justify-content:space-between; gap:4mm; align-items:baseline }
+h3 { font:700 10.8pt 'Inter Tight'; color:#05071a }
+h3 em { font:500 9pt Geist; font-style:normal; color:#4b4f6e }
+.link, .when { flex:none; font:400 7.6pt 'Geist Mono',monospace; color:#3a46e8 }
+.when { color:#5b5f7e }
+ul.pts { padding-left:3.4mm; margin-top:.6mm }
+ul.pts li::marker { color:#8d92b8 }
+.stack { margin-top:.7mm; font:400 7.4pt 'Geist Mono',monospace; color:#6a6e8e }
+.skills { display:grid; grid-template-columns:30mm 1fr; gap:.9mm 3mm }
+.skills dt { font:700 9pt 'Inter Tight'; color:#05071a }
+</style></head><body>
+<script>if (location.search.includes('nophoto')) document.body.classList.add('nophoto')</script>
+<header>
+  <div>
+    <p class="open"><i></i>Open to work</p>
+    <h1>Ali Mahmoud Ali</h1>
+    <p class="role">Computer Engineer · AI &amp; Full-Stack Developer</p>
+    <p class="tag">Software that proves it works.</p>
+    <ul class="contact">
+      <li><span>Email</span><a href="mailto:ali5saiid5ramadan@gmail.com">ali5saiid5ramadan@gmail.com</a></li>
+      <li><span>GitHub</span><a href="https://github.com/saiid799">github.com/saiid799</a></li>
+      <li><span>Phone</span><a href="tel:+905537457644">+90 553 745 76 44</a></li>
+      <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/ali-mahmoud-ali-9599b7269">ali-mahmoud-ali-9599b7269</a></li>
+    </ul>
+  </div>
+  <div class="arch"><img class="photo" src="../public/images/portrait.webp" alt=""></div>
+</header>
+<section class="stats">
+  <div><strong>685</strong><span>cases in my public MCP security benchmark</span></div>
+  <div><strong>0</strong><span>wrong matches on Daliil's standard synthetic benchmark</span></div>
+  <div><strong>4</strong><span>live web apps you can open today</span></div>
+  <div><strong>4</strong><span>languages: Arabic, English, Somali, Turkish</span></div>
+</section>
+<main>
+  <p class="summary">I build <b>AI, security and fintech tools that show the evidence behind every result</b>: a reconciliation engine that asks a person when it is unsure, and a scanner that reports only what it can prove. I work end to end, from React interfaces to Python and Node back ends and the data between them.</p>
+
+  <section>
+    <h2>Selected projects</h2>
+    <div class="item" style="--c:#f2a93b">
+      <div class="top"><h3>Daliil <em>— payment reconciliation with evidence</em></h3><a class="link" href="https://daliil.mahmet5ahmet55.workers.dev/">Live demo ↗</a></div>
+      <ul class="pts">
+        <li>Matches bank, mobile-money (EVC Plus, Zaad) and invoice records <b>without any AI API</b>; data stays on the user's device.</li>
+        <li>Measured on 500-month synthetic benchmarks: <b>about 88% auto-matched with 0 wrong</b> (standard); about 89% with 3 wrong on a harder, realistic set.</li>
+      </ul>
+      <p class="stack">Python · Pyodide · TanStack Start · React 19 · Cloudflare Workers</p>
+    </div>
+    <div class="item" style="--c:#9ec400">
+      <div class="top"><h3>mcp-verdict <em>— security scanner for MCP servers</em></h3><a class="link" href="https://github.com/saiid799/mcp-verdict">github.com/saiid799/mcp-verdict ↗</a></div>
+      <ul class="pts">
+        <li>Published on npm, run with <b>npx mcp-verdict</b>. Finds the server version that <b>actually runs</b> and checks it against published vulnerabilities, with evidence and a fix for each finding.</li>
+        <li>Never starts a server and has <b>zero runtime dependencies</b>; exports SARIF for CI code scanning.</li>
+      </ul>
+      <p class="stack">TypeScript · Node.js · OSV.dev · SARIF</p>
+    </div>
+    <div class="item" style="--c:#27b7e0">
+      <div class="top"><h3>mcp-vulnbench <em>— ground-truth benchmark for MCP scanners</em></h3><a class="link" href="https://github.com/saiid799/mcp-vulnbench">github.com/saiid799/mcp-vulnbench ↗</a></div>
+      <ul class="pts">
+        <li><b>685 cases from 224 advisories across 123 servers</b>: vulnerable versions paired with clean twins, labelled by OSV.dev rather than by my own code.</li>
+      </ul>
+      <p class="stack">TypeScript · npm and PyPI advisories</p>
+    </div>
+    <div class="item" style="--c:#8a7cf5">
+      <div class="top"><h3>AI web apps <em>— live on Vercel</em></h3></div>
+      <ul class="pts">
+        <li><a href="https://savor-app.vercel.app/"><b>Savor ↗</b></a> nutrition tracking from food photos · <a href="https://speech-spark.vercel.app/"><b>Speech Spark ↗</b></a> language learning in 20 languages · <a href="https://bodyflow-planner.vercel.app/"><b>BodyFlow ↗</b></a> workout plans with PDF export</li>
+      </ul>
+      <p class="stack">Next.js · Gemini API · PostgreSQL · MongoDB · Prisma</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Experience</h2>
+    <div class="item">
+      <div class="top"><h3>Freelance Full-Stack Developer</h3><span class="when">2023 — Present</span></div>
+      <ul class="pts"><li>Delivered <b>10+ projects</b>: React, Next.js and TypeScript web applications, AI integrations and mobile-first interfaces.</li></ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    <div class="item"><div class="top"><h3>B.Sc. Computer Engineering</h3><span class="when">2021 — 2025</span></div></div>
+  </section>
+
+  <section>
+    <h2>Skills</h2>
+    <dl class="skills">
+      <dt>Languages</dt><dd>TypeScript, JavaScript, Python, Java, C/C++, SQL</dd>
+      <dt>AI &amp; Security</dt><dd>AI agents, MCP servers, LLM APIs (Gemini, OpenAI), evaluation benchmarks</dd>
+      <dt>Web &amp; Data</dt><dd>React, Next.js, TanStack Start, Node.js, PostgreSQL, MongoDB, Prisma, Tailwind CSS</dd>
+      <dt>Tools</dt><dd>Git, Docker, Cloudflare Workers, Vercel</dd>
+      <dt>Also</dt><dd>CNC lathe programming (FANUC 18-T, Doosan Lynx)</dd>
+    </dl>
+  </section>
+</main>
+</body></html>

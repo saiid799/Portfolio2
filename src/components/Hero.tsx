@@ -1,10 +1,35 @@
 import { m, useScroll, useTransform, useSpring, useMotionValue } from 'motion/react'
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { profile } from '../data'
 import { useI18n } from '../i18n'
 import { usePerf } from '../perf'
 import { Counter, ease, Magnetic, Marquee, SplitLetters } from './fx'
 import { Portrait } from './Portrait'
+import { openCv } from './Cv'
+
+/** The proof you can try: copies the command that runs my published scanner. */
+function CopyCommand() {
+  const [done, setDone] = useState(false)
+  const command = 'npx mcp-verdict'
+  return (
+    <button
+      type="button"
+      dir="ltr"
+      aria-label={command}
+      onClick={() =>
+        navigator.clipboard?.writeText(command).then(() => {
+          setDone(true)
+          setTimeout(() => setDone(false), 1600)
+        })
+      }
+      className="glass flex items-center gap-3 rounded-xl px-4 py-2.5 font-mono text-sm text-paper transition hover:border-acid"
+    >
+      <span aria-hidden className="text-acid">$</span>
+      {command}
+      <span aria-hidden className="ms-2 w-4 text-mute">{done ? '✓' : '⧉'}</span>
+    </button>
+  )
+}
 
 /**
  * One-screen hero (calc(var(--svh)*100)). Phones/tablets: portrait on top, copy below. Desktop: copy start,
@@ -51,14 +76,14 @@ export function Hero({ start }: { start: boolean }) {
       <div aria-hidden className="gridlines pointer-events-none absolute inset-0" />
       <div aria-hidden className="spotlight pointer-events-none absolute inset-0" />
 
-      <div className="hero-art relative flex min-h-0 items-center justify-center pt-16 lg:static lg:pt-0">
+      <div className="hero-art relative flex min-h-0 items-center justify-center pt-16 lg:contents">
         <Portrait start={start} />
       </div>
 
       <m.div
         // scroll-linked parallax fights the collapsing address bar on phones: desktop only
         style={{ ...(lite ? null : { y, opacity: fade }), ['--hf' as string]: factor }}
-        className="hero-copy section-pad relative z-10 flex flex-col justify-end pb-[calc(var(--svh)*3)] pt-[calc(var(--svh)*2)] lg:w-[62%] lg:justify-center lg:pb-0"
+        className="hero-copy section-pad relative z-10 flex flex-col justify-end pb-[calc(var(--svh)*3)] pt-[calc(var(--svh)*2)] lg:w-[62%] lg:justify-center lg:pb-0 lg:pt-20"
       >
         <m.p
           {...fadeUp(0.2)}
@@ -111,6 +136,9 @@ export function Hero({ start }: { start: boolean }) {
               {t.hero.cta2}
             </a>
           </Magnetic>
+          <button type="button" onClick={openCv} className="self-center px-1 py-2 text-sm text-paper underline decoration-acid decoration-2 underline-offset-8 hover:text-acid sm:text-base">
+            {t.cv.hero}
+          </button>
         </m.div>
 
         {/* newest project: on small screens it lives here instead of covering the photo */}
@@ -121,39 +149,26 @@ export function Hero({ start }: { start: boolean }) {
           <span aria-hidden className="rtl:-scale-x-100">↗</span>
         </m.a>
 
-        {/* real numbers, only where the screen is tall enough */}
-        <m.dl {...fadeUp(1.5)} className="mt-[calc(var(--svh)*4.5)] hidden gap-10 border-t border-white/10 pt-[calc(var(--svh)*2.2)] [@media(min-width:1024px)_and_(min-height:700px)]:flex">
-          {[0, 2, 3].map((i) => (
-            <div key={i} className="flex flex-col-reverse">
-              <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-mute">{t.about.stats[i]}</dt>
-              <dd className="display m-0 text-3xl">
-                <bdi dir="ltr">
-                  <Counter to={profile.stats[i].value} suffix={profile.stats[i].suffix} />
-                </bdi>
-              </dd>
-            </div>
-          ))}
-        </m.dl>
+        {/* real numbers and a command anyone can run, only where the screen is tall enough */}
+        <m.div {...fadeUp(1.5)} className="mt-[calc(var(--svh)*4.5)] hidden flex-wrap items-center gap-x-10 gap-y-3 border-t border-white/10 pt-[calc(var(--svh)*2.2)] [@media(min-width:1024px)_and_(min-height:700px)]:flex">
+          <dl className="m-0 flex gap-10">
+            {[0, 2, 3].map((i) => (
+              <div key={i} className="flex flex-col-reverse">
+                <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-mute">{t.about.stats[i]}</dt>
+                <dd className="display m-0 text-3xl 2xl:text-4xl">
+                  <bdi dir="ltr">
+                    <Counter to={profile.stats[i].value} suffix={profile.stats[i].suffix} />
+                  </bdi>
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <CopyCommand />
+        </m.div>
       </m.div>
 
-      {/* scroll cue: a line that keeps drawing down, desktop only */}
-      {!lite && (
-        <m.a
-          href="#about"
-          aria-label={t.nav.about}
-          className="absolute bottom-[calc(var(--svh)*14)] start-[clamp(1.25rem,5vw,5rem)] z-10 hidden flex-col items-center gap-2 no-underline [@media(min-width:1024px)_and_(min-height:700px)]:flex"
-          initial={{ opacity: 0 }}
-          animate={start ? { opacity: 1 } : {}}
-          transition={{ delay: 2, duration: 0.8 }}
-        >
-          <span className="relative h-12 w-px overflow-hidden bg-white/20">
-            <span className="scroll-cue-line absolute inset-x-0 top-0 h-1/2 bg-acid" />
-          </span>
-        </m.a>
-      )}
-
       {/* the lime band: what I do, one glance; leads to the focus section */}
-      <a href="#focus" aria-label={t.nav.focus} className="hero-marquee ribbon relative z-10 block bg-acid text-ink no-underline">
+      <a href="#work" aria-label={t.nav.work} className="hero-marquee ribbon relative z-10 block bg-acid text-ink no-underline">
         <Marquee
           key={t.ribbon[0]}
           mark="ribbon-mark"

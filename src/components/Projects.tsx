@@ -177,11 +177,55 @@ function Visual({ p }: { p: P }) {
 
       {p.kind === 'proof' && <Proof logo={p.logo!} accent={c} />}
 
+      {/* example lines taken from the mcp-verdict README */}
+      {p.kind === 'scan' && (
+        <div className="relative w-[88%] max-w-sm overflow-hidden rounded-xl border border-white/15 bg-black/50 p-4 font-mono text-[11px] leading-relaxed">
+          {['$ npx mcp-verdict', '● remote-bridge · mcp-remote 0.1.15', 'CONFIRMED critical', 'GHSA-6xpm-ggf7-wc3p', 'fix → update to 0.1.16'].map((line, i) => (
+            <m.div
+              key={line}
+              className="truncate"
+              style={{ color: i === 2 ? '#ff8a7a' : i === 4 ? c : undefined }}
+              initial={{ opacity: 0, x: -10 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.6 }}
+              transition={{ duration: 0.35, delay: 0.2 + i * 0.35 }}
+            >
+              {line}
+            </m.div>
+          ))}
+          {run && (
+            <m.span aria-hidden className="absolute inset-x-0 h-px" style={{ background: c, boxShadow: `0 0 14px 2px ${c}` }} animate={{ top: ['0%', '100%'] }} transition={{ duration: 2.8, repeat: Infinity, ease: 'linear' }} />
+          )}
+        </div>
+      )}
+
+      {p.kind === 'bench' && (
+        <div className="relative flex w-[84%] max-w-sm flex-col items-center gap-4 py-5">
+          <div className="display text-5xl" style={{ color: c }}>685</div>
+          <div className="grid w-full grid-cols-[repeat(20,1fr)] gap-1">
+            {Array.from({ length: 100 }, (_, i) => (
+              <m.span
+                key={i}
+                className="aspect-square rounded-full"
+                style={{ background: (i * 7) % 20 < 13 ? c : 'rgba(255,255,255,.2)' }}
+                initial={{ opacity: 0, scale: 0 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true, amount: 0.6 }}
+                transition={{ duration: 0.3, delay: i * 0.012 }}
+              />
+            ))}
+          </div>
+          <div className="font-mono text-[10px] uppercase tracking-widest text-mute">vulnerable · clean</div>
+        </div>
+      )}
+
+      {p.kind !== 'scan' && p.kind !== 'bench' && (
       <span className="absolute bottom-2 start-3 font-mono text-[9px] uppercase tracking-wider text-mute" dir="auto">
         {t.work.illustration}
       </span>
+      )}
 
-      {p.kind !== 'proof' && (
+      {(p.kind === 'ring' || p.kind === 'wave' || p.kind === 'plan') && (
         <span aria-hidden className="pointer-events-none absolute -bottom-10 -right-2 font-serif text-[10rem] italic leading-none opacity-[0.08] sm:text-[12rem]">
           {p.title[0]}
         </span>
@@ -268,10 +312,15 @@ function Focus({ p, i, from, onClose }: { p: P; i: number; from: DOMRect | null;
             </div>
           </div>
           <div className="mt-6 flex flex-wrap gap-3">
-            <a href={p.demo} target="_blank" rel="noopener noreferrer" className="rounded-full px-6 py-3 text-sm font-medium text-black no-underline" style={{ background: p.accent }}>
-              {t.work.live}
+            <a href={p.demo ?? p.code} target="_blank" rel="noopener noreferrer" className="rounded-full px-6 py-3 text-sm font-medium text-black no-underline" style={{ background: p.accent }}>
+              {p.demo ? t.work.live : t.work.github}
             </a>
-            {p.code && (
+            {p.story && (
+              <a href={p.story} className="rounded-full border border-white/25 px-6 py-3 text-sm font-medium text-paper no-underline transition hover:border-acid hover:text-acid">
+                {t.work.story}
+              </a>
+            )}
+            {p.demo && p.code && (
               <a href={p.code} target="_blank" rel="noopener noreferrer" className="rounded-full border border-white/25 px-6 py-3 text-sm font-medium text-paper no-underline transition hover:border-acid hover:text-acid">
                 {t.work.code}
               </a>
@@ -404,16 +453,21 @@ function Card({ p, i, total }: { p: P; i: number; total: number }) {
 
           <div className="mt-6 flex flex-wrap gap-3 sm:mt-8">
             <a
-              href={p.demo}
+              href={p.demo ?? p.code}
               target="_blank"
               rel="noopener noreferrer"
               data-cursor="Open"
               className="rounded-full px-6 py-3 text-sm font-medium text-black no-underline"
               style={{ background: accent }}
             >
-              {t.work.live}
+              {p.demo ? t.work.live : t.work.github}
             </a>
-            {p.code && (
+            {p.story && (
+              <a href={p.story} className="rounded-full border border-white/25 px-6 py-3 text-sm font-medium text-paper no-underline transition hover:border-acid hover:text-acid">
+                {t.work.story}
+              </a>
+            )}
+            {p.demo && p.code && (
               <a
                 href={p.code}
                 target="_blank"
@@ -455,9 +509,24 @@ export function Projects() {
           <span className="accent">{t.work.b}</span>
         </h2>
       </Reveal>
-      {projects.map((p, i) => (
-        <Card key={p.title} p={p} i={i} total={projects.length} />
-      ))}
+      {projects.map((p, i) => p.featured && <Card key={p.title} p={p} i={i} total={projects.filter((x) => x.featured).length} />)}
+
+      <h3 className="display mb-6 mt-14 text-2xl sm:text-3xl">{t.work.more}</h3>
+      <ul className="grid gap-4 md:grid-cols-3">
+        {projects.map(
+          (p, i) =>
+            !p.featured && (
+              <li key={p.title} className="flex flex-col rounded-2xl border border-white/10 p-5 transition duration-300 hover:-translate-y-1 hover:border-acid/60">
+                <h4 className="display text-xl" dir="ltr" style={{ textAlign: 'start', color: p.accent }}>{p.title}</h4>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-paper/80">{t.work.items[i].plain}</p>
+                <div className="mt-4 flex flex-wrap gap-4 text-sm">
+                  <a href={p.demo} target="_blank" rel="noopener noreferrer" className="text-acid underline underline-offset-4">{t.work.live}</a>
+                  <a href={p.code} target="_blank" rel="noopener noreferrer" className="text-paper underline underline-offset-4">{t.work.code}</a>
+                </div>
+              </li>
+            ),
+        )}
+      </ul>
     </section>
   )
 }

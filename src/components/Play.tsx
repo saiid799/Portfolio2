@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { projects } from '../data'
 import { useI18n } from '../i18n'
 import { Reveal } from './fx'
+import { play, spark } from '../sound'
 
 type Pick = number | 'ask'
 /** name = index into t.play.names. All records are invented for the puzzle. */
@@ -29,10 +30,16 @@ export function Play() {
   const round = rounds[step]
   const answered = pick !== null
 
-  const choose = (value: Pick) => {
+  const choose = (value: Pick, el: HTMLElement) => {
     if (answered) return
     setPick(value)
-    if (value === round.answer) setScore((s) => s + 1)
+    const right = value === round.answer
+    play(right ? 'right' : 'wrong')
+    if (right) {
+      setScore((s) => s + 1)
+      const r = el.getBoundingClientRect()
+      spark(r.left + r.width / 2, r.top + r.height / 2, 18, 90)
+    }
   }
   const next = () => {
     setPick(null)
@@ -92,7 +99,7 @@ export function Play() {
               <p className="mt-6 text-lg font-semibold">{p.question}</p>
               <div className="mt-3 grid gap-2.5 sm:grid-cols-3">
                 {round.bills.map((bill, i) => (
-                  <button key={bill.id} type="button" onClick={() => choose(i)} aria-disabled={answered} className={`rounded-2xl border p-4 text-start transition duration-200 ${tone(i)}`}>
+                  <button key={bill.id} type="button" data-silent onClick={(e) => choose(i, e.currentTarget)} aria-disabled={answered} className={`rounded-2xl border p-4 text-start transition duration-200 ${tone(i)}`}>
                     <span className="flex items-center justify-between gap-2 font-mono text-[11px] text-mute">
                       <bdi dir="ltr">🧾 {bill.id}</bdi>
                       <span aria-hidden className="text-base text-paper">{mark(i)}</span>
@@ -104,7 +111,7 @@ export function Play() {
                   </button>
                 ))}
               </div>
-              <button type="button" onClick={() => choose('ask')} aria-disabled={answered} className={`mt-2.5 flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl border px-4 py-3 font-semibold transition duration-200 ${tone('ask')}`}>
+              <button type="button" data-silent onClick={(e) => choose('ask', e.currentTarget)} aria-disabled={answered} className={`mt-2.5 flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl border px-4 py-3 font-semibold transition duration-200 ${tone('ask')}`}>
                 🙋 {p.ask} <span aria-hidden>{mark('ask')}</span>
               </button>
 

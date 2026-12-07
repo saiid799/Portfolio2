@@ -2,6 +2,39 @@ import { AnimatePresence, m, useMotionValueEvent, useScroll } from 'motion/react
 import { useEffect, useState } from 'react'
 import { LANGS, useI18n } from '../i18n'
 import { ease, Magnetic } from './fx'
+import { play, setSoundOn, soundOn } from '../sound'
+import { openCv } from './Cv'
+
+function SoundToggle() {
+  const { t } = useI18n()
+  const [on, setOn] = useState(false)
+  useEffect(() => {
+    const sync = () => setOn(soundOn())
+    sync()
+    window.addEventListener('sound-change', sync)
+    return () => window.removeEventListener('sound-change', sync)
+  }, [])
+  return (
+    <button
+      type="button"
+      data-silent
+      aria-pressed={on}
+      aria-label={t.nav.sound}
+      title={t.nav.sound}
+      onClick={() => {
+        setSoundOn(!on)
+        setOn(!on)
+        play('right') // silent when just turned off
+      }}
+      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/25 text-white/80 hover:text-white"
+    >
+      <svg aria-hidden viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M4 9v6h4l5 4V5L8 9z" />
+        <path d={on ? 'M16.5 8.5a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12' : 'M17 9l5 6M22 9l-5 6'} />
+      </svg>
+    </button>
+  )
+}
 
 /** Pill switcher with a sliding highlight. */
 function LangSwitch({ className = '' }: { className?: string }) {
@@ -81,10 +114,9 @@ export function Nav({ show }: { show: boolean }) {
   }, [open])
 
   const links: [string, string][] = [
-    [t.nav.about, '#about'],
-    [t.nav.focus, '#focus'],
-    [t.nav.skills, '#skills'],
     [t.nav.work, '#work'],
+    [t.nav.about, '#about'],
+    [t.nav.skills, '#skills'],
     [t.nav.journey, '#journey'],
     [t.nav.contact, '#contact'],
   ]
@@ -113,6 +145,10 @@ export function Nav({ show }: { show: boolean }) {
         </nav>
 
         <div className="flex items-center gap-2 sm:gap-3">
+          <SoundToggle />
+          <button type="button" onClick={openCv} aria-label={t.cv.open} className="flex h-10 shrink-0 items-center rounded-full border border-acid px-3.5 font-mono text-xs font-semibold text-acid hover:bg-acid hover:text-ink">
+            CV
+          </button>
           <TextSize className="hidden md:flex" />
           <LangSwitch className="hidden sm:flex" />
           <Magnetic strength={0.25}>

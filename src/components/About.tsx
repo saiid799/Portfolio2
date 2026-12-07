@@ -1,70 +1,6 @@
-import { m } from 'motion/react'
-import { useState } from 'react'
-import { demandLinks, facts, profile } from '../data'
+import { facts } from '../data'
 import { useI18n } from '../i18n'
-import { Counter, ease, Reveal } from './fx'
-
-const LEVEL: Record<string, number> = { top: 5, big: 5, steady: 4, grow: 4, rare: 3 }
-
-function Demand() {
-  const { t } = useI18n()
-  const d = t.about.demand
-  const [i, setI] = useState(0)
-  return (
-    <div className="mt-14 sm:mt-24">
-      <Reveal>
-        <h2 className="display text-3xl sm:text-5xl">{d.title}</h2>
-        <p className="mt-3 max-w-2xl text-base text-paper/75 sm:text-lg">{d.intro}</p>
-      </Reveal>
-      <ul className="mt-8 border-b border-white/15 sm:mt-10">
-        {d.items.map((x, k) => {
-          const open = k === i
-          return (
-            <li key={x.name} className="border-t border-white/15">
-              <button
-                type="button"
-                aria-expanded={open}
-                onClick={() => setI(k)}
-                className="group flex min-h-14 w-full items-baseline gap-4 py-4 text-start sm:gap-8 sm:py-5"
-              >
-                <span className="w-7 shrink-0 font-mono text-xs text-mute">0{k + 1}</span>
-                <span className={`display flex-1 text-xl transition-colors sm:text-3xl ${open ? 'text-acid' : 'text-paper group-hover:text-acid'}`}>{x.name}</span>
-                <span aria-hidden className="hidden gap-[3px] sm:flex">
-                  {[1, 2, 3, 4, 5].map((n) => (
-                    <span key={n} className={`h-3 w-1.5 rounded-sm ${n <= (LEVEL[x.signal] ?? 3) ? 'bg-acid' : 'bg-white/15'}`} />
-                  ))}
-                </span>
-                <span className="font-mono text-[11px] uppercase tracking-wider text-mute">{d.signals[x.signal as keyof typeof d.signals]}</span>
-                <span aria-hidden className={`font-mono text-lg text-acid transition-transform duration-300 ${open ? 'rotate-45' : ''}`}>+</span>
-              </button>
-              {open && (
-                <m.div
-                  className="grid gap-6 pb-8 ps-11 sm:grid-cols-2 sm:gap-10 sm:ps-[3.75rem]"
-                  initial={{ opacity: 0, y: -6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.35, ease }}
-                >
-                  <div>
-                    <p className="eyebrow mb-2">{d.why}</p>
-                    <p className="text-base leading-relaxed text-paper/85 sm:text-lg">{x.why}</p>
-                  </div>
-                  <div>
-                    <p className="eyebrow mb-2">{d.proof}</p>
-                    <p className="text-base leading-relaxed text-paper/85 sm:text-lg">{x.proof}</p>
-                    <a href={demandLinks[k]} className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm text-acid underline underline-offset-4">
-                      {d.see} <span aria-hidden className="rtl:-scale-x-100">→</span>
-                    </a>
-                  </div>
-                </m.div>
-              )}
-            </li>
-          )
-        })}
-      </ul>
-      <p className="mt-4 text-xs text-mute">{d.note}</p>
-    </div>
-  )
-}
+import { Reveal } from './fx'
 
 export function About() {
   const { t } = useI18n()
@@ -93,19 +29,6 @@ export function About() {
           ))}
         </dl>
       </div>
-
-      <Demand />
-
-      <dl className="mt-16 grid grid-cols-2 gap-x-6 gap-y-10 border-t border-white/15 pt-8 sm:mt-24 lg:grid-cols-4">
-        {profile.stats.map((s, i) => (
-          <Reveal key={i} delay={i * 0.08} y={20}>
-            <dd className="font-serif text-6xl italic leading-none text-acid sm:text-8xl">
-              <Counter to={s.value} suffix={s.suffix} />
-            </dd>
-            <dt className="mt-3 text-sm text-paper/75 sm:text-base">{t.about.stats[i]}</dt>
-          </Reveal>
-        ))}
-      </dl>
 
       <div className="mt-16 grid gap-8 sm:mt-24 lg:grid-cols-[minmax(0,18rem)_1fr] lg:gap-16">
         <Reveal>

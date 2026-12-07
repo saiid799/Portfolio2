@@ -1,0 +1,80 @@
+import { AnimatePresence, m } from 'motion/react'
+import { useEffect, useRef, useState } from 'react'
+import { useI18n } from '../i18n'
+
+const PDF = '/cv/Ali-Mahmoud-Ali-CV.pdf'
+
+/** Opening the CV sets #cv, so `yoursite/#cv` is a link you can send straight to a recruiter. */
+export const openCv = () => {
+  location.hash = 'cv'
+}
+
+export function Cv() {
+  const { t } = useI18n()
+  const [open, setOpen] = useState(false)
+  const closeBtn = useRef<HTMLButtonElement>(null)
+
+  useEffect(() => {
+    const sync = () => setOpen(location.hash === '#cv')
+    sync()
+    window.addEventListener('hashchange', sync)
+    return () => window.removeEventListener('hashchange', sync)
+  }, [])
+
+  const close = () => {
+    history.replaceState(null, '', location.pathname + location.search)
+    setOpen(false)
+  }
+
+  useEffect(() => {
+    if (!open) return
+    const before = document.activeElement as HTMLElement | null
+    document.body.style.overflow = 'hidden'
+    closeBtn.current?.focus()
+    const key = (e: KeyboardEvent) => e.key === 'Escape' && close()
+    window.addEventListener('keydown', key)
+    return () => {
+      document.body.style.overflow = ''
+      window.removeEventListener('keydown', key)
+      before?.focus()
+    }
+  }, [open])
+
+  return (
+    <AnimatePresence>
+      {open && (
+        <m.div className="fixed inset-0 z-[110] flex items-center justify-center p-3 sm:p-6" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} role="dialog" aria-modal="true" aria-label={t.cv.hero}>
+          <div className="absolute inset-0 bg-black/85 backdrop-blur-sm" onClick={close} />
+          <m.div
+            className="relative flex max-h-full w-full max-w-2xl flex-col overflow-hidden rounded-3xl border border-white/15 bg-ink"
+            initial={{ y: 60, scale: 0.94 }}
+            animate={{ y: 0, scale: 1 }}
+            exit={{ y: 30, scale: 0.96 }}
+            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <div className="flex items-start justify-between gap-4 p-4 sm:p-5">
+              <div>
+                <h2 className="display text-xl sm:text-2xl">{t.cv.hero}</h2>
+                <p className="mt-1 text-sm text-paper/70">{t.cv.intro}</p>
+              </div>
+              <button ref={closeBtn} type="button" onClick={close} aria-label={t.cv.close} className="glass flex h-10 w-10 shrink-0 items-center justify-center rounded-full">
+                ✕
+              </button>
+            </div>
+            <div className="min-h-0 flex-1 overflow-y-auto px-4 sm:px-5">
+              <img src="/cv/preview.png" alt="CV — Ali Mahmoud Ali" width={1191} height={1685} className="w-full rounded-xl" />
+            </div>
+            <div className="flex flex-wrap gap-3 p-4 sm:p-5">
+              <a href={PDF} download className="rounded-full bg-acid px-6 py-3 font-semibold text-ink no-underline">
+                {t.cv.download} ↓
+              </a>
+              <a href={PDF} target="_blank" rel="noopener" className="glass rounded-full px-6 py-3 font-medium text-paper no-underline">
+                {t.cv.full} ↗
+              </a>
+            </div>
+          </m.div>
+        </m.div>
+      )}
+    </AnimatePresence>
+  )
+}

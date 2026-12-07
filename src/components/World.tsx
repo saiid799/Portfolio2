@@ -45,7 +45,7 @@ const easeOutCubic = (x: number) => 1 - Math.pow(1 - x, 3)
  * Only truly constrained devices keep the planet still: a measured low frame rate, data-saver,
  * a slow connection or very weak hardware. A reduced-motion OS setting alone does not stop it.
  */
-function lowEnd(): boolean {
+export function lowEnd(): boolean {
   const n = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean; effectiveType?: string } }
   let measuredSlow = false
   try {
