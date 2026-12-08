@@ -1,6 +1,7 @@
 import { skills } from '../data'
 import { useI18n } from '../i18n'
 import { Reveal } from './fx'
+import { SkillLogo } from './SkillLogo'
 
 /** one small line icon per skill group, same order as t.skills.groups */
 const ICON_PATHS: string[][] = [
@@ -54,8 +55,8 @@ export function Skills() {
               </div>
               <ul className="grid grid-cols-2 gap-x-5 self-start sm:gap-x-8 xl:grid-cols-3" dir="ltr">
                 {items.map((x) => (
-                  <li key={x} className="flex items-baseline gap-3 border-b border-white/10 py-3 text-base text-paper transition-colors hover:text-acid sm:text-xl">
-                    <span aria-hidden className="size-1.5 shrink-0 translate-y-[-2px] rounded-full bg-acid/70" />
+                  <li key={x} className="flex items-center gap-3 border-b border-white/10 py-3 text-base text-paper transition-colors hover:text-acid sm:text-xl">
+                    <SkillLogo name={x} />
                     {x}
                   </li>
                 ))}

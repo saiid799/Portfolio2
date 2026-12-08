@@ -99,6 +99,7 @@ const en = {
     proof: { cases: 'public test cases', matched: 'matched in the Daliil test', wrong: 'wrong matches, standard set' },
   },
   play: {
+    checks: ['Name', 'Amount', 'Note'],
     eyebrow: 'Try it yourself',
     a: 'Can you match ',
     b: 'the money?',
@@ -169,7 +170,7 @@ const en = {
       { period: '2021 — Summer 2025', title: 'B.Sc. Computer Engineering', place: 'University', hook: 'Four years of learning how software and machines really work, from the inside.', text: 'Bachelor’s degree focused on software development and artificial intelligence.', points: ['Software development', 'AI / ML fundamentals', 'System design'] },
     ],
   },
-  cv: { open: 'Open my CV', hero: 'My CV in 30 seconds', intro: 'One page: projects, numbers, contact.', download: 'Download PDF', full: 'Open full size', close: 'Close' },
+  cv: { open: 'Open my CV', hero: 'My CV in 30 seconds', intro: 'One page, large clear text. Choose a language.', language: 'CV language', photo: 'With photo', download: 'Download PDF', full: 'Open full size', close: 'Close' },
   contact: {
     eyebrow: '( 05 ) Contact',
     intro: 'Have an idea, a problem or just a question? Say hello. A short message is enough to start.',
@@ -278,6 +279,7 @@ const ar: Dict = {
     proof: { cases: 'حالة اختبار علنية', matched: 'تمت مطابقتها في اختبار دليل', wrong: 'مطابقات خاطئة، المجموعة القياسية' },
   },
   play: {
+    checks: ['الاسم', 'المبلغ', 'الملاحظة'],
     eyebrow: 'جرّب بنفسك',
     a: 'هل تستطيع ',
     b: 'مطابقة المال؟',
@@ -348,7 +350,7 @@ const ar: Dict = {
       { period: '2021 — صيف 2025', title: 'بكالوريوس هندسة الحاسوب', place: 'الجامعة', hook: 'أربع سنوات أفهم فيها كيف تعمل البرمجيات والآلات من الداخل.', text: 'درجة البكالوريوس مع تركيز على تطوير البرمجيات والذكاء الاصطناعي.', points: ['تطوير البرمجيات', 'أساسيات الذكاء الاصطناعي', 'تصميم الأنظمة'] },
     ],
   },
-  cv: { open: 'افتح سيرتي الذاتية', hero: 'سيرتي في 30 ثانية', intro: 'صفحة واحدة: المشاريع والأرقام والتواصل. (بالإنجليزية)', download: 'تنزيل PDF', full: 'فتح بالحجم الكامل', close: 'إغلاق' },
+  cv: { open: 'افتح سيرتي الذاتية', hero: 'سيرتي في 30 ثانية', intro: 'صفحة واحدة بخط كبير وواضح. اختر اللغة.', language: 'لغة السيرة', photo: 'مع الصورة', download: 'تنزيل PDF', full: 'فتح بالحجم الكامل', close: 'إغلاق' },
   contact: {
     eyebrow: '( 05 ) تواصل',
     intro: 'لديك فكرة أو مشكلة أو سؤال؟ قل مرحباً. رسالة قصيرة تكفي لنبدأ.',
@@ -456,6 +458,7 @@ const tr: Dict = {
     proof: { cases: 'herkese açık test vakası', matched: 'Daliil testinde eşleşti', wrong: 'yanlış eşleşme, standart set' },
   },
   play: {
+    checks: ['İsim', 'Tutar', 'Not'],
     eyebrow: 'Kendin dene',
     a: 'Parayı ',
     b: 'eşleştirebilir misin?',
@@ -526,7 +529,7 @@ const tr: Dict = {
       { period: '2021 — Yaz 2025', title: 'Bilgisayar Mühendisliği Lisans', place: 'Üniversite', hook: 'Yazılımın ve makinelerin içte nasıl çalıştığını dört yıl boyunca öğrendim.', text: 'Yazılım geliştirme ve yapay zekâ odaklı lisans eğitimi.', points: ['Yazılım geliştirme', 'Yapay zekâ / ML temelleri', 'Sistem tasarımı'] },
     ],
   },
-  cv: { open: 'CV’mi aç', hero: '30 saniyede CV’m', intro: 'Tek sayfa: projeler, rakamlar, iletişim. (İngilizce)', download: 'PDF indir', full: 'Tam boyutta aç', close: 'Kapat' },
+  cv: { open: 'CV’mi aç', hero: '30 saniyede CV’m', intro: 'Tek sayfa, büyük ve net yazı. Dil seçin.', language: 'CV dili', photo: 'Fotoğraflı', download: 'PDF indir', full: 'Tam boyutta aç', close: 'Kapat' },
   contact: {
     eyebrow: '( 05 ) İletişim',
     intro: 'Bir fikrin, bir sorunun ya da sadece bir sorun var mı? Merhaba de. Kısa bir mesaj başlamak için yeter.',
@@ -634,6 +637,7 @@ const so: Dict = {
     proof: { cases: 'kiis tijaabo oo guud', matched: 'la isku waafajiyay tijaabada Daliil', wrong: 'isku-xirid khaldan, xaddiga caadiga ah' },
   },
   play: {
+    checks: ['Magaca', 'Lacagta', 'Qoraalka'],
     eyebrow: 'Adigu tijaabi',
     a: 'Ma isu aadin kartaa ',
     b: 'lacagta?',
@@ -704,7 +708,7 @@ const so: Dict = {
       { period: '2021 — Xagaagii 2025', title: 'B.Sc. Injineerinka Kombiyuutarka', place: 'Jaamacad', hook: 'Afar sano oo aan ku baranayay sida software-ka iyo mashiinnadu dhabta ugu shaqeeyaan.', text: 'Shahaado koowaad oo ku saleysan horumarinta software-ka iyo sirdoonka macmalka ah.', points: ['Horumarinta software-ka', 'Aasaaska AI / ML', 'Naqshadaynta nidaamka'] },
     ],
   },
-  cv: { open: 'Fur CV-gayga', hero: 'CV-gayga 30 ilbiriqsi', intro: 'Hal bog: mashaariic, tirooyin, xiriir. (Ingiriisi)', download: 'Soo deji PDF', full: 'Fur si buuxda', close: 'Xir' },
+  cv: { open: 'Fur CV-gayga', hero: 'CV-gayga 30 ilbiriqsi', intro: 'Hal bog, qoraal weyn oo cad. Dooro luqadda.', language: 'Luqadda CV-ga', photo: 'Sawir leh', download: 'Soo deji PDF', full: 'Fur si buuxda', close: 'Xir' },
   contact: {
     eyebrow: '( 05 ) La xiriir',
     intro: 'Fikrad, dhibaato ama su’aal ayaad leedahay? Salaan dir. Fariin gaaban ayaa ku filan inaan bilowno.',

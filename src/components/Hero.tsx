@@ -87,7 +87,7 @@ export function Hero({ start }: { start: boolean }) {
       >
         <m.p
           {...fadeUp(0.2)}
-          className="glass mb-[calc(var(--svh)*2)] flex items-center gap-2.5 self-start rounded-full px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.1em] sm:text-xs"
+          className="glass mb-[calc(var(--svh)*2)] flex items-center gap-2.5 self-start rounded-full px-4 py-1.5 font-mono text-[0.6875rem] uppercase tracking-[0.1em] sm:text-xs"
         >
           <span className="relative flex h-2 w-2 shrink-0">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-acid opacity-75" />
@@ -136,13 +136,13 @@ export function Hero({ start }: { start: boolean }) {
               {t.hero.cta2}
             </a>
           </Magnetic>
-          <button type="button" onClick={openCv} className="self-center px-1 py-2 text-sm text-paper underline decoration-acid decoration-2 underline-offset-8 hover:text-acid sm:text-base">
+          <button type="button" onClick={openCv} className="min-h-10 self-center px-1 py-2 text-sm text-paper underline decoration-acid decoration-2 underline-offset-8 hover:text-acid sm:text-base">
             {t.cv.hero}
           </button>
         </m.div>
 
         {/* newest project: on small screens it lives here instead of covering the photo */}
-        <m.a {...fadeUp(1.45)} href="#work" className="mt-4 inline-flex items-center gap-2 self-start font-mono text-[11px] uppercase tracking-[0.12em] text-paper/80 no-underline lg:hidden">
+        <m.a {...fadeUp(1.45)} href="#work" className="mt-4 inline-flex items-center gap-2 self-start font-mono text-[0.6875rem] uppercase tracking-[0.12em] text-paper/80 no-underline lg:hidden">
           <img src="/favicon-daliil.svg" alt="" width={24} height={24} className="h-6 w-6 rounded-lg" />
           <span className="text-acid">{t.hero.latest}</span>
           <bdi>Daliil</bdi>
@@ -154,7 +154,7 @@ export function Hero({ start }: { start: boolean }) {
           <dl className="m-0 flex gap-10">
             {[0, 2, 3].map((i) => (
               <div key={i} className="flex flex-col-reverse">
-                <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-mute">{t.about.stats[i]}</dt>
+                <dt className="font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-mute">{t.about.stats[i]}</dt>
                 <dd className="display m-0 text-3xl 2xl:text-4xl">
                   <bdi dir="ltr">
                     <Counter to={profile.stats[i].value} suffix={profile.stats[i].suffix} />

@@ -42,7 +42,7 @@ function Proof({ logo, accent }: { logo: string; accent: string }) {
             viewport={once}
             transition={{ duration: 0.7, delay: 0.15 + i * 0.2, ease: out }}
           >
-            <div className="font-mono text-[10px] text-mute">{r.tag}</div>
+            <div className="font-mono text-[0.6875rem] text-mute">{r.tag}</div>
             <div className="mt-1 flex items-center justify-between gap-3 text-[13px]">
               <span className="truncate font-semibold">{r.name}</span>
               <span className="shrink-0 font-mono">{r.value}</span>
@@ -54,7 +54,7 @@ function Proof({ logo, accent }: { logo: string; accent: string }) {
         {['Same amount', 'Same name', 'Invoice no.'].map((label, i) => (
           <m.span
             key={label}
-            className="flex items-center gap-1.5 rounded-full border border-[#2ea99a]/50 bg-[#2ea99a]/15 px-3 py-1 font-mono text-[10px] uppercase tracking-wider"
+            className="flex items-center gap-1.5 rounded-full border border-[#2ea99a]/50 bg-[#2ea99a]/15 px-3 py-1 font-mono text-[0.6875rem] uppercase tracking-wider"
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={once}
@@ -109,13 +109,13 @@ function Visual({ p }: { p: P }) {
           </svg>
           <div className="absolute top-[2.6rem] text-center sm:top-[3.3rem]">
             <div className="display text-3xl sm:text-4xl">1,840</div>
-            <div className="font-mono text-[10px] uppercase tracking-widest text-mute">kcal</div>
+            <div className="font-mono text-[0.6875rem] uppercase tracking-widest text-mute">kcal</div>
           </div>
           <div className="flex gap-2">
             {['Protein', 'Carbs', 'Fat'].map((label, i) => (
               <m.span
                 key={label}
-                className="rounded-full border border-white/15 px-3 py-1 font-mono text-[10px] uppercase tracking-wider"
+                className="rounded-full border border-white/15 px-3 py-1 font-mono text-[0.6875rem] uppercase tracking-wider"
                 animate={run ? { y: [0, -5, 0] } : { y: 0 }}
                 transition={{ duration: 3, delay: i * 0.3, ...loop }}
               >
@@ -165,11 +165,11 @@ function Visual({ p }: { p: P }) {
               viewport={{ once: true, amount: 0.6 }}
               transition={{ duration: 0.5, delay: i * 0.09, ease: [0.23, 1, 0.32, 1] }}
             >
-              <span className="font-mono text-[11px] text-mute">Day {day}</span>
+              <span className="font-mono text-[0.6875rem] text-mute">Day {day}</span>
               <span className="h-1.5 flex-1 rounded-full" style={{ background: `linear-gradient(90deg, ${c}, ${soft})`, maxWidth: `${[82, 64, 90, 52][i]}%` }} />
             </m.div>
           ))}
-          <span className="self-center rounded-full px-4 py-1 font-mono text-[11px] font-bold text-black" style={{ background: c }}>
+          <span className="self-center rounded-full px-4 py-1 font-mono text-[0.6875rem] font-bold text-black" style={{ background: c }}>
             PDF ↓
           </span>
         </div>
@@ -179,7 +179,7 @@ function Visual({ p }: { p: P }) {
 
       {/* example lines taken from the mcp-verdict README */}
       {p.kind === 'scan' && (
-        <div className="relative w-[88%] max-w-sm overflow-hidden rounded-xl border border-white/15 bg-black/50 p-4 font-mono text-[11px] leading-relaxed">
+        <div className="relative w-[88%] max-w-sm overflow-hidden rounded-xl border border-white/15 bg-black/50 p-4 font-mono text-[0.6875rem] leading-relaxed">
           {['$ npx mcp-verdict', '● remote-bridge · mcp-remote 0.1.15', 'CONFIRMED critical', 'GHSA-6xpm-ggf7-wc3p', 'fix → update to 0.1.16'].map((line, i) => (
             <m.div
               key={line}
@@ -215,12 +215,12 @@ function Visual({ p }: { p: P }) {
               />
             ))}
           </div>
-          <div className="font-mono text-[10px] uppercase tracking-widest text-mute">vulnerable · clean</div>
+          <div className="font-mono text-[0.6875rem] uppercase tracking-widest text-mute">vulnerable · clean</div>
         </div>
       )}
 
       {p.kind !== 'scan' && p.kind !== 'bench' && (
-      <span className="absolute bottom-2 start-3 font-mono text-[9px] uppercase tracking-wider text-mute" dir="auto">
+      <span className="absolute bottom-2 start-3 font-mono text-[0.6875rem] uppercase tracking-wider text-mute" dir="auto">
         {t.work.illustration}
       </span>
       )}
@@ -305,7 +305,7 @@ function Focus({ p, i, from, onClose }: { p: P; i: number; from: DOMRect | null;
             <p className="mt-3 text-sm leading-relaxed text-paper/70">{info.description}</p>
             <div className="mt-5 flex flex-wrap gap-2" dir="ltr">
               {p.stack.map((s) => (
-                <span key={s} className="rounded-full border border-white/15 px-3 py-1 font-mono text-[11px] text-paper/70">
+                <span key={s} className="rounded-full border border-white/15 px-3 py-1 font-mono text-[0.6875rem] text-paper/70">
                   {s}
                 </span>
               ))}
@@ -444,7 +444,7 @@ function Card({ p, i, total }: { p: P; i: number; total: number }) {
             <p className="mt-3 max-w-md text-sm leading-relaxed text-paper/70">{info.description}</p>
             <div className="mt-5 flex flex-wrap gap-2 sm:mt-6" dir="ltr">
               {p.stack.map((s) => (
-                <span key={s} className="rounded-full border border-white/15 px-3 py-1 font-mono text-[11px] text-paper/70">
+                <span key={s} className="rounded-full border border-white/15 px-3 py-1 font-mono text-[0.6875rem] text-paper/70">
                   {s}
                 </span>
               ))}

@@ -53,7 +53,8 @@ function LangSwitch({ className = '' }: { className?: string }) {
           title={l.native}
           aria-pressed={lang === l.code}
           lang={l.code}
-          className={`relative z-10 min-w-9 rounded-full px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-wider transition-colors ${
+          dir={l.code === 'ar' ? 'rtl' : 'ltr'}
+          className={`relative z-10 min-w-9 rounded-full px-2.5 py-1.5 font-mono text-[0.6875rem] uppercase transition-colors ${l.code === 'ar' ? '' : 'tracking-wider'} ${
             lang === l.code ? 'text-black' : 'text-white/80 hover:text-white'
           }`}
         >
@@ -80,7 +81,7 @@ function TextSize({ className = '' }: { className?: string }) {
   const btn = 'flex h-8 w-8 items-center justify-center rounded-full font-mono text-white/80 transition-colors hover:text-white disabled:opacity-30'
   return (
     <div dir="ltr" className={`items-center rounded-full border border-white/25 p-0.5 ${className}`} role="group" aria-label={t.nav.textSize}>
-      <button type="button" className={`${btn} text-[11px]`} disabled={i === 0} onClick={() => setI(i - 1)} aria-label={`${t.nav.textSize} −`}>
+      <button type="button" className={`${btn} text-[0.6875rem]`} disabled={i === 0} onClick={() => setI(i - 1)} aria-label={`${t.nav.textSize} −`}>
         A−
       </button>
       <button type="button" className={`${btn} text-sm`} disabled={i === SIZES.length - 1} onClick={() => setI(i + 1)} aria-label={`${t.nav.textSize} +`}>
@@ -137,7 +138,7 @@ export function Nav({ show }: { show: boolean }) {
 
         <nav className="hidden gap-4 lg:flex xl:gap-7">
           {links.map(([l, h]) => (
-            <a key={h} href={h} className="group relative font-mono text-[11px] uppercase tracking-[0.1em] text-white no-underline xl:text-xs xl:tracking-[0.18em]">
+            <a key={h} href={h} className="group relative font-mono text-[0.6875rem] uppercase tracking-[0.1em] text-white no-underline xl:text-xs xl:tracking-[0.18em]">
               {l}
               <span className="absolute -bottom-1 left-0 h-px w-full origin-right scale-x-0 bg-acid transition-transform duration-500 group-hover:origin-left group-hover:scale-x-100" />
             </a>

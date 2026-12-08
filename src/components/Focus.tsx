@@ -66,7 +66,7 @@ export function Focus() {
                     ))}
                   </div>
                   <p className="mt-5 flex max-w-xl items-baseline gap-3 border-s-2 border-acid ps-4 text-base text-paper/85">
-                    <span className="shrink-0 font-mono text-[10px] uppercase tracking-wider text-acid">{t.focus.likeLabel}</span>
+                    <span className="shrink-0 font-mono text-[0.6875rem] uppercase tracking-wider text-acid">{t.focus.likeLabel}</span>
                     <span>{item.like}</span>
                   </p>
                   <p className="mt-4 font-mono text-xs text-mute" dir="ltr">{area.tags.join(' · ')}</p>

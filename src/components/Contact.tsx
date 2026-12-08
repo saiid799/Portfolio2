@@ -138,7 +138,7 @@ export function Contact() {
         className="mt-16 border-t border-white/10 py-5 font-serif text-4xl italic text-paper/20 sm:mt-24 sm:py-6 sm:text-8xl"
         items={[...t.contact.marquee, profile.phone]}
       />
-      <footer className="section-pad flex flex-wrap justify-between gap-4 border-t border-white/10 py-6 font-mono text-[11px] uppercase tracking-[0.18em] text-mute sm:py-8 sm:text-xs">
+      <footer className="section-pad flex flex-wrap justify-between gap-4 border-t border-white/10 py-6 font-mono text-[0.6875rem] uppercase tracking-[0.18em] text-mute sm:py-8 sm:text-xs">
         <span>© {new Date().getFullYear()} {t.name}</span>
         <a href="#top" className="text-mute no-underline hover:text-acid">{t.contact.top}</a>
       </footer>

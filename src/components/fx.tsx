@@ -61,7 +61,7 @@ export function Preloader({ onDone }: { onDone: () => void }) {
         gone ? 'pointer-events-none invisible -translate-y-full' : ''
       }`}
     >
-      <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-mute sm:text-xs">
+      <div className="font-mono text-[0.6875rem] uppercase tracking-[0.2em] text-mute sm:text-xs">
         {t.name}
         <br />
         {t.preloader} — {new Date().getFullYear()}
@@ -120,7 +120,7 @@ export function Cursor() {
         style={{ x: sx, y: sy, translateX: '-50%', translateY: '-50%' }}
       />
       <m.div
-        className="pointer-events-none fixed left-0 top-0 z-[94] flex items-center justify-center rounded-full border border-acid/70 font-mono text-[10px] uppercase tracking-widest text-ink"
+        className="pointer-events-none fixed left-0 top-0 z-[94] flex items-center justify-center rounded-full border border-acid/70 font-mono text-[0.6875rem] uppercase tracking-widest text-ink"
         style={{ x: rx, y: ry, translateX: '-50%', translateY: '-50%' }}
         animate={{
           width: label ? 88 : big ? 56 : 34,

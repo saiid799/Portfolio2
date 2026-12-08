@@ -107,7 +107,7 @@ function Proof({ labels }: { labels: { cases: string; matched: string; wrong: st
             transition={{ delay: 1.2 + i * 0.2, duration: 0.6, ease }}
           >
             <div className="display text-2xl">{v}</div>
-            <div className="font-mono text-[10px] uppercase tracking-wider text-mute">{l}</div>
+            <div className="font-mono text-[0.6875rem] uppercase tracking-wider text-mute">{l}</div>
           </m.div>
         ))}
       </div>
@@ -159,11 +159,11 @@ function Scene({ i, active, pinned }: { i: number; active: boolean; pinned: bool
         <button
           type="button"
           onClick={() => setRun((r) => r + 1)}
-          className="absolute bottom-3 end-3 flex min-h-9 items-center gap-1.5 rounded-full border border-white/20 px-3 font-mono text-[10px] uppercase tracking-wider text-paper/80 transition hover:border-acid hover:text-acid"
+          className="absolute bottom-3 end-3 flex min-h-9 items-center gap-1.5 rounded-full border border-white/20 px-3 font-mono text-[0.6875rem] uppercase tracking-wider text-paper/80 transition hover:border-acid hover:text-acid"
         >
           <span aria-hidden>↻</span> {s.replay}
         </button>
-        {i === 0 && <span className="absolute bottom-3 start-4 font-mono text-[9px] uppercase tracking-wider text-mute">{s.illustration}</span>}
+        {i === 0 && <span className="absolute bottom-3 start-4 font-mono text-[0.6875rem] uppercase tracking-wider text-mute">{s.illustration}</span>}
       </div>
     </article>
   )

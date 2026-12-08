@@ -17,6 +17,9 @@ const rounds: Round[] = [
 
 const money = (n: number) => `$${n}`
 
+/** What actually agrees between the payment and a bill: name, amount, note. null = no note to compare. */
+const evidence = (r: Round, b: Bill) => [b.name === r.name, b.amount === r.amount, r.note ? b.id === r.note : null]
+
 /**
  * A 30-second game anyone can play: match a payment to its bill — and learn that "ask" is sometimes the
  * right answer. It explains what Daliil does without a single technical word.
@@ -60,18 +63,18 @@ export function Play() {
   const mark = (value: Pick) => (answered && value === round.answer ? '✓' : answered && value === pick ? '✕' : '')
 
   return (
-    <section id="try" className="section-pad relative py-12 sm:py-20">
+    <section id="try" className="section-pad relative grid gap-8 py-12 sm:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,46rem)] lg:gap-16">
       <Reveal>
         <p className="eyebrow mb-4">{p.eyebrow}</p>
-        <h2 className="display max-w-4xl text-[clamp(1.9rem,4.4vw,4.2rem)] leading-[1.05]">
+        <h2 className="display text-[clamp(1.9rem,4.4vw,4.2rem)] leading-[1.05]">
           {p.a}
           <span className="accent">{p.b}</span>
         </h2>
         <p className="mt-5 max-w-xl text-base leading-relaxed text-paper/80 sm:text-lg">{p.intro}</p>
       </Reveal>
 
-      <Reveal className="mt-8 sm:mt-10">
-        <div className="max-w-3xl rounded-3xl border border-white/10 p-5 sm:p-9" style={{ background: 'linear-gradient(150deg, #0e1550, #070a22 78%)' }}>
+      <Reveal className="min-w-0">
+        <div className="rounded-3xl border border-white/10 p-5 sm:p-9" style={{ background: 'linear-gradient(150deg, #0e1550, #070a22 78%)' }}>
           {round ? (
             <div key={step}>
               <div className="flex items-center justify-between gap-3">
@@ -85,13 +88,13 @@ export function Play() {
                 </span>
               </div>
 
-              <div className="mt-5 rounded-2xl bg-paper p-4 text-ink sm:p-5">
-                <div className="text-xs font-semibold uppercase tracking-wider text-electric">💸 {p.payment}</div>
+              <div className="slip mt-5 rounded-t-2xl bg-paper p-4 pb-6 text-ink sm:p-5 sm:pb-7">
+                <div className="text-xs font-semibold uppercase tracking-wider text-electric"><svg aria-hidden viewBox="0 0 24 24" className="inline-block h-[1.1em] w-[1.1em] align-[-0.2em]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 4v12M7 11l5 5 5-5M5 20h14" /></svg> {p.payment}</div>
                 <div className="mt-2 flex items-baseline justify-between gap-3">
                   <span className="text-xl font-bold">{p.names[round.name]}</span>
                   <bdi dir="ltr" className="display text-3xl">{money(round.amount)}</bdi>
                 </div>
-                <div className="mt-1 text-sm">
+                <div className="mt-3 border-t border-dashed border-ink/30 pt-3 text-sm">
                   {p.note}: {round.note ? <bdi dir="ltr" className="font-mono">{round.note}</bdi> : <span className="opacity-60">{p.noNote}</span>}
                 </div>
               </div>
@@ -100,19 +103,27 @@ export function Play() {
               <div className="mt-3 grid gap-2.5 sm:grid-cols-3">
                 {round.bills.map((bill, i) => (
                   <button key={bill.id} type="button" data-silent onClick={(e) => choose(i, e.currentTarget)} aria-disabled={answered} className={`rounded-2xl border p-4 text-start transition duration-200 ${tone(i)}`}>
-                    <span className="flex items-center justify-between gap-2 font-mono text-[11px] text-mute">
-                      <bdi dir="ltr">🧾 {bill.id}</bdi>
+                    <span className="flex items-center justify-between gap-2 font-mono text-[0.6875rem] text-mute">
+                      <bdi dir="ltr"><svg aria-hidden viewBox="0 0 24 24" className="inline-block h-[1em] w-[1em] align-[-0.125em]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6" /></svg> {bill.id}</bdi>
                       <span aria-hidden className="text-base text-paper">{mark(i)}</span>
                     </span>
                     <span className="mt-2 flex items-baseline justify-between gap-2 sm:block">
                       <span className="block font-semibold">{p.names[bill.name]}</span>
-                      <bdi dir="ltr" className="display text-2xl">{money(bill.amount)}</bdi>
+                      <bdi dir="ltr" className="display text-2xl tabular-nums">{money(bill.amount)}</bdi>
+                    </span>
+                    <span className="mt-3 flex flex-wrap gap-x-4 gap-y-1 border-t border-white/10 pt-3 text-sm sm:block sm:space-y-1">
+                      {evidence(round, bill).map((ok, k) => (
+                        <span key={k} className={`flex items-center justify-between gap-2 ${answered && ok ? 'text-acid' : 'text-mute'}`}>
+                          <span>{p.checks[k]}</span>
+                          <span aria-hidden={!answered} className="font-mono">{!answered ? '·' : ok === null ? '–' : ok ? '✓' : '✕'}</span>
+                        </span>
+                      ))}
                     </span>
                   </button>
                 ))}
               </div>
               <button type="button" data-silent onClick={(e) => choose('ask', e.currentTarget)} aria-disabled={answered} className={`mt-2.5 flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl border px-4 py-3 font-semibold transition duration-200 ${tone('ask')}`}>
-                🙋 {p.ask} <span aria-hidden>{mark('ask')}</span>
+                <svg aria-hidden viewBox="0 0 24 24" className="inline-block h-[1em] w-[1em] align-[-0.125em]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0" /></svg> {p.ask} <span aria-hidden>{mark('ask')}</span>
               </button>
 
               <div aria-live="polite">

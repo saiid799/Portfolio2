@@ -5,69 +5,72 @@ import { Reveal } from './fx'
 export function About() {
   const { t } = useI18n()
   return (
-    <section id="about" className="section-pad relative py-20 sm:py-32 lg:py-48">
+    <section id="about" className="section-pad relative py-20 sm:py-28 lg:py-36">
       <Reveal>
         <p className="eyebrow mb-8 sm:mb-10">{t.about.eyebrow}</p>
       </Reveal>
 
-      <Reveal>
-        <h2 className="display max-w-4xl text-[clamp(1.9rem,4.4vw,4rem)] leading-[1.12]">{t.about.lead}</h2>
-      </Reveal>
-
-      <div className="mt-10 grid gap-6 sm:mt-14 lg:grid-cols-[minmax(0,18rem)_1fr] lg:gap-16">
+      <div className="grid gap-10 lg:grid-cols-2 lg:gap-20">
         <Reveal>
-          <p className="eyebrow">{t.about.doTitle}</p>
+          <h2 className="display text-[clamp(1.9rem,3.8vw,3.6rem)] leading-[1.12]">{t.about.lead}</h2>
         </Reveal>
-        <dl>
-          {t.about.does.map((x, i) => (
-            <Reveal key={x.k} delay={i * 0.06} y={18}>
-              <div className="grid gap-1 border-t border-white/15 py-5 sm:grid-cols-[14rem_1fr] sm:gap-10 sm:py-6">
-                <dt className="display text-xl text-acid sm:text-2xl">{x.k}</dt>
-                <dd className="max-w-xl text-lg leading-relaxed text-paper/85">{x.v}</dd>
-              </div>
-            </Reveal>
-          ))}
-        </dl>
+        <div>
+          <Reveal>
+            <h3 className="mb-4 text-sm text-mute">{t.about.doTitle}</h3>
+          </Reveal>
+          <dl>
+            {t.about.does.map((x, i) => (
+              <Reveal key={x.k} delay={i * 0.05} y={14}>
+                <div className="border-t border-white/15 py-5">
+                  <dt className="display text-xl text-acid sm:text-2xl">{x.k}</dt>
+                  <dd className="ms-0 mt-1.5 max-w-xl leading-relaxed text-paper/85 sm:text-lg">{x.v}</dd>
+                </div>
+              </Reveal>
+            ))}
+          </dl>
+        </div>
       </div>
 
-      <div className="mt-16 grid gap-8 sm:mt-24 lg:grid-cols-[minmax(0,18rem)_1fr] lg:gap-16">
-        <Reveal>
-          <h2 className="display text-3xl leading-[1.05] sm:text-5xl lg:sticky lg:top-28">{t.about.factsTitle}</h2>
-        </Reveal>
-        <ol>
-          {facts.map((f, i) => (
-            <Reveal key={f.value} delay={i * 0.08} y={24}>
-              <li className="border-t border-white/15 first:border-t-0 lg:first:border-t">
+      <Reveal>
+        <h2 className="display mb-6 mt-16 text-3xl leading-[1.05] sm:mb-8 sm:mt-24 sm:text-5xl">{t.about.factsTitle}</h2>
+      </Reveal>
+      {/* the biggest claim gets the biggest panel; every number is drawn one dot per unit */}
+      <ol className="grid gap-3 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+        {facts.map((f, i) => {
+          const n = Number(f.value)
+          const external = f.link.startsWith('http')
+          return (
+            <li key={f.value} className={i === 0 ? 'lg:row-span-2' : ''}>
+              <Reveal delay={i * 0.06} y={20} className="h-full">
                 <a
                   href={f.link}
-                  target={f.link.startsWith('http') ? '_blank' : undefined}
+                  target={external ? '_blank' : undefined}
                   rel="noopener noreferrer"
-                  className="group grid grid-cols-[minmax(5.5rem,auto)_1fr] items-baseline gap-x-6 py-7 text-paper no-underline sm:grid-cols-[10rem_1fr] sm:gap-x-10 sm:py-10"
+                  className="group flex h-full flex-col rounded-3xl border border-white/10 bg-ink-2/50 p-5 text-paper no-underline transition-colors duration-200 hover:border-acid/60 sm:p-8"
                 >
-                  <bdi className="font-serif text-6xl italic leading-none text-acid sm:text-8xl">{f.value}</bdi>
-                  <span>
-                    <span className="display block text-xl sm:text-3xl">{t.about.facts[i].label}</span>
-                    <span className="mt-3 inline-flex items-baseline gap-2 rounded-2xl border border-acid/40 px-3 py-1.5 text-sm text-paper">
-                      <span className="shrink-0 whitespace-nowrap font-mono text-[10px] uppercase tracking-wider text-acid">{t.about.inShort}</span>
-                      {t.about.facts[i].short}
-                    </span>
-                    <span className="mt-4 block max-w-xl text-base leading-relaxed text-paper/75 sm:text-lg">{t.about.facts[i].story}</span>
-                    <span aria-hidden className="mt-5 flex max-w-xl flex-wrap gap-[3px]">
-                      {Array.from({ length: Number(f.value) }, (_, n) => (
-                        <span key={n} className={`block rounded-full bg-acid ${Number(f.value) < 10 ? 'size-3.5' : 'size-[5px] opacity-80'}`} />
+                  <span className="flex items-start justify-between gap-4">
+                    <bdi className={`font-serif italic leading-[0.85] text-acid ${i === 0 ? 'text-8xl sm:text-[10rem]' : 'text-7xl sm:text-8xl'}`}>{f.value}</bdi>
+                    <span aria-hidden className="font-mono text-xl text-acid transition-transform duration-200 group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1">→</span>
+                  </span>
+                  <span className="display mt-4 block text-xl sm:text-3xl">{t.about.facts[i].label}</span>
+                  <span className="mt-3 block text-lg font-semibold leading-snug">{t.about.facts[i].short}</span>
+                  <span className="mt-2 block max-w-xl leading-relaxed text-paper/75">{t.about.facts[i].story}</span>
+                  <span className="mt-auto block pt-6">
+                    <span aria-hidden className={`flex flex-wrap ${n < 10 ? 'gap-2' : i === 0 ? 'gap-[3px] lg:gap-1.5' : 'gap-[3px]'}`}>
+                      {Array.from({ length: n }, (_, k) => (
+                        <span key={k} className={`block rounded-full bg-acid ${n < 10 ? 'size-3.5' : i === 0 ? 'size-[5px] opacity-80 lg:size-[7px]' : 'size-[5px] opacity-80'}`} />
                       ))}
                     </span>
-                    <span className="mt-2 block font-mono text-[11px] text-mute">{t.about.facts[i].unit}</span>
-                    <span aria-hidden className="mt-3 inline-block font-mono text-sm text-acid transition-transform duration-300 group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1">→</span>
+                    <span className="mt-3 block font-mono text-[0.6875rem] text-mute">{t.about.facts[i].unit}</span>
                   </span>
                 </a>
-              </li>
-            </Reveal>
-          ))}
-        </ol>
-      </div>
+              </Reveal>
+            </li>
+          )
+        })}
+      </ol>
 
-      <div className="mt-12 grid gap-8 sm:mt-16 sm:gap-10 md:grid-cols-2">
+      <div className="mt-12 grid gap-8 border-t border-white/15 pt-8 sm:mt-16 sm:gap-10 md:grid-cols-2">
         <Reveal>
           <p className="eyebrow mb-3">{t.about.languages}</p>
           <p className="text-xl sm:text-2xl">{t.about.languagesList}</p>

@@ -1,134 +1,170 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>Ali Mahmoud Ali — CV</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Instrument+Serif:ital@1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><title>Ali Mahmoud Ali — CV</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Instrument+Serif:ital@1&family=Geist:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* One column on purpose: reads the same to a person and to an applicant tracking system.
-   Open cv.html?nophoto to export the version without a photo. */
+/* One column, large type: easy for any reader and for applicant tracking systems.
+   cv.html?lang=en|ar|tr|so[&nophoto] — export every version with `node cv/build.mjs`. */
 @page { size: A4; margin: 0 }
 * { margin:0; padding:0; box-sizing:border-box; -webkit-print-color-adjust:exact; print-color-adjust:exact }
-body { width:210mm; height:297mm; overflow:hidden; display:flex; flex-direction:column; font:9.6pt/1.48 Geist,Arial,sans-serif; color:#23263f; background:#fff }
+:root { --ink:#05071a; --paper:#f6f7ff; --acid:#d9ff43; --blue:#2f3ad6; --text:#1c1f38; --soft:#474b6b; --line:#dcdff0;
+  --body:Geist,Arial,sans-serif; --head:'Inter Tight',Geist,Arial,sans-serif; --accent:'Instrument Serif',Georgia,serif }
+:lang(so) body, body:lang(so) { font-size:9.9pt }
+:lang(ar) { --body:'IBM Plex Sans Arabic',Tahoma,sans-serif; --head:var(--body); --accent:var(--body) }
+body { width:210mm; height:297mm; overflow:hidden; display:flex; flex-direction:column; font:10.4pt/1.45 var(--body); color:var(--text); background:#fff }
 a { color:inherit; text-decoration:none }
-b { font-weight:600; color:#05071a }
+b, bdi { unicode-bidi:isolate }
+b { font-weight:600; color:var(--ink) }
 
-header { position:relative; overflow:hidden; background:#05071a; color:#f6f7ff; padding:10mm 14mm 9mm; display:flex; justify-content:space-between; align-items:center; gap:8mm }
-header::before { content:''; position:absolute; right:-25mm; top:-35mm; width:120mm; height:110mm; background:radial-gradient(closest-side,#3a3fd0,transparent) }
-header > * { position:relative }
-.open { display:inline-flex; align-items:center; gap:1.8mm; font:500 7.6pt 'Geist Mono',monospace; letter-spacing:.14em; text-transform:uppercase; color:#d9ff43 }
-.open i { width:1.8mm; height:1.8mm; border-radius:50%; background:#d9ff43 }
-h1 { margin-top:2.4mm; font:800 31pt/1 'Inter Tight',Arial; letter-spacing:-.028em }
-.role { margin-top:2.6mm; font:600 11.5pt 'Inter Tight' }
-.tag { font:italic 400 17pt/1.15 'Instrument Serif'; color:#d9ff43; margin-top:1mm }
-.contact { margin-top:4.5mm; display:grid; grid-template-columns:auto auto; justify-content:start; gap:.8mm 9mm; font-size:8.6pt; color:#d3d6f5; list-style:none }
-.contact span { display:inline-block; width:15mm; font:400 7pt 'Geist Mono',monospace; text-transform:uppercase; letter-spacing:.08em; color:#8b90c4 }
-.arch { flex:none; padding:1.6mm; border:.3mm solid rgba(217,255,67,.35); border-radius:21mm 21mm 4mm 4mm }
-.photo { display:block; width:34mm; height:43mm; border-radius:19mm 19mm 3mm 3mm; border:.7mm solid #d9ff43; object-fit:cover }
-.nophoto .arch { display:none }
+header { display:flex; justify-content:space-between; align-items:center; gap:8mm; padding:8mm 13mm; color:var(--paper);
+  background:radial-gradient(90mm 70mm at 85% 0,#2c32b4,transparent),var(--ink) }
+:dir(rtl) header { background:radial-gradient(90mm 70mm at 15% 0,#2c32b4,transparent),var(--ink) }
+h1 { font:800 30pt/1.1 var(--head); letter-spacing:-.025em }
+.role { margin-top:2mm; font:700 13pt var(--head) }
+.tag { margin-top:1mm; font:italic 400 18pt/1.2 var(--accent); color:var(--acid) }
+:lang(ar) h1, :lang(ar) h2 { letter-spacing:0 }
+:lang(ar) .tag { font-style:normal; font-size:14pt }
+.open { display:inline-block; margin-top:3mm; padding:.8mm 3.4mm; border-radius:9mm; background:var(--acid); color:var(--ink); font-weight:600; font-size:9.4pt }
+.photo { flex:none; width:34mm; height:43mm; border-radius:19mm 19mm 4mm 4mm; border:.8mm solid var(--acid); object-fit:cover }
+.nophoto .photo { display:none }
 
-.stats { display:grid; grid-template-columns:1.05fr 1.05fr 1fr 1fr; background:#d9ff43; color:#05071a; padding:3.4mm 14mm }
-.stats div { display:flex; align-items:center; gap:2.6mm; padding:0 3.4mm; border-left:.3mm solid rgba(5,7,26,.22) }
-.stats div:first-child { padding-left:0; border:0 }
-.stats strong { font:800 19pt/1 'Inter Tight'; letter-spacing:-.02em }
-.stats span { font-size:7.4pt; line-height:1.28; font-weight:500 }
+.contact { display:grid; grid-template-columns:1fr auto; gap:1mm 6mm; padding:3.2mm 13mm; list-style:none; background:var(--acid); color:var(--ink); font-weight:500 }
+.contact span { display:inline-block; min-width:17mm; margin-inline-end:2mm; font-weight:700 }
 
-main { flex:1; display:flex; flex-direction:column; justify-content:space-between; padding:5mm 14mm 8mm }
-.summary { font-size:10.2pt; line-height:1.5 }
-h2 { margin-bottom:2.4mm; font:700 8.6pt 'Inter Tight'; letter-spacing:.18em; text-transform:uppercase; color:#3a46e8; display:flex; align-items:center; gap:3mm }
-h2::after { content:''; flex:1; height:.3mm; background:#e1e3f0 }
-.item { position:relative; padding-left:4.4mm; margin-bottom:3mm }
+main { flex:1; display:flex; flex-direction:column; justify-content:space-between; gap:3mm; padding:5mm 13mm 7mm }
+.summary { font-size:11.2pt }
+.stats { display:grid; grid-template-columns:repeat(4,1fr); border:.3mm solid var(--line); border-radius:3mm }
+.stats div { padding:2.2mm 3.4mm; border-inline-start:.3mm solid var(--line) }
+.stats div:first-child { border:0 }
+.stats strong { display:block; font:800 21pt/1.1 var(--head); color:var(--blue) }
+.stats span { display:block; font-size:8.8pt; line-height:1.3; color:var(--soft) }
+
+h2 { display:flex; align-items:center; gap:3mm; margin-bottom:2.4mm; font:800 13pt var(--head); color:var(--ink) }
+h2::before { content:''; width:3.4mm; height:3.4mm; border-radius:1mm; background:var(--acid); border:.4mm solid var(--ink) }
+h2::after { content:''; flex:1; height:.3mm; background:var(--line) }
+.item { margin-bottom:2.6mm; padding-inline-start:3.6mm; border-inline-start:1.1mm solid var(--c,var(--blue)) }
 .item:last-child { margin-bottom:0 }
-.item::before { content:''; position:absolute; left:0; top:1mm; bottom:.6mm; width:1mm; border-radius:1mm; background:var(--c,#3a46e8) }
-.top { display:flex; justify-content:space-between; gap:4mm; align-items:baseline }
-h3 { font:700 10.8pt 'Inter Tight'; color:#05071a }
-h3 em { font:500 9pt Geist; font-style:normal; color:#4b4f6e }
-.link, .when { flex:none; font:400 7.6pt 'Geist Mono',monospace; color:#3a46e8 }
-.when { color:#5b5f7e }
-ul.pts { padding-left:3.4mm; margin-top:.6mm }
-ul.pts li::marker { color:#8d92b8 }
-.stack { margin-top:.7mm; font:400 7.4pt 'Geist Mono',monospace; color:#6a6e8e }
-.skills { display:grid; grid-template-columns:30mm 1fr; gap:.9mm 3mm }
-.skills dt { font:700 9pt 'Inter Tight'; color:#05071a }
+.top { display:flex; justify-content:space-between; align-items:baseline; gap:4mm }
+h3 { font:700 11.4pt var(--head); color:var(--ink) }
+h3 em { font:500 10pt var(--body); color:var(--soft) }
+.link { flex:none; font-size:8.8pt; font-weight:500; color:var(--blue) }
+.stack { font-size:8.8pt; color:var(--soft) }
+.two { display:grid; grid-template-columns:1fr 1fr; gap:8mm }
+.skills { display:grid; grid-template-columns:34mm 1fr; gap:.8mm 3mm }
+.skills dt { font-weight:700; color:var(--ink) }
 </style></head><body>
-<script>if (location.search.includes('nophoto')) document.body.classList.add('nophoto')</script>
+<script>
+const L = (s) => `<bdi dir="ltr">${s}</bdi>`
+const T = {
+  en: {
+    name: 'Ali Mahmoud Ali', role: 'Computer Engineer · AI & Full-Stack Developer', tag: 'Software that proves it works.', open: 'Open to work',
+    c: ['Email', 'Phone', 'GitHub', 'LinkedIn'],
+    summary: 'I build <b>AI, security and money tools that show the proof behind every result</b>. I build the whole product: the screen, the server and the data between them.',
+    stats: ['test cases in my public security benchmark', 'wrong matches on Daliil’s standard test (synthetic data)', 'live web apps you can open today', 'languages: Arabic, English, Somali, Turkish'],
+    h: ['Projects', 'Experience', 'Education', 'Skills'], demo: 'Live demo',
+    p: [
+      ['payment matching with proof', 'Matches bank, mobile-money and invoice records without any AI API; data stays on your device. Tested on 500 synthetic months: <b>about 88% matched, 0 wrong</b> (standard set); about 89% with 3 wrong (harder set).'],
+      ['security scanner for MCP servers', 'On npm: <b><bdi dir="ltr">npx mcp-verdict</bdi></b>. Checks the server version that actually runs against published vulnerabilities, with proof and a fix for each finding. Never starts the server.'],
+      ['public test for security scanners', '<b>685 cases from 224 advisories across 123 servers</b>, labelled by OSV.dev rather than by my own code.'],
+      ['AI web apps', '<b>Savor</b>: nutrition from food photos · <b>Speech Spark</b>: learn 20 languages · <b>BodyFlow</b>: workout plans'],
+    ],
+    job: 'Freelance Full-Stack Developer', now: 'Present', jobText: '<b>10+ projects</b>: web apps, AI features and mobile-first screens.', degree: 'B.Sc. Computer Engineering',
+    k: ['Programming', 'AI & security', 'Web & data', 'Tools', 'Also'], ai: 'AI agents, MCP servers, Gemini and OpenAI APIs, benchmarks', cnc: 'CNC lathe programming (FANUC 18-T, Doosan Lynx)',
+  },
+  ar: {
+    name: 'علي محمود علي', role: 'مهندس حاسوب · مطوّر ويب متكامل وذكاء اصطناعي', tag: 'برمجيات تثبت أنها تعمل.', open: 'متاح للعمل',
+    c: ['البريد', 'الهاتف', 'GitHub', 'LinkedIn'],
+    summary: 'أبني <b>أدوات ذكاء اصطناعي وأمن ومال تعرض الدليل وراء كل نتيجة</b>. أبني المنتج كاملاً: الواجهة والخادم والبيانات بينهما.',
+    stats: ['حالة اختبار في معياري الأمني العلني', 'مطابقة خاطئة في اختبار «دليل» القياسي (بيانات مصطنعة)', 'تطبيقات ويب تعمل ويمكنك فتحها الآن', 'لغات: العربية والإنجليزية والصومالية والتركية'],
+    h: ['المشاريع', 'الخبرة', 'التعليم', 'المهارات'], demo: 'تجربة حية',
+    p: [
+      ['مطابقة المدفوعات بالدليل', 'يطابق سجلات البنك والمال عبر الهاتف والفواتير دون أي واجهة ذكاء اصطناعي، وتبقى البيانات على جهازك. اختُبر على 500 شهر مصطنع: <b>طابق نحو 88% بلا أي خطأ</b> (المجموعة القياسية)، ونحو 89% مع 3 أخطاء (المجموعة الأصعب).'],
+      ['فاحص أمني لخوادم MCP', 'منشور على npm: <b><bdi dir="ltr">npx mcp-verdict</bdi></b>. يفحص إصدار الخادم الذي يعمل فعلاً مقابل الثغرات المنشورة، مع دليل وإصلاح لكل نتيجة، دون تشغيل الخادم.'],
+      ['اختبار علني للفاحصات الأمنية', '<b>685 حالة من 224 نشرة أمنية على 123 خادماً</b>، صنّفها OSV.dev لا شيفرتي.'],
+      ['تطبيقات ذكاء اصطناعي', '<b>Savor</b>: التغذية من صور الطعام · <b>Speech Spark</b>: تعلّم 20 لغة · <b>BodyFlow</b>: خطط تمارين'],
+    ],
+    job: 'مطوّر ويب متكامل مستقل', now: 'الآن', jobText: '<b>أكثر من 10 مشاريع</b>: تطبيقات ويب وميزات ذكاء اصطناعي وواجهات للجوال أولاً.', degree: 'بكالوريوس هندسة الحاسوب',
+    k: ['البرمجة', 'الذكاء والأمن', 'الويب والبيانات', 'الأدوات', 'وأيضاً'], ai: 'وكلاء ذكاء اصطناعي، خوادم MCP، واجهتا Gemini وOpenAI، معايير تقييم', cnc: 'برمجة مخارط CNC (FANUC 18-T وDoosan Lynx)',
+  },
+  tr: {
+    name: 'Ali Mahmoud Ali', role: 'Bilgisayar Mühendisi · Yapay Zekâ & Full-Stack Geliştirici', tag: 'Çalıştığını kanıtlayan yazılım.', open: 'İş fırsatlarına açık',
+    c: ['E-posta', 'Telefon', 'GitHub', 'LinkedIn'],
+    summary: '<b>Her sonucun kanıtını gösteren yapay zekâ, güvenlik ve finans araçları</b> geliştiriyorum. Ürünün tamamını yaparım: ekran, sunucu ve aradaki veri.',
+    stats: ['herkese açık güvenlik testimdeki vaka sayısı', 'Daliil’in standart testinde yanlış eşleşme (yapay veri)', 'bugün açabileceğiniz canlı web uygulaması', 'dil: Arapça, İngilizce, Somalice, Türkçe'],
+    h: ['Projeler', 'Deneyim', 'Eğitim', 'Yetenekler'], demo: 'Canlı demo',
+    p: [
+      ['kanıtlı ödeme eşleştirme', 'Banka, mobil para ve fatura kayıtlarını yapay zekâ API’si olmadan eşleştirir; veriler cihazınızda kalır. 500 yapay ay üzerinde test edildi: <b>yaklaşık %88 eşleşme, 0 yanlış</b> (standart set); yaklaşık %89, 3 yanlış (zor set).'],
+      ['MCP sunucuları için güvenlik tarayıcısı', 'npm’de: <b>npx mcp-verdict</b>. Gerçekte çalışan sunucu sürümünü yayımlanmış açıklara karşı denetler; her bulguya kanıt ve çözüm verir. Sunucuyu asla başlatmaz.'],
+      ['güvenlik tarayıcıları için açık test', '<b>123 sunucuda 224 güvenlik duyurusundan 685 vaka</b>; etiketler benim kodumdan değil, OSV.dev’den.'],
+      ['Yapay zekâ web uygulamaları', '<b>Savor</b>: yemek fotoğrafından beslenme · <b>Speech Spark</b>: 20 dil öğrenme · <b>BodyFlow</b>: antrenman planı'],
+    ],
+    job: 'Serbest Full-Stack Geliştirici', now: 'Günümüz', jobText: '<b>10’dan fazla proje</b>: web uygulamaları, yapay zekâ özellikleri, mobil öncelikli ekranlar.', degree: 'Bilgisayar Mühendisliği Lisans',
+    k: ['Programlama', 'YZ & güvenlik', 'Web & veri', 'Araçlar', 'Ayrıca'], ai: 'YZ ajanları, MCP sunucuları, Gemini ve OpenAI API’leri, kıyaslama testleri', cnc: 'CNC torna programlama (FANUC 18-T, Doosan Lynx)',
+  },
+  so: {
+    name: 'Ali Mahmoud Ali', role: 'Injineer Kombiyuutar · Horumariye AI iyo Full-Stack', tag: 'Software caddeeya inuu shaqeeyo.', open: 'Shaqo ayaan diyaar u ahay',
+    c: ['Iimayl', 'Telefoon', 'GitHub', 'LinkedIn'],
+    summary: 'Waxaan dhisaa <b>qalab AI, amni iyo lacag oo muujiya caddaynta natiija kasta</b>. Waxaan dhisaa badeecada oo dhan: shaashadda, server-ka iyo xogta u dhexeysa.',
+    stats: ['kiis oo ku jira imtixaankayga amniga ee furan', 'khalad imtixaanka caadiga ah ee Daliil (xog la sameeyay)', 'app web oo shaqeeya oo aad maanta furi karto', 'luqadood: Carabi, Ingiriisi, Soomaali, Turki'],
+    h: ['Mashaariic', 'Khibrad', 'Waxbarasho', 'Xirfado'], demo: 'Tijaabo toos ah',
+    p: [
+      ['isku xidhka lacag-bixinta oo caddayn leh', 'Wuxuu isku xidhaa diiwaanka bangiga, lacagta mobaylka iyo qaansheegyada isagoo aan isticmaalin AI API; xogtu qalabkaaga ayay ku hadhaa. Waxaa lagu tijaabiyay 500 bilood oo la sameeyay: <b>qiyaastii 88% waa la isku xidhay, 0 khalad</b> (caadi); qiyaastii 89% iyo 3 khalad (ka adag).'],
+      ['baare amni oo server-yada MCP', 'Wuxuu ku jiraa npm: <b>npx mcp-verdict</b>. Wuxuu hubiyaa nooca server-ka ee dhab ahaan shaqeeya iyo daldaloolada la daabacay, isagoo caddayn iyo xal bixinaya. Server-ka ma kiciyo.'],
+      ['imtixaan furan oo baarayaasha amniga', '<b>685 kiis oo ka yimid 224 digniin oo 123 server ah</b>, waxaa calaamadeeyay OSV.dev ee ma aha koodhkayga.'],
+      ['App-yada web ee AI', '<b>Savor</b>: nafaqada sawirka cuntada · <b>Speech Spark</b>: barashada 20 luqadood · <b>BodyFlow</b>: qorshe jimicsi'],
+    ],
+    job: 'Horumariye Full-Stack oo madax-bannaan', now: 'Hadda', jobText: '<b>In ka badan 10 mashruuc</b>: app-yo web, astaamo AI iyo shaashado mobaylka ku habboon.', degree: 'Shahaadada B.Sc. Injineernimada Kombiyuutarka',
+    k: ['Barnaamij-qorid', 'AI iyo amni', 'Web iyo xog', 'Qalab', 'Sidoo kale'], ai: 'Wakiillada AI, server-yada MCP, Gemini iyo OpenAI API, imtixaanno', cnc: 'Barnaamijinta mashiinka CNC (FANUC 18-T, Doosan Lynx)',
+  },
+}
+const q = new URLSearchParams(location.search)
+const lang = T[q.get('lang')] ? q.get('lang') : 'en'
+const t = T[lang]
+document.documentElement.lang = lang
+document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr'
+if (q.has('nophoto')) document.body.classList.add('nophoto')
+
+const GH = 'github.com/saiid799'
+const contacts = [
+  ['mailto:ali5saiid5ramadan@gmail.com', 'ali5saiid5ramadan@gmail.com'],
+  ['tel:+905537457644', '+90 553 745 76 44'],
+  ['https://' + GH, GH],
+  ['https://www.linkedin.com/in/ali-mahmoud-ali-9599b7269', 'in/ali-mahmoud-ali-9599b7269'],
+]
+const projects = [
+  ['Daliil', '#f2a93b', 'https://daliil.mahmet5ahmet55.workers.dev/', t.demo, 'Python · React 19 · TanStack Start · Cloudflare Workers'],
+  ['mcp-verdict', '#9ec400', `https://${GH}/mcp-verdict`, `${GH}/mcp-verdict`, 'TypeScript · Node.js · OSV.dev · SARIF'],
+  ['mcp-vulnbench', '#27b7e0', `https://${GH}/mcp-vulnbench`, `${GH}/mcp-vulnbench`, ''],
+  ['', '#8a7cf5', '', '', 'Next.js · Gemini API · PostgreSQL · MongoDB · Prisma'],
+]
+const apps = { Savor: 'savor-app', 'Speech Spark': 'speech-spark', BodyFlow: 'bodyflow-planner' }
+const linkApps = (s) => s.replace(/<b>(Savor|Speech Spark|BodyFlow)<\/b>/g, (_, n) => `<a href="https://${apps[n]}.vercel.app/"><b>${L(n + ' ↗')}</b></a>`)
+
+document.body.insertAdjacentHTML('beforeend', `
 <header>
-  <div>
-    <p class="open"><i></i>Open to work</p>
-    <h1>Ali Mahmoud Ali</h1>
-    <p class="role">Computer Engineer · AI &amp; Full-Stack Developer</p>
-    <p class="tag">Software that proves it works.</p>
-    <ul class="contact">
-      <li><span>Email</span><a href="mailto:ali5saiid5ramadan@gmail.com">ali5saiid5ramadan@gmail.com</a></li>
-      <li><span>GitHub</span><a href="https://github.com/saiid799">github.com/saiid799</a></li>
-      <li><span>Phone</span><a href="tel:+905537457644">+90 553 745 76 44</a></li>
-      <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/ali-mahmoud-ali-9599b7269">ali-mahmoud-ali-9599b7269</a></li>
-    </ul>
-  </div>
-  <div class="arch"><img class="photo" src="../public/images/portrait.webp" alt=""></div>
+  <div><h1>${t.name}</h1><p class="role">${t.role}</p><p class="tag">${t.tag}</p><p class="open">${t.open}</p></div>
+  <img class="photo" src="../public/images/portrait.webp" alt="">
 </header>
-<section class="stats">
-  <div><strong>685</strong><span>cases in my public MCP security benchmark</span></div>
-  <div><strong>0</strong><span>wrong matches on Daliil's standard synthetic benchmark</span></div>
-  <div><strong>4</strong><span>live web apps you can open today</span></div>
-  <div><strong>4</strong><span>languages: Arabic, English, Somali, Turkish</span></div>
-</section>
+<ul class="contact">${contacts.map(([href, text], i) => `<li><span>${t.c[i]}</span><a href="${href}">${L(text)}</a></li>`).join('')}</ul>
 <main>
-  <p class="summary">I build <b>AI, security and fintech tools that show the evidence behind every result</b>: a reconciliation engine that asks a person when it is unsure, and a scanner that reports only what it can prove. I work end to end, from React interfaces to Python and Node back ends and the data between them.</p>
-
-  <section>
-    <h2>Selected projects</h2>
-    <div class="item" style="--c:#f2a93b">
-      <div class="top"><h3>Daliil <em>— payment reconciliation with evidence</em></h3><a class="link" href="https://daliil.mahmet5ahmet55.workers.dev/">Live demo ↗</a></div>
-      <ul class="pts">
-        <li>Matches bank, mobile-money (EVC Plus, Zaad) and invoice records <b>without any AI API</b>; data stays on the user's device.</li>
-        <li>Measured on 500-month synthetic benchmarks: <b>about 88% auto-matched with 0 wrong</b> (standard); about 89% with 3 wrong on a harder, realistic set.</li>
-      </ul>
-      <p class="stack">Python · Pyodide · TanStack Start · React 19 · Cloudflare Workers</p>
-    </div>
-    <div class="item" style="--c:#9ec400">
-      <div class="top"><h3>mcp-verdict <em>— security scanner for MCP servers</em></h3><a class="link" href="https://github.com/saiid799/mcp-verdict">github.com/saiid799/mcp-verdict ↗</a></div>
-      <ul class="pts">
-        <li>Published on npm, run with <b>npx mcp-verdict</b>. Finds the server version that <b>actually runs</b> and checks it against published vulnerabilities, with evidence and a fix for each finding.</li>
-        <li>Never starts a server and has <b>zero runtime dependencies</b>; exports SARIF for CI code scanning.</li>
-      </ul>
-      <p class="stack">TypeScript · Node.js · OSV.dev · SARIF</p>
-    </div>
-    <div class="item" style="--c:#27b7e0">
-      <div class="top"><h3>mcp-vulnbench <em>— ground-truth benchmark for MCP scanners</em></h3><a class="link" href="https://github.com/saiid799/mcp-vulnbench">github.com/saiid799/mcp-vulnbench ↗</a></div>
-      <ul class="pts">
-        <li><b>685 cases from 224 advisories across 123 servers</b>: vulnerable versions paired with clean twins, labelled by OSV.dev rather than by my own code.</li>
-      </ul>
-      <p class="stack">TypeScript · npm and PyPI advisories</p>
-    </div>
-    <div class="item" style="--c:#8a7cf5">
-      <div class="top"><h3>AI web apps <em>— live on Vercel</em></h3></div>
-      <ul class="pts">
-        <li><a href="https://savor-app.vercel.app/"><b>Savor ↗</b></a> nutrition tracking from food photos · <a href="https://speech-spark.vercel.app/"><b>Speech Spark ↗</b></a> language learning in 20 languages · <a href="https://bodyflow-planner.vercel.app/"><b>BodyFlow ↗</b></a> workout plans with PDF export</li>
-      </ul>
-      <p class="stack">Next.js · Gemini API · PostgreSQL · MongoDB · Prisma</p>
-    </div>
+  <p class="summary">${t.summary}</p>
+  <div class="stats">${['685', '0', '4', '4'].map((n, i) => `<div><strong>${n}</strong><span>${t.stats[i]}</span></div>`).join('')}</div>
+  <section><h2>${t.h[0]}</h2>${projects.map(([name, color, url, label, stack], i) => `
+    <div class="item" style="--c:${color}">
+      <div class="top"><h3>${name ? `${L(name)} <em>— ${t.p[i][0]}</em>` : t.p[i][0]}</h3>${url ? `<a class="link" href="${url}">${L(label + ' ↗')}</a>` : ''}</div>
+      <p>${linkApps(t.p[i][1])}</p>${stack ? `<p class="stack">${L(stack)}</p>` : ''}
+    </div>`).join('')}
   </section>
-
-  <section>
-    <h2>Experience</h2>
-    <div class="item">
-      <div class="top"><h3>Freelance Full-Stack Developer</h3><span class="when">2023 — Present</span></div>
-      <ul class="pts"><li>Delivered <b>10+ projects</b>: React, Next.js and TypeScript web applications, AI integrations and mobile-first interfaces.</li></ul>
-    </div>
-  </section>
-
-  <section>
-    <h2>Education</h2>
-    <div class="item"><div class="top"><h3>B.Sc. Computer Engineering</h3><span class="when">2021 — 2025</span></div></div>
-  </section>
-
-  <section>
-    <h2>Skills</h2>
-    <dl class="skills">
-      <dt>Languages</dt><dd>TypeScript, JavaScript, Python, Java, C/C++, SQL</dd>
-      <dt>AI &amp; Security</dt><dd>AI agents, MCP servers, LLM APIs (Gemini, OpenAI), evaluation benchmarks</dd>
-      <dt>Web &amp; Data</dt><dd>React, Next.js, TanStack Start, Node.js, PostgreSQL, MongoDB, Prisma, Tailwind CSS</dd>
-      <dt>Tools</dt><dd>Git, Docker, Cloudflare Workers, Vercel</dd>
-      <dt>Also</dt><dd>CNC lathe programming (FANUC 18-T, Doosan Lynx)</dd>
-    </dl>
-  </section>
-</main>
+  <div class="two">
+    <section><h2>${t.h[1]}</h2><div class="item"><h3>${t.job}</h3><p class="stack">${L('2023')} — ${t.now}</p><p>${t.jobText}</p></div></section>
+    <section><h2>${t.h[2]}</h2><div class="item"><h3>${t.degree}</h3><p class="stack">${L('2021 — 2025')}</p></div></section>
+  </div>
+  <section><h2>${t.h[3]}</h2><dl class="skills">${[
+    L('TypeScript, JavaScript, Python, Java, C/C++, SQL'),
+    t.ai,
+    L('React, Next.js, TanStack Start, Node.js, PostgreSQL, MongoDB, Prisma, Tailwind CSS'),
+    L('Git, Docker, Cloudflare Workers, Vercel'),
+    t.cnc,
+  ].map((v, i) => `<dt>${t.k[i]}</dt><dd>${v}</dd>`).join('')}</dl></section>
+</main>`)
+</script>
 </body></html>

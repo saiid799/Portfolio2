@@ -2,7 +2,9 @@ import { AnimatePresence, m } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 import { useI18n } from '../i18n'
 
-const PDF = '/cv/Ali-Mahmoud-Ali-CV.pdf'
+/** one A4 file per language, with and without photo — exported by cv/build.mjs */
+const LANGS = [['en', 'English'], ['ar', 'العربية'], ['tr', 'Türkçe'], ['so', 'Soomaali']] as const
+const tag = (lang: string, photo: boolean) => `${lang === 'en' ? '' : `-${lang}`}${photo ? '' : '-no-photo'}`
 
 /** Opening the CV sets #cv, so `yoursite/#cv` is a link you can send straight to a recruiter. */
 export const openCv = () => {
@@ -10,7 +12,12 @@ export const openCv = () => {
 }
 
 export function Cv() {
-  const { t } = useI18n()
+  const { t, lang } = useI18n()
+  const [cvLang, setCvLang] = useState<string>(lang)
+  const [photo, setPhoto] = useState(true)
+  const pdf = `/cv/Ali-Mahmoud-Ali-CV${tag(cvLang, photo)}.pdf`
+  // follows the site language until the reader picks another one
+  useEffect(() => setCvLang(lang), [lang])
   const [open, setOpen] = useState(false)
   const closeBtn = useRef<HTMLButtonElement>(null)
 
@@ -61,14 +68,29 @@ export function Cv() {
                 ✕
               </button>
             </div>
+            <div className="flex flex-wrap items-center justify-between gap-3 px-4 pb-4 sm:px-5">
+              <div role="group" aria-label={t.cv.language} className="flex flex-wrap gap-2">
+                {LANGS.map(([code, name]) => (
+                  <button key={code} type="button" lang={code} aria-pressed={cvLang === code} onClick={() => setCvLang(code)} className={`min-h-11 rounded-full border px-4 text-base font-medium ${cvLang === code ? 'border-acid bg-acid text-ink' : 'border-white/20 text-paper'}`}>
+                    {name}
+                  </button>
+                ))}
+              </div>
+              <label className="flex min-h-11 cursor-pointer items-center gap-2 text-base">
+                <input type="checkbox" checked={photo} onChange={(e) => setPhoto(e.target.checked)} className="size-5 accent-acid" />
+                {t.cv.photo}
+              </label>
+            </div>
             <div className="min-h-0 flex-1 overflow-y-auto px-4 sm:px-5">
-              <img src="/cv/preview.png" alt="CV — Ali Mahmoud Ali" width={1191} height={1685} className="w-full rounded-xl" />
+              <a href={pdf} target="_blank" rel="noopener">
+                <img src={`/cv/preview${tag(cvLang, photo)}.png`} alt="CV — Ali Mahmoud Ali" width={1191} height={1685} className="w-full rounded-xl bg-white" />
+              </a>
             </div>
             <div className="flex flex-wrap gap-3 p-4 sm:p-5">
-              <a href={PDF} download className="rounded-full bg-acid px-6 py-3 font-semibold text-ink no-underline">
+              <a href={pdf} download className="rounded-full bg-acid px-6 py-3 font-semibold text-ink no-underline">
                 {t.cv.download} ↓
               </a>
-              <a href={PDF} target="_blank" rel="noopener" className="glass rounded-full px-6 py-3 font-medium text-paper no-underline">
+              <a href={pdf} target="_blank" rel="noopener" className="glass rounded-full px-6 py-3 font-medium text-paper no-underline">
                 {t.cv.full} ↗
               </a>
             </div>
