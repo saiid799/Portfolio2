@@ -80,10 +80,9 @@ export function Cursor() {
   const { lite } = usePerf()
   const x = useMotionValue(-100)
   const y = useMotionValue(-100)
-  const sx = useSpring(x, { stiffness: 500, damping: 40, mass: 0.4 })
-  const sy = useSpring(y, { stiffness: 500, damping: 40, mass: 0.4 })
-  const rx = useSpring(x, { stiffness: 140, damping: 18, mass: 0.6 })
-  const ry = useSpring(y, { stiffness: 140, damping: 18, mass: 0.6 })
+  // the point sits exactly under the mouse; only the ring follows, a few frames behind
+  const rx = useSpring(x, { stiffness: 1100, damping: 55, mass: 0.2 })
+  const ry = useSpring(y, { stiffness: 1100, damping: 55, mass: 0.2 })
   const [big, setBig] = useState(false)
   const [label, setLabel] = useState('')
   const [enabled, setEnabled] = useState(false)
@@ -116,18 +115,18 @@ export function Cursor() {
   return (
     <>
       <m.div
-        className="pointer-events-none fixed left-0 top-0 z-[95] h-2 w-2 rounded-full bg-acid"
-        style={{ x: sx, y: sy, translateX: '-50%', translateY: '-50%' }}
+        className="pointer-events-none fixed left-0 top-0 z-[95] h-2.5 w-2.5 rounded-full bg-acid"
+        style={{ x, y, translateX: '-50%', translateY: '-50%' }}
       />
       <m.div
-        className="pointer-events-none fixed left-0 top-0 z-[94] flex items-center justify-center rounded-full border border-acid/70 font-mono text-[0.6875rem] uppercase tracking-widest text-ink"
+        className="cursor-ring pointer-events-none fixed left-0 top-0 z-[94] flex items-center justify-center rounded-full border border-acid/70 font-mono text-[0.6875rem] uppercase tracking-widest text-ink"
         style={{ x: rx, y: ry, translateX: '-50%', translateY: '-50%' }}
         animate={{
           width: label ? 88 : big ? 56 : 34,
           height: label ? 88 : big ? 56 : 34,
           backgroundColor: label ? 'rgba(217,255,67,1)' : big ? 'rgba(217,255,67,0.15)' : 'rgba(217,255,67,0)',
         }}
-        transition={{ duration: 0.25, ease }}
+        transition={{ duration: 0.16, ease }}
       >
         {label}
       </m.div>

@@ -49,18 +49,18 @@ export function Journey() {
 
       <div ref={ref} className="relative ps-7 sm:ps-16">
         <div className="absolute bottom-0 start-0 top-0 w-px bg-white/10" />
-        <m.div className="absolute start-0 top-0 w-px origin-top bg-acid" style={{ scaleY: h, height: '100%' }} />
+        <m.div className="absolute start-0 top-0 w-0.5 origin-top bg-gradient-to-b from-acid via-violet to-electric" style={{ scaleY: h, height: '100%' }} />
 
         {t.journey.items.map((e, i) => (
           <m.article
             key={i}
-            className="relative mb-14 last:mb-0 sm:mb-20"
+            className="facet relative mb-8 rounded-3xl border border-white/10 bg-ink-2/40 p-5 last:mb-0 sm:mb-12 sm:p-9"
             initial={{ opacity: 0, x: slide }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: '-60px' }}
             transition={{ duration: 0.9, ease, delay: i * 0.05 }}
           >
-            <span className="absolute -start-[42px] top-1 grid h-9 w-9 place-items-center rounded-full border-2 border-acid bg-ink text-acid sm:-start-[80px] sm:top-2">
+            <span className="absolute -start-[45px] top-5 grid h-9 w-9 place-items-center rounded-full border-2 border-acid bg-ink text-acid sm:-start-[81px] sm:top-9">
               <TimelineIcon index={i} />
             </span>
             <p className="font-mono text-xs uppercase tracking-[0.18em] text-acid">{e.period}</p>

@@ -53,13 +53,13 @@ export function Cv() {
         <m.div className="fixed inset-0 z-[110] flex items-center justify-center p-3 sm:p-6" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} role="dialog" aria-modal="true" aria-label={t.cv.hero}>
           <div className="absolute inset-0 bg-black/85 backdrop-blur-sm" onClick={close} />
           <m.div
-            className="relative flex max-h-full w-full max-w-2xl flex-col overflow-hidden rounded-3xl border border-white/15 bg-ink"
+            className="cv-sheet relative flex max-h-full w-full max-w-2xl flex-col overflow-hidden rounded-3xl border border-white/15 bg-ink"
             initial={{ y: 60, scale: 0.94 }}
             animate={{ y: 0, scale: 1 }}
             exit={{ y: 30, scale: 0.96 }}
             transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
           >
-            <div className="flex items-start justify-between gap-4 p-4 sm:p-5">
+            <div className="cv-head mb-4 flex items-start justify-between gap-4 p-4 sm:p-6">
               <div>
                 <h2 className="display text-xl sm:text-2xl">{t.cv.hero}</h2>
                 <p className="mt-1 text-sm text-paper/70">{t.cv.intro}</p>
@@ -83,7 +83,7 @@ export function Cv() {
             </div>
             <div className="min-h-0 flex-1 overflow-y-auto px-4 sm:px-5">
               <a href={pdf} target="_blank" rel="noopener">
-                <img src={`/cv/preview${tag(cvLang, photo)}.png`} alt="CV — Ali Mahmoud Ali" width={1191} height={1685} className="w-full rounded-xl bg-white" />
+                <img src={`/cv/preview${tag(cvLang, photo)}.png`} alt="CV — Ali Mahmoud Ali" width={1191} height={1685} className="w-full rounded-xl border-2 border-violet/60 bg-white transition hover:border-acid" />
               </a>
             </div>
             <div className="flex flex-wrap gap-3 p-4 sm:p-5">

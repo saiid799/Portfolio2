@@ -3,8 +3,8 @@
 /* Identity taken from the LinkedIn banner: navy studio, electric blue glow, lime accent */
 @theme {
   --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Inter Tight", "Geist", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-display: "Space Grotesk", "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Space Grotesk", "Geist", ui-sans-serif, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, monospace;
   --color-ink: #05071a;
   --color-ink-2: #0c1240;
@@ -15,7 +15,7 @@
   --color-violet: #8b7dff;
 }
 
-/* headings: tight bold grotesk; the highlighted words: lime italic serif ("feel *instant.*") */
+/* headings: angular geometric grotesk; the highlighted words: lime, underlined by a cut blade */
 .display {
   font-family: var(--font-display);
   font-weight: 700;
@@ -24,11 +24,11 @@
 }
 .accent {
   font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  font-size: 1.14em;
-  letter-spacing: -0.01em;
   color: var(--color-acid);
+  background: linear-gradient(100deg, var(--color-acid), var(--color-violet) 90%) 0 100% / 100% 0.07em no-repeat;
+  padding-bottom: 0.04em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 /* fixed studio backdrop behind every section */
@@ -212,8 +212,8 @@ body {
 /* ───────── Arabic / RTL ───────── */
 html[lang="ar"] {
   --font-sans: "IBM Plex Sans Arabic", "Geist", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "IBM Plex Sans Arabic", "Inter Tight", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "IBM Plex Sans Arabic", "Instrument Serif", ui-serif, Georgia, serif;
+  --font-display: "Alexandria", "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Alexandria", "IBM Plex Sans Arabic", ui-sans-serif, sans-serif;
 }
 /* Arabic letters must stay joined: no tracking, no forced caps, roomier line-height */
 html[lang="ar"] * {
@@ -239,7 +239,7 @@ html[lang="ar"] .italic,
 html[lang="ar"] .accent {
   font-style: normal;
 }
-html[lang="ar"] .accent { font-size: 1em; font-weight: 700; }
+html[lang="ar"] .accent { font-weight: 800; }
 
 /* phones: avoid horizontal scroll from decorative overflow, respect notches */
 html, body { max-width: 100%; }
@@ -256,7 +256,6 @@ a.rounded-full:active, button:active { scale: 0.96; }
 /* very wide screens: keep headline and portrait together instead of pushing them to the edges */
 @media (min-width: 1024px) {
   .hero-copy.section-pad { padding-inline-start: max(5vw, calc((100% - 1680px) / 2)); }
-  .hero .portrait { inset-inline-end: max(7vw, calc((100vw - 1680px) / 2 + 4rem)); max-width: 640px; }
 }
 @media (min-width: 2200px) and (min-height: 1200px) {
   .hero-copy > * { zoom: 1.2; }
@@ -267,7 +266,7 @@ a.rounded-full:active, button:active { scale: 0.96; }
   .hero { height: auto; min-height: max(100vh, 400px); grid-template-columns: 1.25fr 1fr; grid-template-rows: 1fr auto; }
   .hero-copy { order: 1; justify-content: center; padding-top: 4.5rem; padding-bottom: 1rem; }
   .hero-art { order: 2; }
-  .hero-art > div { width: min(30vw, 52vh); }
+  .hero-art .gate-window { width: min(32vw, 52vh); }
   .hero-marquee { order: 3; grid-column: 1 / -1; }
 }
 
@@ -350,3 +349,308 @@ html[lang="ar"] .ribbon .marquee-track { line-height: 1.5; }
 @keyframes portal-scan { 0% { top: -35%; } 60%, 100% { top: 105%; } }
 /* like the planet, the gateway only rests on truly constrained devices */
 [data-perf="lite"] .portal-scan { display: none; }
+
+/* ───────── Faceted theme: cut-crystal geometry in the site's own colours ───────── */
+
+/* hero gateway. Coordinates are those of hero-bg.webp (2576×1449 grid); the opening is where the photo sits */
+/* phones and tablets: the portrait is a large cut gem of its own, with the name on a plate across its foot */
+.gate-window {
+  position: relative;
+  width: min(68vw, calc(var(--svh) * 33));
+  aspect-ratio: 4 / 5;
+  margin-inline: auto;
+  --cut: polygon(22% 0, 78% 0, 100% 16%, 100% 84%, 78% 100%, 22% 100%, 0 84%, 0 16%);
+}
+.gate-scene { position: absolute; inset: 0; }
+.gate-art { display: none; }
+.gate-gem, .gate-photo { position: absolute; clip-path: var(--cut); }
+.gate-gem {
+  inset: 0;
+  background:
+    linear-gradient(112deg, transparent 20%, var(--color-acid) 20.4% 21.4%, transparent 21.8% 79%, var(--color-acid) 79.4% 80%, transparent 80.4%),
+    conic-gradient(from 20deg, #8b7dff, #4452ff 14%, #252c8f 25%, #4452ff 38%, #8b7dff 50%, #f6f7ff 56%, #4452ff 66%, #252c8f 78%, #8b7dff 90%, #8b7dff);
+}
+.gate-photo { inset: 10px; width: calc(100% - 20px); height: calc(100% - 20px); object-fit: cover; object-position: 50% 30%; }
+/* shards bursting from behind the gem */
+.gate-window::before {
+  content: "";
+  position: absolute;
+  inset: -16% -30%;
+  z-index: -1;
+  background: repeating-conic-gradient(from 8deg, rgba(68, 82, 255, 0.55) 0 5deg, transparent 5deg 24deg, rgba(139, 125, 255, 0.35) 24deg 27deg, transparent 27deg 45deg);
+  -webkit-mask-image: radial-gradient(closest-side, #000 45%, transparent);
+  mask-image: radial-gradient(closest-side, #000 45%, transparent);
+}
+.gate-caption {
+  position: absolute;
+  left: 50%;
+  bottom: -1.4rem;
+  translate: -50% 0;
+  width: max-content;
+  max-width: 94vw;
+  text-align: center;
+  padding: 0.45rem 1.5rem;
+  background: #0c1240;
+  border-bottom: 2px solid var(--color-acid);
+  clip-path: polygon(0.9rem 0, calc(100% - 0.9rem) 0, 100% 50%, calc(100% - 0.9rem) 100%, 0.9rem 100%, 0 50%);
+}
+@media (max-width: 1023px) {
+  .hero { height: auto; min-height: calc(var(--svh) * 100); }
+  .portrait { margin-bottom: 2.25rem; }
+}
+@media (min-width: 1024px) {
+  .gate { position: absolute; inset: 0; container-type: size; overflow: hidden; }
+  .gate-window { position: static; width: auto; aspect-ratio: auto; }
+  .gate-window::before, .gate-gem { display: none; }
+  .gate-art { display: block; }
+  /* the painting covers the stage, pinned to the far side; very wide screens stop growing it */
+  .gate-scene {
+    inset: auto;
+    aspect-ratio: 16 / 9;
+    width: min(max(100cqw, 177.8cqh), 196cqh);
+    left: auto; right: 0; top: 50%; translate: 0 -50%;
+  }
+  .gate-art {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%, #000 86%, transparent 92%);
+    mask-image: linear-gradient(90deg, transparent, #000 22%, #000 86%, transparent 92%);
+  }
+  /* a calm strip under the navigation so its links stay readable over the rays */
+  .gate::before { content: ""; position: absolute; inset: 0 0 auto; height: 7.5rem; z-index: 1; pointer-events: none; background: linear-gradient(rgba(5, 7, 26, 0.88) 30%, transparent); }
+  .gate-photo {
+    inset: auto; left: 63.9%; top: 22.8%; width: 16.85%; height: 56.45%; object-position: 50% 50%;
+    clip-path: polygon(23% 0, 77% 0, 100% 13%, 100% 88.5%, 76% 100%, 22% 100%, 0 89.5%, 0 13.5%);
+  }
+  .gate-caption { left: 72.3%; top: 86%; bottom: auto; max-width: none; padding: 0; background: none; border: 0; clip-path: none; text-shadow: 0 2px 12px #05071a, 0 0 4px #05071a; }
+  /* Arabic reads from the right, so the whole composition mirrors */
+  [dir="rtl"] .gate-scene { right: auto; left: 0; }
+  [dir="rtl"] .gate-art { scale: -1 1; }
+  [dir="rtl"] .gate-photo { left: auto; right: 63.9%; }
+  [dir="rtl"] .gate-caption { left: auto; right: 72.3%; translate: 50% 0; }
+}
+
+/* flat low-poly shards behind every section */
+.backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(#4452ff1f, #4452ff0d) 0 0 / 100% 100%;
+  clip-path: polygon(100% 4%, 71% 0, 100% 38%, 100% 62%, 82% 100%, 100% 100%);
+}
+.backdrop::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #8b7dff0f;
+  clip-path: polygon(0 52%, 17% 71%, 0 96%);
+}
+
+/* eight-point star band, the textile of the theme, along the top of the lime ribbon */
+.ribbon::before {
+  content: "";
+  display: block;
+  height: 22px;
+  background: #0c1240 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22' fill='none' stroke='%23d9ff43' stroke-width='1'><path d='M5 5h12v12H5zM11 2.5l8.5 8.5-8.5 8.5L2.5 11zM0 11h2.5M19.5 11H22'/></svg>") repeat-x center;
+}
+.eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 0.55em;
+  height: 0.55em;
+  margin-inline-end: 0.8em;
+  background: currentColor;
+  rotate: 45deg;
+}
+
+/* chamfered corners everywhere (browsers without corner-shape keep the rounded ones) */
+@supports (corner-shape: bevel) {
+  [class*="rounded-"]:not(.rounded-full) { corner-shape: bevel; }
+  a.rounded-full, button.rounded-full, p.glass.rounded-full, li.rounded-full, span.glass.rounded-full {
+    border-radius: 12px;
+    corner-shape: bevel;
+  }
+}
+
+/* ───────── Faceted type, surfaces and hovers ───────── */
+.display { letter-spacing: -0.03em; }
+.font-serif { font-weight: 600; letter-spacing: -0.03em; }
+.font-serif.italic { font-style: normal; }
+.eyebrow { display: flex; align-items: center; font-weight: 500; }
+.eyebrow::after {
+  content: "";
+  height: 1px;
+  width: 4rem;
+  margin-inline-start: 1rem;
+  background: linear-gradient(90deg, var(--color-acid), transparent);
+}
+[dir="rtl"] .eyebrow::after { scale: -1 1; }
+
+/* a card is a cut stone: a quiet facet of light in one corner */
+.facet {
+  position: relative;
+  background-image: linear-gradient(225deg, rgba(139, 125, 255, 0.16) 0 3.5rem, transparent 3.5rem);
+  transition: translate 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s, box-shadow 0.35s;
+}
+.facet::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: -1px;
+  bottom: -1px;
+  width: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-electric), var(--color-acid));
+  transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+.chip, .facet span.rounded-full.border { transition: border-color 0.2s, color 0.2s, translate 0.2s; }
+
+#skills h3 { position: relative; }
+#skills li li { transition: color 0.2s, padding 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s; }
+
+@media (hover: hover) and (pointer: fine) {
+  .facet:hover { border-color: rgba(217, 255, 67, 0.55); }
+  .facet:not(.facet-still):hover { translate: 0 -5px; box-shadow: 0 22px 44px -26px rgba(68, 82, 255, 0.95); }
+  .facet:hover::after { width: 100%; }
+  .facet span.rounded-full.border:hover { border-color: var(--color-acid); color: var(--color-acid); translate: 0 -2px; }
+
+  #skills li li:hover { padding-inline-start: 0.6rem; border-color: rgba(217, 255, 67, 0.55); }
+
+  /* buttons: a blade of light crosses them and they lift off a hard violet edge */
+  :is(a, button).rounded-full:not([role="group"] *):hover {
+    background-image: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.38) 50%, transparent 62%);
+    background-size: 260% 100%;
+    background-repeat: no-repeat;
+    animation: blade 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+    translate: 0 -2px;
+    box-shadow: 0 5px 0 -1px rgba(139, 125, 255, 0.75), 0 14px 28px -14px rgba(68, 82, 255, 0.9);
+  }
+  header nav a:hover { color: var(--color-acid); }
+}
+:is(a, button).rounded-full { transition: translate 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s, color 0.2s, background-color 0.2s, border-color 0.2s, transform 0.2s; }
+@keyframes blade { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .facet, .facet::after, :is(a, button).rounded-full { transition: none; }
+  :is(a, button).rounded-full:hover { animation: none; background-image: none; }
+}
+
+/* Alexandria runs wide: keep the Arabic headline on two lines */
+html[lang="ar"] .hero h1 > span:not(:first-child) { font-size: 0.84em; }
+
+/* ───────── Moving background: drifting shards, glinting gems, passing light ───────── */
+.shards { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.shards i { position: absolute; display: block; }
+.shard { clip-path: polygon(50% 0, 100% 38%, 62% 100%, 0 64%); opacity: 0.16; animation: shard-drift ease-in-out infinite; }
+.shard-violet { background: linear-gradient(150deg, var(--color-violet) 48%, rgba(139, 125, 255, 0.25) 48%); }
+.shard-electric { background: linear-gradient(210deg, var(--color-electric) 52%, rgba(68, 82, 255, 0.3) 52%); }
+.shard-acid { background: linear-gradient(160deg, var(--color-acid) 46%, rgba(217, 255, 67, 0.2) 46%); opacity: 0.12; }
+.gem { background: var(--color-acid); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); opacity: 0; animation: gem-glint ease-in-out infinite; }
+.streak {
+  left: 0;
+  width: 22vw;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-violet) 70%, var(--color-acid));
+  opacity: 0;
+  rotate: -24deg;
+  animation: streak-pass linear infinite;
+}
+@keyframes shard-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-8deg); }
+  50% { transform: translate3d(3vw, -7vh, 0) rotate(22deg); }
+}
+@keyframes gem-glint {
+  0%, 100% { opacity: 0.1; transform: scale(0.6); }
+  50% { opacity: 0.9; transform: scale(1.25) rotate(90deg); }
+}
+@keyframes streak-pass {
+  0% { transform: translate3d(-30vw, 0, 0); opacity: 0; }
+  8% { opacity: 0.7; }
+  30% { opacity: 0; }
+  32%, 100% { transform: translate3d(120vw, 0, 0); opacity: 0; }
+}
+/* reduced motion and weak devices (data-weak): nothing travels, the stones only brighten and dim */
+[data-weak] .shard { animation-name: shard-breathe; animation-duration: 9s !important; }
+[data-weak] .gem { animation-name: gem-breathe; }
+[data-weak] .streak { display: none; }
+@keyframes shard-breathe { 0%, 100% { opacity: 0.05; } 50% { opacity: 0.24; } }
+@keyframes gem-breathe { 0%, 100% { opacity: 0.1; } 50% { opacity: 0.9; } }
+@media (max-width: 767px) { .streak { display: none; } }
+
+/* ───────── The same cut stone everywhere ───────── */
+@supports (corner-shape: bevel) {
+  /* every dot, marker and the mouse pointer is a diamond; small labels are chamfered */
+  .rounded-full:empty, .spark, .cursor-ring, span.rounded-full.border-2 { corner-shape: bevel; }
+  span.rounded-full.border { border-radius: 8px; corner-shape: bevel; }
+}
+.spark { border-radius: 999px; }
+
+/* the CV window */
+.cv-sheet::before {
+  content: "";
+  flex: none;
+  height: 14px;
+  background: #0c1240 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%23d9ff43' stroke-width='.8'><path d='M3 3h8v8H3zM7 1.4L12.6 7 7 12.6 1.4 7z'/></svg>") repeat-x center;
+}
+.cv-head { background: linear-gradient(105deg, #05071a 45%, rgba(5, 7, 26, 0.2)), url("/images/hero-bg-sm.webp") 82% 45% / cover; }
+[dir="rtl"] .cv-head { background: linear-gradient(255deg, #05071a 45%, rgba(5, 7, 26, 0.2)), url("/images/hero-bg-sm.webp") 82% 45% / cover; }
+
+/* ───────── Sections: one cut line and a stone between them ───────── */
+main > section[id]:not(#top)::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  inset-inline: 8%;
+  height: 11px;
+  pointer-events: none;
+  background:
+    linear-gradient(45deg, transparent 0) center / 11px 11px no-repeat,
+    linear-gradient(90deg, transparent, rgba(139, 125, 255, 0.45) 30%, transparent calc(50% - 22px), transparent calc(50% + 22px), rgba(139, 125, 255, 0.45) 70%, transparent) center / 100% 1px no-repeat,
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='33' height='11' fill='%23d9ff43'><path d='M16.5 0l5.5 5.5-5.5 5.5L11 5.5zM3 3l2.5 2.5L3 8 .5 5.5zM30 3l2.5 2.5L30 8l-2.5-2.5z'/></svg>") center no-repeat;
+}
+
+/* skills: the group in hand gets a blade on its side and its icon sits in a stone */
+.skill-row::before {
+  content: "";
+  position: absolute;
+  inset-block: 1.5rem;
+  inset-inline-start: -0.9rem;
+  width: 3px;
+  background: linear-gradient(var(--color-acid), var(--color-electric));
+  scale: 1 0;
+  transition: scale 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.skill-row:hover::before, .skill-row:focus-within::before { scale: 1 1; }
+.skill-row h3 + *, .skill-row > div > div > svg { flex: none; }
+.skill-row > div > div > svg {
+  box-sizing: content-box;
+  padding: 0.65rem;
+  background: rgba(68, 82, 255, 0.22);
+  clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%);
+}
+
+/* contact tiles: a small stone appears in the corner */
+.social::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: 0.7rem;
+  top: 0.7rem;
+  width: 8px;
+  height: 8px;
+  background: var(--color-acid);
+  rotate: 45deg;
+  scale: 0;
+  transition: scale 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.social:hover::after, .social:focus-visible::after { scale: 1; background: var(--color-ink); }
+
+/* the star band closes the page above the footer */
+.lattice::before {
+  content: "";
+  flex: 0 0 calc(100% + 2 * max(clamp(1.1rem, 5vw, 5rem), env(safe-area-inset-left)));
+  height: 22px;
+  margin: -1.5rem calc(-1 * max(clamp(1.1rem, 5vw, 5rem), env(safe-area-inset-left))) 0.5rem;
+  background: #0c1240 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22' fill='none' stroke='%23d9ff43' stroke-width='1'><path d='M5 5h12v12H5zM11 2.5l8.5 8.5-8.5 8.5L2.5 11zM0 11h2.5M19.5 11H22'/></svg>") repeat-x center;
+}
+@media (min-width: 640px) { .lattice::before { margin-top: -2rem; } }
+
+/* the mobile menu stands in front of the gateway */
+.menu-sheet { background-image: linear-gradient(rgba(5, 7, 26, 0.9), rgba(5, 7, 26, 0.82)), url("/images/hero-bg-sm.webp"); background-size: cover; background-position: 74% center; }

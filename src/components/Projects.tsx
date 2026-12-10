@@ -1,4 +1,4 @@
-import { AnimatePresence, m, useMotionTemplate, useMotionValue, useScroll, useSpring, useTransform } from 'motion/react'
+import { AnimatePresence, m, useMotionTemplate, useMotionValue, useSpring } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 import { useInView } from 'motion/react'
 import { createPortal } from 'react-dom'
@@ -333,27 +333,9 @@ function Focus({ p, i, from, onClose }: { p: P; i: number; from: DOMRect | null;
   )
 }
 
-function useIsLg() {
-  const { lite } = usePerf()
-  const [lg, setLg] = useState(false)
-  useEffect(() => {
-    if (lite) {
-      setLg(false)
-      return
-    }
-    const mq = window.matchMedia('(min-width: 1024px) and (min-height: 640px)')
-    const on = () => setLg(mq.matches)
-    on()
-    mq.addEventListener('change', on)
-    return () => mq.removeEventListener('change', on)
-  }, [lite])
-  return lg
-}
-
 function Card({ p, i, total }: { p: P; i: number; total: number }) {
   const { t } = useI18n()
   const { lite } = usePerf()
-  const lg = useIsLg()
   const [open, setOpen] = useState(false)
   const [from, setFrom] = useState<DOMRect | null>(null)
   const visualBox = useRef<HTMLDivElement>(null)
@@ -361,15 +343,8 @@ function Card({ p, i, total }: { p: P; i: number; total: number }) {
     setFrom(visualBox.current?.getBoundingClientRect() ?? null)
     setOpen(true)
   }
-  const wrap = useRef<HTMLDivElement>(null)
   const card = useRef<HTMLDivElement>(null)
   const info = t.work.items[i]
-
-  // stacking (desktop only): shrink + dim as the next card slides over
-  const { scrollYProgress } = useScroll({ target: wrap, offset: ['start start', 'end start'] })
-  const last = i === total - 1
-  const scale = useTransform(scrollYProgress, [0, 1], [1, lg && !last ? 0.92 : 1])
-  const dim = useTransform(scrollYProgress, [0, 1], [0, lg && !last ? 0.55 : 0])
 
   // tilt + glare (mouse only)
   const rx = useSpring(useMotionValue(0), { stiffness: 200, damping: 20 })
@@ -397,9 +372,8 @@ function Card({ p, i, total }: { p: P; i: number; total: number }) {
 
   return (
     <m.div
-      ref={wrap}
-      className="mb-6 lg:sticky lg:mb-0"
-      style={{ top: lg ? `${6 + i * 2.2}vh` : undefined, perspective: 1600 }}
+      className="mb-6 lg:mb-10"
+      style={{ perspective: 1600 }}
       // scatter → settle: each card arrives tilted and off to one side, then snaps into place
       initial={lite ? { opacity: 0, y: 40 } : { opacity: 0, y: 90, x: i % 2 ? -70 : 70, rotate: i % 2 ? -5 : 5 }}
       whileInView={{ opacity: 1, y: 0, x: 0, rotate: 0 }}
@@ -411,16 +385,13 @@ function Card({ p, i, total }: { p: P; i: number; total: number }) {
         onPointerMove={onMove}
         onPointerLeave={onLeave}
         style={{
-          scale,
           rotateX: rx,
           rotateY: ry,
-          transformOrigin: 'top center',
           background: `radial-gradient(90% 90% at 100% 110%, ${p.accent}30, transparent 65%), linear-gradient(135deg, #0e1648, #070a16 75%)`,
         }}
-        className="relative grid overflow-hidden rounded-[1.5rem] border border-white/10 sm:rounded-[2rem] lg:mb-[10vh] lg:min-h-[68vh] lg:grid-cols-[1.05fr_1fr]"
+        className="facet facet-still relative grid overflow-hidden rounded-[1.5rem] border border-white/10 sm:rounded-[2rem] lg:min-h-[34rem] lg:grid-cols-[1.05fr_1fr]"
       >
         <m.div className="pointer-events-none absolute inset-0 z-20" style={{ background: glare }} />
-        <m.div className="pointer-events-none absolute inset-0 z-30 bg-black" style={{ opacity: dim }} />
 
         <span aria-hidden dir="ltr" className="outline-text pointer-events-none absolute end-6 top-2 z-0 hidden font-serif text-[9rem] italic leading-none opacity-50 lg:block">
           {String(i + 1).padStart(2, '0')}
@@ -516,7 +487,7 @@ export function Projects() {
         {projects.map(
           (p, i) =>
             !p.featured && (
-              <li key={p.title} className="flex flex-col rounded-2xl border border-white/10 p-5 transition duration-300 hover:-translate-y-1 hover:border-acid/60">
+              <li key={p.title} className="facet flex flex-col rounded-2xl border border-white/10 p-5">
                 <h4 className="display text-xl" dir="ltr" style={{ textAlign: 'start', color: p.accent }}>{p.title}</h4>
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-paper/80">{t.work.items[i].plain}</p>
                 <div className="mt-4 flex flex-wrap gap-4 text-sm">

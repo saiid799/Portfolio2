@@ -176,7 +176,7 @@ export function Nav({ show }: { show: boolean }) {
       <AnimatePresence>
         {open && (
           <m.div
-            className="fixed inset-0 z-[65] flex flex-col justify-between gap-6 overflow-y-auto overscroll-contain bg-ink px-5 pb-[max(2rem,env(safe-area-inset-bottom))] pt-24 lg:hidden"
+            className="fixed inset-0 z-[65] flex flex-col justify-between gap-6 menu-sheet overflow-y-auto overscroll-contain bg-ink px-5 pb-[max(2rem,env(safe-area-inset-bottom))] pt-24 lg:hidden"
             initial={{ clipPath: `circle(0% at ${origin})` }}
             animate={{ clipPath: `circle(150% at ${origin})` }}
             exit={{ clipPath: `circle(0% at ${origin})` }}

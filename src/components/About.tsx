@@ -46,7 +46,7 @@ export function About() {
                   href={f.link}
                   target={external ? '_blank' : undefined}
                   rel="noopener noreferrer"
-                  className="group flex h-full flex-col rounded-3xl border border-white/10 bg-ink-2/50 p-5 text-paper no-underline transition-colors duration-200 hover:border-acid/60 sm:p-8"
+                  className="facet group flex h-full flex-col rounded-3xl border border-white/10 bg-ink-2/50 p-5 text-paper no-underline transition-colors duration-200 hover:border-acid/60 sm:p-8"
                 >
                   <span className="flex items-start justify-between gap-4">
                     <bdi className={`font-serif italic leading-[0.85] text-acid ${i === 0 ? 'text-8xl sm:text-[10rem]' : 'text-7xl sm:text-8xl'}`}>{f.value}</bdi>

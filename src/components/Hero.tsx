@@ -1,10 +1,11 @@
-import { m, useScroll, useTransform, useSpring, useMotionValue } from 'motion/react'
-import { useEffect, useRef, useState } from 'react'
+import { m, useScroll, useTransform } from 'motion/react'
+import { useRef, useState } from 'react'
 import { profile } from '../data'
 import { useI18n } from '../i18n'
 import { usePerf } from '../perf'
 import { Counter, ease, Magnetic, Marquee, SplitLetters } from './fx'
 import { Portrait } from './Portrait'
+import { Shards } from './Shards'
 import { openCv } from './Cv'
 
 /** The proof you can try: copies the command that runs my published scanner. */
@@ -44,18 +45,6 @@ export function Hero({ start }: { start: boolean }) {
   const y = useTransform(scrollYProgress, [0, 1], ['0%', '25%'])
   const fade = useTransform(scrollYProgress, [0, 0.7], [1, 0])
 
-  const bx = useSpring(useMotionValue(0), { stiffness: 40, damping: 20 })
-  const by = useSpring(useMotionValue(0), { stiffness: 40, damping: 20 })
-  useEffect(() => {
-    if (lite || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return
-    const m = (e: PointerEvent) => {
-      bx.set((e.clientX / window.innerWidth - 0.5) * 120)
-      by.set((e.clientY / window.innerHeight - 0.5) * 120)
-    }
-    window.addEventListener('pointermove', m)
-    return () => window.removeEventListener('pointermove', m)
-  }, [bx, by, lite])
-
   const fadeUp = (delay: number) => ({
     initial: { opacity: 0, y: 24 },
     animate: start ? { opacity: 1, y: 0 } : {},
@@ -68,22 +57,19 @@ export function Hero({ start }: { start: boolean }) {
 
   return (
     <section id="top" ref={ref} className="hero relative grid min-h-[600px] grid-cols-1 grid-rows-[1fr_auto_auto] overflow-hidden lg:grid-rows-[1fr_auto]">
-      <m.div
-        aria-hidden
-        className="blob blob-violet pointer-events-none absolute left-[2%] top-[8%] h-[46vmin] w-[46vmin]"
-        style={{ x: bx, y: by }}
-      />
-      <div aria-hidden className="gridlines pointer-events-none absolute inset-0" />
-      <div aria-hidden className="spotlight pointer-events-none absolute inset-0" />
+      <div aria-hidden className="spotlight pointer-events-none absolute inset-0 z-[2]" />
+      <div aria-hidden className="pointer-events-none absolute inset-0 z-[3]">
+        <Shards />
+      </div>
 
-      <div className="hero-art relative flex min-h-0 items-center justify-center pt-16 lg:contents">
+      <div className="hero-art relative flex min-h-0 items-end justify-center pt-16 lg:absolute lg:inset-0 lg:col-start-1 lg:row-[1/2] lg:block lg:pt-0">
         <Portrait start={start} />
       </div>
 
       <m.div
         // scroll-linked parallax fights the collapsing address bar on phones: desktop only
         style={{ ...(lite ? null : { y, opacity: fade }), ['--hf' as string]: factor }}
-        className="hero-copy section-pad relative z-10 flex flex-col justify-end pb-[calc(var(--svh)*3)] pt-[calc(var(--svh)*2)] lg:w-[62%] lg:justify-center lg:pb-0 lg:pt-20"
+        className="hero-copy section-pad relative z-10 flex flex-col justify-end pb-[calc(var(--svh)*3)] pt-[calc(var(--svh)*2)] lg:w-[58%] lg:justify-center lg:pb-0 lg:pt-20"
       >
         <m.p
           {...fadeUp(0.2)}
@@ -113,7 +99,7 @@ export function Hero({ start }: { start: boolean }) {
 
         <m.p
           {...fadeUp(1.2)}
-          className="mt-[calc(var(--svh)*2)] max-w-[38ch] text-[clamp(0.95rem,min(1.6vw,calc(var(--svh)*2.4)),1.3rem)] leading-relaxed text-paper/80 max-lg:[@media(max-height:700px)]:hidden lg:mt-[calc(var(--svh)*2.5)]"
+          className="mt-[calc(var(--svh)*2)] max-w-[38ch] text-[clamp(0.95rem,min(1.6vw,calc(var(--svh)*2.4)),1.3rem)] leading-relaxed text-paper/80 max-lg:[@media(max-height:860px)]:hidden lg:mt-[calc(var(--svh)*2.5)]"
         >
           {t.hero.sub}
         </m.p>
@@ -151,7 +137,7 @@ export function Hero({ start }: { start: boolean }) {
 
         {/* real numbers and a command anyone can run, only where the screen is tall enough */}
         <m.div {...fadeUp(1.5)} className="mt-[calc(var(--svh)*4.5)] hidden flex-wrap items-center gap-x-10 gap-y-3 border-t border-white/10 pt-[calc(var(--svh)*2.2)] [@media(min-width:1024px)_and_(min-height:700px)]:flex">
-          <dl className="m-0 flex gap-10">
+          <dl className="m-0 flex gap-6 xl:gap-10">
             {[0, 2, 3].map((i) => (
               <div key={i} className="flex flex-col-reverse">
                 <dt className="font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-mute">{t.about.stats[i]}</dt>

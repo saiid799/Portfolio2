@@ -1,4 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
+import { Shards } from '../components/Shards'
 import { useI18n, type Lang } from '../i18n'
 
 export const Route = createFileRoute('/daliil')({
@@ -82,11 +83,15 @@ function Daliil() {
   const { lang } = useI18n()
   const c = copy[lang]
   return (
-    <main className="section-pad mx-auto max-w-3xl py-12 sm:py-20">
-      <a href="/#work" className="text-sm text-acid">{c.back}</a>
+    <main className="grain section-pad mx-auto max-w-3xl py-12 sm:py-20">
+      <div aria-hidden className="backdrop">
+        <Shards />
+      </div>
+      <a href="/#work" className="glass inline-block rounded-full px-5 py-2 text-sm text-acid no-underline">{c.back}</a>
       <h1 className="display mt-8 text-[clamp(2rem,6vw,3.6rem)] leading-[1.1]">{c.title}</h1>
       <p className="mt-5 text-lg leading-relaxed text-paper/85">{c.lead}</p>
-      <table className="mt-10 w-full border-collapse text-sm sm:text-base">
+      <div className="facet facet-still mt-10 rounded-3xl border border-white/10 bg-ink-2/50 p-4 sm:p-6">
+      <table className="w-full border-collapse text-sm sm:text-base">
         <thead>
           <tr className="text-mute">
             {c.table.map((h) => (
@@ -104,8 +109,9 @@ function Daliil() {
           ))}
         </tbody>
       </table>
+      </div>
       {c.sections.map(([h, p]) => (
-        <section key={h} className="mt-10">
+        <section key={h} className="facet mt-5 rounded-3xl border border-white/10 bg-ink-2/40 p-5 sm:p-7">
           <h2 className="display text-2xl text-acid">{h}</h2>
           <p className="mt-3 text-lg leading-relaxed text-paper/85">{p}</p>
         </section>

@@ -1,15 +1,15 @@
 <!doctype html>
 <html lang="en" dir="ltr"><head><meta charset="utf-8"><title>Ali Mahmoud Ali — CV</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Instrument+Serif:ital@1&family=Geist:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Alexandria:wght@600;700;800&family=Geist:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* One column, large type: easy for any reader and for applicant tracking systems.
    cv.html?lang=en|ar|tr|so[&nophoto] — export every version with `node cv/build.mjs`. */
 @page { size: A4; margin: 0 }
 * { margin:0; padding:0; box-sizing:border-box; -webkit-print-color-adjust:exact; print-color-adjust:exact }
 :root { --ink:#05071a; --paper:#f6f7ff; --acid:#d9ff43; --blue:#2f3ad6; --text:#1c1f38; --soft:#474b6b; --line:#dcdff0;
-  --body:Geist,Arial,sans-serif; --head:'Inter Tight',Geist,Arial,sans-serif; --accent:'Instrument Serif',Georgia,serif }
+  --body:Geist,Arial,sans-serif; --head:'Space Grotesk',Geist,Arial,sans-serif; --accent:'Space Grotesk',Geist,Arial,sans-serif }
 :lang(so) body, body:lang(so) { font-size:9.9pt }
-:lang(ar) { --body:'IBM Plex Sans Arabic',Tahoma,sans-serif; --head:var(--body); --accent:var(--body) }
+:lang(ar) { --body:'IBM Plex Sans Arabic',Tahoma,sans-serif; --head:Alexandria,var(--body); --accent:Alexandria,var(--body) }
 body { width:210mm; height:297mm; overflow:hidden; display:flex; flex-direction:column; font:10.4pt/1.45 var(--body); color:var(--text); background:#fff }
 a { color:inherit; text-decoration:none }
 b, bdi { unicode-bidi:isolate }
@@ -18,28 +18,31 @@ b { font-weight:600; color:var(--ink) }
 header { display:flex; justify-content:space-between; align-items:center; gap:8mm; padding:8mm 13mm; color:var(--paper);
   background:radial-gradient(90mm 70mm at 85% 0,#2c32b4,transparent),var(--ink) }
 :dir(rtl) header { background:radial-gradient(90mm 70mm at 15% 0,#2c32b4,transparent),var(--ink) }
-h1 { font:800 30pt/1.1 var(--head); letter-spacing:-.025em }
+h1 { font:700 30pt/1.1 var(--head); letter-spacing:-.025em }
 .role { margin-top:2mm; font:700 13pt var(--head) }
-.tag { margin-top:1mm; font:italic 400 18pt/1.2 var(--accent); color:var(--acid) }
+.tag { display:inline-block; margin-top:1.4mm; font:700 15pt/1.35 var(--accent); color:var(--acid); background:linear-gradient(100deg,var(--acid),#8b7dff) 0 100%/100% .5mm no-repeat }
 :lang(ar) h1, :lang(ar) h2 { letter-spacing:0 }
-:lang(ar) .tag { font-style:normal; font-size:14pt }
-.open { display:inline-block; margin-top:3mm; padding:.8mm 3.4mm; border-radius:9mm; background:var(--acid); color:var(--ink); font-weight:600; font-size:9.4pt }
-.photo { flex:none; width:34mm; height:43mm; border-radius:19mm 19mm 4mm 4mm; border:.8mm solid var(--acid); object-fit:cover }
+:lang(ar) h1 { line-height:1.45 }
+:lang(ar) .role { line-height:1.6 }
+:lang(ar) .tag { font-size:13pt }
+.open { display:table; margin-top:3mm; padding:.8mm 4.4mm; clip-path:polygon(2.4mm 0,calc(100% - 2.4mm) 0,100% 50%,calc(100% - 2.4mm) 100%,2.4mm 100%,0 50%); background:var(--acid); color:var(--ink); font-weight:600; font-size:9.4pt }
+.photo { flex:none; width:34mm; height:43mm; object-fit:cover; clip-path:polygon(22% 0,78% 0,100% 16%,100% 84%,78% 100%,22% 100%,0 84%,0 16%); padding:1mm; background:linear-gradient(150deg,var(--acid),#8b7dff 40%,#4452ff) }
 .nophoto .photo { display:none }
 
+header + .contact { border-top:3.4mm solid transparent; border-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='60'><rect width='60' height='60' fill='%230c1240'/><g fill='none' stroke='%23d9ff43' stroke-width='1.2'><path d='M25 5h10v10H25zM30 3l7 7-7 7-7-7z'/></g></svg>") 20 20 0 20 round }
 .contact { display:grid; grid-template-columns:1fr auto; gap:1mm 6mm; padding:3.2mm 13mm; list-style:none; background:var(--acid); color:var(--ink); font-weight:500 }
 .contact span { display:inline-block; min-width:17mm; margin-inline-end:2mm; font-weight:700 }
 
 main { flex:1; display:flex; flex-direction:column; justify-content:space-between; gap:3mm; padding:5mm 13mm 7mm }
 .summary { font-size:11.2pt }
-.stats { display:grid; grid-template-columns:repeat(4,1fr); border:.3mm solid var(--line); border-radius:3mm }
+.stats { display:grid; grid-template-columns:repeat(4,1fr); border:.3mm solid var(--line); border-radius:3mm; corner-shape:bevel }
 .stats div { padding:2.2mm 3.4mm; border-inline-start:.3mm solid var(--line) }
 .stats div:first-child { border:0 }
-.stats strong { display:block; font:800 21pt/1.1 var(--head); color:var(--blue) }
+.stats strong { display:block; font:700 21pt/1.1 var(--head); color:var(--blue) }
 .stats span { display:block; font-size:8.8pt; line-height:1.3; color:var(--soft) }
 
-h2 { display:flex; align-items:center; gap:3mm; margin-bottom:2.4mm; font:800 13pt var(--head); color:var(--ink) }
-h2::before { content:''; width:3.4mm; height:3.4mm; border-radius:1mm; background:var(--acid); border:.4mm solid var(--ink) }
+h2 { display:flex; align-items:center; gap:3mm; margin-bottom:2.4mm; font:700 13pt var(--head); color:var(--ink) }
+h2::before { content:''; width:2.8mm; height:2.8mm; margin:0 .6mm; rotate:45deg; background:var(--acid); border:.4mm solid var(--ink) }
 h2::after { content:''; flex:1; height:.3mm; background:var(--line) }
 .item { margin-bottom:2.6mm; padding-inline-start:3.6mm; border-inline-start:1.1mm solid var(--c,var(--blue)) }
 .item:last-child { margin-bottom:0 }

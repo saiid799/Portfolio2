@@ -74,7 +74,7 @@ export function Play() {
       </Reveal>
 
       <Reveal className="min-w-0">
-        <div className="rounded-3xl border border-white/10 p-5 sm:p-9" style={{ background: 'linear-gradient(150deg, #0e1550, #070a22 78%)' }}>
+        <div className="facet facet-still relative rounded-3xl border border-white/10 p-5 sm:p-9" style={{ background: 'linear-gradient(150deg, #0e1550, #070a22 78%)' }}>
           {round ? (
             <div key={step}>
               <div className="flex items-center justify-between gap-3">

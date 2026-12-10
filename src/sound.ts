@@ -17,8 +17,8 @@ export const setSoundOn = (on: boolean) => {
 }
 
 /*
- * The site's soundscape. Deliberately not music: no notes, melody or rhythm, only filtered noise
- * (a deep rumble and moving air, like standing inside a ship) plus a soft rush now and then.
+ * The site's soundscape: a quiet night around a cut crystal. Deliberately not music: no notes, melody
+ * or rhythm, only filtered noise (low air, a thin glassy hiss) and, now and then, the faint click of a facet.
  */
 let bed: { out: GainNode; nodes: AudioScheduledSourceNode[]; timer: number } | null = null
 let noise: AudioBuffer | null = null
@@ -29,7 +29,7 @@ function noiseBuffer(c: AudioContext) {
   const d = noise.getChannelData(0)
   let last = 0
   for (let i = 0; i < d.length; i++) {
-    // part "brown" (rumble), part white (air)
+    // part "brown" (depth), part white (air)
     const white = Math.random() * 2 - 1
     last = (last + 0.02 * white) / 1.02
     d[i] = last * 3 + white * 0.08
@@ -45,6 +45,7 @@ function layer(c: AudioContext, out: GainNode, type: BiquadFilterType, freq: num
   const filter = c.createBiquadFilter()
   filter.type = type
   filter.frequency.value = freq
+  filter.Q.value = 0.5
   const gain = c.createGain()
   gain.gain.value = level
   const lfo = c.createOscillator()
@@ -58,6 +59,26 @@ function layer(c: AudioContext, out: GainNode, type: BiquadFilterType, freq: num
   return [src, lfo]
 }
 
+/** One short, unpitched click of filtered noise: stone or glass touched lightly. */
+function tick(c: AudioContext, freq: number, level: number, len: number, delay = 0, pan = 0) {
+  const t = c.currentTime + delay
+  const src = c.createBufferSource()
+  src.buffer = noiseBuffer(c)
+  const filter = c.createBiquadFilter()
+  filter.type = 'bandpass'
+  filter.frequency.value = freq
+  filter.Q.value = 1.1
+  const gain = c.createGain()
+  gain.gain.setValueAtTime(0.0001, t)
+  gain.gain.exponentialRampToValueAtTime(level, t + 0.003)
+  gain.gain.exponentialRampToValueAtTime(0.0001, t + len)
+  const side = c.createStereoPanner()
+  side.pan.value = pan
+  src.connect(filter).connect(gain).connect(side).connect(c.destination)
+  src.start(t, Math.random() * 5)
+  src.stop(t + len + 0.02)
+}
+
 /** A passing rush of air: used when travelling between sections and through the portal. */
 export function whoosh(strength = 0.25, seconds = 1.1) {
   if (!soundOn() || !ctx || ctx.state !== 'running') return
@@ -66,17 +87,17 @@ export function whoosh(strength = 0.25, seconds = 1.1) {
   src.buffer = noiseBuffer(ctx)
   const filter = ctx.createBiquadFilter()
   filter.type = 'bandpass'
-  filter.Q.value = 1.4
-  filter.frequency.setValueAtTime(180, t)
-  filter.frequency.exponentialRampToValueAtTime(2600, t + seconds * 0.6)
-  filter.frequency.exponentialRampToValueAtTime(300, t + seconds)
+  filter.Q.value = 0.9
+  filter.frequency.setValueAtTime(220, t)
+  filter.frequency.exponentialRampToValueAtTime(1500, t + seconds * 0.6)
+  filter.frequency.exponentialRampToValueAtTime(260, t + seconds)
   const gain = ctx.createGain()
   gain.gain.setValueAtTime(0.0001, t)
-  gain.gain.exponentialRampToValueAtTime(strength * 0.6, t + seconds * 0.5)
+  gain.gain.exponentialRampToValueAtTime(strength * 0.22, t + seconds * 0.5)
   gain.gain.exponentialRampToValueAtTime(0.0001, t + seconds)
   const pan = ctx.createStereoPanner()
-  pan.pan.setValueAtTime(-0.6, t)
-  pan.pan.linearRampToValueAtTime(0.6, t + seconds)
+  pan.pan.setValueAtTime(-0.5, t)
+  pan.pan.linearRampToValueAtTime(0.5, t + seconds)
   src.connect(filter).connect(gain).connect(pan).connect(ctx.destination)
   src.start(t, Math.random() * 4)
   src.stop(t + seconds)
@@ -91,16 +112,19 @@ export function startAmbience() {
     if (bed) return
     const out = ctx.createGain()
     out.gain.setValueAtTime(0.0001, ctx.currentTime)
-    out.gain.exponentialRampToValueAtTime(0.1, ctx.currentTime + 3)
+    out.gain.exponentialRampToValueAtTime(0.032, ctx.currentTime + 4)
     out.connect(ctx.destination)
     const nodes = [
-      ...layer(ctx, out, 'lowpass', 160, 0.9, 60, 0.05), // deep rumble
-      ...layer(ctx, out, 'bandpass', 700, 0.22, 320, 0.08), // moving air
-      ...layer(ctx, out, 'highpass', 4200, 0.05, 1500, 0.03), // faint shimmer of static
+      ...layer(ctx, out, 'lowpass', 130, 0.8, 40, 0.04), // night depth
+      ...layer(ctx, out, 'bandpass', 520, 0.16, 200, 0.06), // slow air
+      ...layer(ctx, out, 'highpass', 6500, 0.025, 1200, 0.025), // glassy hiss
     ]
     const timer = window.setInterval(() => {
-      if (!document.hidden && Math.random() < 0.5) whoosh(0.05, 2.5)
-    }, 9000)
+      if (document.hidden || !ctx || ctx.state !== 'running' || Math.random() > 0.4) return
+      // a facet catching the light: two or three tiny clicks drifting to one side
+      const pan = Math.random() * 1.2 - 0.6
+      for (let i = 0; i < 2 + Math.round(Math.random()); i++) tick(ctx, 5200 + Math.random() * 3000, 0.012, 0.05, i * (0.07 + Math.random() * 0.08), pan)
+    }, 7000)
     bed = { out, nodes, timer }
   } catch {}
 }
@@ -121,31 +145,22 @@ export function pauseAudio(hidden: boolean) {
 }
 
 const sounds = {
-  // [frequency, start (s), length (s), end frequency]
-  tap: [[620, 0, 0.05, 420]],
-  open: [[330, 0, 0.16, 660]],
-  right: [[660, 0, 0.1, 660], [880, 0.09, 0.16, 880]],
-  wrong: [[220, 0, 0.18, 150]],
+  // unpitched clicks: [centre of the noise band, start (s), length (s), level]
+  hover: [[5200, 0, 0.025, 0.012]],
+  tap: [[2400, 0, 0.045, 0.05]],
+  open: [[1500, 0, 0.07, 0.045], [4200, 0.05, 0.06, 0.03]],
+  right: [[3600, 0, 0.05, 0.05], [6000, 0.08, 0.09, 0.035]],
+  wrong: [[420, 0, 0.14, 0.09]],
 }
 
 export function play(name: keyof typeof sounds) {
   if (!soundOn()) return
   try {
+    // brushing over something must not be what creates the audio context
+    if (name === 'hover' && ctx?.state !== 'running') return
     ctx ??= new AudioContext()
     void ctx.resume()
-    for (const [from, at, len, to] of sounds[name]) {
-      const t = ctx.currentTime + at
-      const osc = ctx.createOscillator()
-      const gain = ctx.createGain()
-      osc.frequency.setValueAtTime(from, t)
-      osc.frequency.exponentialRampToValueAtTime(to, t + len)
-      gain.gain.setValueAtTime(0.0001, t)
-      gain.gain.exponentialRampToValueAtTime(0.032, t + 0.008)
-      gain.gain.exponentialRampToValueAtTime(0.0001, t + len)
-      osc.connect(gain).connect(ctx.destination)
-      osc.start(t)
-      osc.stop(t + len + 0.02)
-    }
+    for (const [freq, at, len, level] of sounds[name]) tick(ctx, freq, level, len, at)
   } catch {}
 }
 

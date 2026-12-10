@@ -40,9 +40,9 @@ export function Skills() {
       <ol className="border-b border-white/15">
         {skills.map((items, gi) => (
           <Reveal key={gi} delay={gi * 0.03} y={20}>
-            <li className="group grid gap-6 border-t border-white/15 py-8 sm:py-10 md:grid-cols-[minmax(0,19rem)_1fr] md:gap-12">
+            <li className="skill-row group relative grid gap-6 border-t border-white/15 py-8 sm:py-10 md:grid-cols-[minmax(0,19rem)_1fr] md:gap-12">
               <div>
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-4">
                   <SkillIcon index={gi} />
                   <h3 className="display text-2xl transition-colors group-hover:text-acid sm:text-3xl">{t.skills.groups[gi]}</h3>
                 </div>
