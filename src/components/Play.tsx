@@ -1,8 +1,7 @@
+import { Icon } from './Icon'
 import { useState } from 'react'
 import { projects } from '../data'
 import { useI18n } from '../i18n'
-import { Reveal } from './fx'
-import { play, spark } from '../sound'
 
 type Pick = number | 'ask'
 /** name = index into t.play.names. All records are invented for the puzzle. */
@@ -33,16 +32,10 @@ export function Play() {
   const round = rounds[step]
   const answered = pick !== null
 
-  const choose = (value: Pick, el: HTMLElement) => {
+  const choose = (value: Pick) => {
     if (answered) return
     setPick(value)
-    const right = value === round.answer
-    play(right ? 'right' : 'wrong')
-    if (right) {
-      setScore((s) => s + 1)
-      const r = el.getBoundingClientRect()
-      spark(r.left + r.width / 2, r.top + r.height / 2, 18, 90)
-    }
+    if (value === round.answer) setScore((s) => s + 1)
   }
   const next = () => {
     setPick(null)
@@ -55,26 +48,16 @@ export function Play() {
   }
 
   const tone = (value: Pick) => {
-    if (!answered) return 'border-white/15 bg-white/[0.04] hover:border-acid active:scale-[0.98]'
-    if (value === round.answer) return 'border-acid bg-acid/15'
+    if (!answered) return 'border-white/15 bg-white/[0.04] hover:border-lime active:scale-[0.98]'
+    if (value === round.answer) return 'border-lime bg-lime/15'
     if (value === pick) return 'border-[#ff8a7a] bg-[#ff8a7a]/10'
     return 'border-white/10 bg-white/[0.02] opacity-55'
   }
   const mark = (value: Pick) => (answered && value === round.answer ? '✓' : answered && value === pick ? '✕' : '')
 
   return (
-    <section id="try" className="section-pad relative grid gap-8 py-12 sm:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,46rem)] lg:gap-16">
-      <Reveal>
-        <p className="eyebrow mb-4">{p.eyebrow}</p>
-        <h2 className="display text-[clamp(1.9rem,4.4vw,4.2rem)] leading-[1.05]">
-          {p.a}
-          <span className="accent">{p.b}</span>
-        </h2>
-        <p className="mt-5 max-w-xl text-base leading-relaxed text-paper/80 sm:text-lg">{p.intro}</p>
-      </Reveal>
-
-      <Reveal className="min-w-0">
-        <div className="facet facet-still relative rounded-3xl border border-white/10 p-5 sm:p-9" style={{ background: 'linear-gradient(150deg, #0e1550, #070a22 78%)' }}>
+    <section id="try" className="on-ink">
+        <div className="rounded-3xl bg-ink p-5 text-paper sm:p-9">
           {round ? (
             <div key={step}>
               <div className="flex items-center justify-between gap-3">
@@ -83,7 +66,7 @@ export function Play() {
                 </span>
                 <span aria-hidden className="flex gap-1.5">
                   {rounds.map((_, i) => (
-                    <span key={i} className={`h-1.5 w-7 rounded-full transition-colors duration-300 ${i < step || (i === step && answered) ? 'bg-acid' : 'bg-white/15'}`} />
+                    <span key={i} className={`h-1.5 w-7 rounded-full transition-colors duration-300 ${i < step || (i === step && answered) ? 'bg-lime' : 'bg-white/15'}`} />
                   ))}
                 </span>
               </div>
@@ -102,7 +85,7 @@ export function Play() {
               <p className="mt-6 text-lg font-semibold">{p.question}</p>
               <div className="mt-3 grid gap-2.5 sm:grid-cols-3">
                 {round.bills.map((bill, i) => (
-                  <button key={bill.id} type="button" data-silent onClick={(e) => choose(i, e.currentTarget)} aria-disabled={answered} className={`rounded-2xl border p-4 text-start transition duration-200 ${tone(i)}`}>
+                  <button key={bill.id} type="button" onClick={() => choose(i)} aria-disabled={answered} className={`rounded-2xl border p-4 text-start transition duration-200 ${tone(i)}`}>
                     <span className="flex items-center justify-between gap-2 font-mono text-[0.6875rem] text-mute">
                       <bdi dir="ltr"><svg aria-hidden viewBox="0 0 24 24" className="inline-block h-[1em] w-[1em] align-[-0.125em]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6" /></svg> {bill.id}</bdi>
                       <span aria-hidden className="text-base text-paper">{mark(i)}</span>
@@ -113,7 +96,7 @@ export function Play() {
                     </span>
                     <span className="mt-3 flex flex-wrap gap-x-4 gap-y-1 border-t border-white/10 pt-3 text-sm sm:block sm:space-y-1">
                       {evidence(round, bill).map((ok, k) => (
-                        <span key={k} className={`flex items-center justify-between gap-2 ${answered && ok ? 'text-acid' : 'text-mute'}`}>
+                        <span key={k} className={`flex items-center justify-between gap-2 ${answered && ok ? 'text-lime' : 'text-mute'}`}>
                           <span>{p.checks[k]}</span>
                           <span aria-hidden={!answered} className="font-mono">{!answered ? '·' : ok === null ? '–' : ok ? '✓' : '✕'}</span>
                         </span>
@@ -122,7 +105,7 @@ export function Play() {
                   </button>
                 ))}
               </div>
-              <button type="button" data-silent onClick={(e) => choose('ask', e.currentTarget)} aria-disabled={answered} className={`mt-2.5 flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl border px-4 py-3 font-semibold transition duration-200 ${tone('ask')}`}>
+              <button type="button" onClick={() => choose('ask')} aria-disabled={answered} className={`mt-2.5 flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl border px-4 py-3 font-semibold transition duration-200 ${tone('ask')}`}>
                 <svg aria-hidden viewBox="0 0 24 24" className="inline-block h-[1em] w-[1em] align-[-0.125em]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0" /></svg> {p.ask} <span aria-hidden>{mark('ask')}</span>
               </button>
 
@@ -130,10 +113,10 @@ export function Play() {
                 {answered && (
                   <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-5">
                     <p className="max-w-lg leading-relaxed text-paper/90">
-                      <strong className={pick === round.answer ? 'text-acid' : 'text-[#ff8a7a]'}>{pick === round.answer ? p.right : p.wrong}</strong>{' '}
+                      <strong className={pick === round.answer ? 'text-lime' : 'text-[#ff8a7a]'}>{pick === round.answer ? p.right : p.wrong}</strong>{' '}
                       {p.why[step]}
                     </p>
-                    <button type="button" onClick={next} className="min-h-11 rounded-full bg-acid px-6 py-2.5 font-semibold text-ink active:scale-[0.97]">
+                    <button type="button" onClick={next} className="btn btn-lime">
                       {step === rounds.length - 1 ? p.finish : p.next}
                     </button>
                   </div>
@@ -143,23 +126,23 @@ export function Play() {
           ) : (
             <div aria-live="polite" className="py-4 text-center">
               <div className="font-mono text-xs uppercase tracking-[0.14em] text-mute">{p.score}</div>
-              <bdi dir="ltr" className="display mt-2 block text-6xl text-acid">
+              <bdi dir="ltr" className="display mt-2 block text-6xl text-lime">
                 {score} / {rounds.length}
               </bdi>
               <h3 className="display mt-5 text-2xl sm:text-4xl">{p.doneTitle}</h3>
               <p className="mx-auto mt-4 max-w-md leading-relaxed text-paper/85">{p.doneText}</p>
               <div className="mt-7 flex flex-wrap justify-center gap-3">
-                <a href={projects[0].demo} target="_blank" rel="noopener noreferrer" className="rounded-full bg-acid px-6 py-3 font-semibold text-ink no-underline">
-                  {p.cta} ↗
+                <a href={projects[0].demo} target="_blank" rel="noopener noreferrer" className="btn btn-lime">
+                  {p.cta}
+                  <span aria-hidden className="disc"><Icon name="out" className="size-5" /></span>
                 </a>
-                <button type="button" onClick={restart} className="glass rounded-full px-6 py-3 font-medium">
+                <button type="button" onClick={restart} className="btn btn-line">
                   {p.again}
                 </button>
               </div>
             </div>
           )}
         </div>
-      </Reveal>
     </section>
   )
 }

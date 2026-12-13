@@ -1,5 +1,4 @@
-import { createFileRoute } from '@tanstack/react-router'
-import { Shards } from '../components/Shards'
+import { createFileRoute, Link } from '@tanstack/react-router'
 import { useI18n, type Lang } from '../i18n'
 
 export const Route = createFileRoute('/daliil')({
@@ -83,42 +82,39 @@ function Daliil() {
   const { lang } = useI18n()
   const c = copy[lang]
   return (
-    <main className="grain section-pad mx-auto max-w-3xl py-12 sm:py-20">
-      <div aria-hidden className="backdrop">
-        <Shards />
-      </div>
-      <a href="/#work" className="glass inline-block rounded-full px-5 py-2 text-sm text-acid no-underline">{c.back}</a>
+    <div className="mx-auto max-w-3xl px-5 py-10 sm:px-10 lg:py-16">
+      <Link to="/work" className="btn btn-line">{c.back}</Link>
       <h1 className="display mt-8 text-[clamp(2rem,6vw,3.6rem)] leading-[1.1]">{c.title}</h1>
-      <p className="mt-5 text-lg leading-relaxed text-paper/85">{c.lead}</p>
-      <div className="facet facet-still mt-10 rounded-3xl border border-white/10 bg-ink-2/50 p-4 sm:p-6">
+      <p className="mt-5 text-lg leading-relaxed text-soft">{c.lead}</p>
+      <div className="mt-10 rounded-3xl border border-line bg-card p-4 sm:p-6">
       <table className="w-full border-collapse text-sm sm:text-base">
         <thead>
-          <tr className="text-mute">
+          <tr className="text-soft">
             {c.table.map((h) => (
-              <th key={h} className="border-b border-white/20 py-2 text-start font-medium">{h}</th>
+              <th key={h} className="border-b border-line py-2 text-start font-medium">{h}</th>
             ))}
           </tr>
         </thead>
         <tbody>
           {numbers.map(([found, wrong], i) => (
             <tr key={i}>
-              <td className="border-b border-white/10 py-3">{c.rows[i]}</td>
-              <td className="border-b border-white/10 py-3" dir="ltr">{found}</td>
-              <td className="border-b border-white/10 py-3 font-semibold text-acid">{wrong}</td>
+              <td className="border-b border-line py-3">{c.rows[i]}</td>
+              <td className="border-b border-line py-3" dir="ltr">{found}</td>
+              <td className="border-b border-line py-3 font-semibold"><span className="mark">{wrong}</span></td>
             </tr>
           ))}
         </tbody>
       </table>
       </div>
       {c.sections.map(([h, p]) => (
-        <section key={h} className="facet mt-5 rounded-3xl border border-white/10 bg-ink-2/40 p-5 sm:p-7">
-          <h2 className="display text-2xl text-acid">{h}</h2>
-          <p className="mt-3 text-lg leading-relaxed text-paper/85">{p}</p>
+        <section key={h} className="mt-5 border-t border-line pt-6">
+          <h2 className="display text-2xl">{h}</h2>
+          <p className="mt-3 text-lg leading-relaxed text-soft">{p}</p>
         </section>
       ))}
-      <a href="https://daliil.mahmet5ahmet55.workers.dev/" target="_blank" rel="noopener noreferrer" className="mt-12 inline-block rounded-full bg-acid px-7 py-3.5 font-semibold text-ink no-underline">
+      <a href="https://daliil.mahmet5ahmet55.workers.dev/" target="_blank" rel="noopener noreferrer" className="btn btn-main mt-12">
         {c.try}
       </a>
-    </main>
+    </div>
   )
 }
