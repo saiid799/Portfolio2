@@ -12,7 +12,7 @@ const LINKS = ['/daliil', '/daliil', 'https://github.com/saiid799/mcp-vulnbench'
  */
 export function Evidence({ children }: { children: ReactNode }) {
   const { lang } = useI18n()
-  const { lite, calm } = usePerf()
+  const { lite, calm, weak } = usePerf()
   const c = evidence[lang]
   const stage = useRef<HTMLDivElement>(null)
   const scene = useRef<HTMLElement>(null)
@@ -24,13 +24,13 @@ export function Evidence({ children }: { children: ReactNode }) {
     let gone = false
     // separate chunk: the headline and photo never wait for it
     void import('./dots').then((m) => {
-      if (!gone) stop = m.startDots({ canvas: canvas.current!, stage: stage.current!, scene: scene.current!, calm, lite, onStep: setStep })
+      if (!gone) stop = m.startDots({ canvas: canvas.current!, stage: stage.current!, scene: scene.current!, calm, lite, photo: weak && !calm ? null : stage.current!.querySelector<HTMLImageElement>('.portrait-photo'), onStep: setStep })
     })
     return () => {
       gone = true
       stop()
     }
-  }, [calm, lite, lang])
+  }, [calm, lite, weak, lang])
 
   return (
     <div ref={stage} className="relative">

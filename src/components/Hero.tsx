@@ -45,7 +45,7 @@ export function Hero() {
     <section id="top" className="hero relative grid min-h-[600px] grid-cols-1 grid-rows-[1fr_auto_auto] overflow-hidden lg:grid-rows-[1fr_auto]">
       <div aria-hidden className="gridlines pointer-events-none absolute inset-0" />
 
-      <div className="hero-art relative flex min-h-0 items-center justify-center pt-[4.25rem] lg:contents">
+      <div className="hero-art relative min-h-0 lg:contents">
         <Portrait />
       </div>
 
@@ -63,7 +63,7 @@ export function Hero() {
           {t.hero.available}
         </p>
 
-        <h1 className="display leading-[0.98] text-[calc(clamp(2.2rem,min(11.5vw,calc(var(--svh)*8)),7.5rem)*var(--hf))] lg:text-[calc(clamp(2.6rem,min(7vw,calc(var(--svh)*12.5)),8.4rem)*var(--hf))]">
+        <h1 className="display leading-[0.98] text-[calc(clamp(2.2rem,min(11.5vw,calc(var(--svh)*8)),7.5rem)*var(--hf))] lg:text-[calc(clamp(2.6rem,min(7.4vw,calc(var(--svh)*13)),9rem)*var(--hf))]">
           <span className="mb-[calc(var(--svh)*1.2)] block text-[clamp(1rem,calc(var(--svh)*2.6),1.5rem)] font-semibold tracking-normal text-mute">
             {t.hero.l1} <span className="max-sm:hidden">— {t.role}</span>
           </span>

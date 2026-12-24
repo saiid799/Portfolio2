@@ -3,6 +3,8 @@
  * devices without it get the same picture from a plain 2D canvas.
  * formation 0 = drifting cloud behind the hero, 1 = "500", 2 = "0", 3 = "685", 4 = check mark.
  */
+import { createPortrait, type Portrait3d } from './portrait3d'
+
 export const COUNT = 685
 const VULNERABLE = 446 // of 685, mcp-vulnbench README
 const LAST = 4
@@ -76,7 +78,7 @@ function sprite(color: string) {
 }
 
 /** Draws `n` dots from a flat list of x, y, size, alpha, lime (CSS pixels). */
-type Painter = { resize: (w: number, h: number, dpr: number) => void; paint: (dots: Float32Array, n: number) => void; stop: () => void }
+type Painter = { gl?: WebGLRenderingContext; resize: (w: number, h: number, dpr: number) => void; paint: (dots: Float32Array, n: number) => void; stop: () => void }
 
 function gpuPainter(canvas: HTMLCanvasElement): Painter | null {
   // Frames are skipped on purpose (calm mode, slow devices). Safari can show an empty canvas then, so it keeps the
@@ -102,22 +104,26 @@ gl_FragColor=vec4(mix(vec3(.576,.627,1.),vec3(.851,1.,.263),k.y)*min(a,1.),min(a
   const buffer = gl.createBuffer()
   const view = gl.getUniformLocation(program, 'v')
   gl.useProgram(program)
-  gl.bindBuffer(gl.ARRAY_BUFFER, buffer)
   const d = gl.getAttribLocation(program, 'd')
   const c = gl.getAttribLocation(program, 'c')
-  gl.enableVertexAttribArray(d)
-  gl.enableVertexAttribArray(c)
-  gl.vertexAttribPointer(d, 3, gl.FLOAT, false, 20, 0)
-  gl.vertexAttribPointer(c, 2, gl.FLOAT, false, 20, 12)
   gl.enable(gl.BLEND)
   gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
   return {
+    gl,
     resize: (w, h, dpr) => {
+      gl.useProgram(program)
       gl.viewport(0, 0, canvas.width, canvas.height)
       gl.uniform3f(view, w, h, dpr)
     },
     paint: (dots, n) => {
       gl.clear(gl.COLOR_BUFFER_BIT)
+      // set every time: the portrait shares this canvas and uses its own program
+      gl.useProgram(program)
+      gl.bindBuffer(gl.ARRAY_BUFFER, buffer)
+      gl.enableVertexAttribArray(d)
+      gl.enableVertexAttribArray(c)
+      gl.vertexAttribPointer(d, 3, gl.FLOAT, false, 20, 0)
+      gl.vertexAttribPointer(c, 2, gl.FLOAT, false, 20, 12)
       gl.bufferData(gl.ARRAY_BUFFER, dots, gl.DYNAMIC_DRAW)
       gl.drawArrays(gl.POINTS, 0, n)
     },
@@ -161,14 +167,20 @@ type Options = {
   /** no travelling dots: shapes cross-fade, and it draws only when the page moves */
   calm: boolean
   lite: boolean
+  /** the plain photo in the page: shown until the living portrait takes over, and whenever it cannot */
+  photo: HTMLImageElement | null
   onStep: (step: number) => void
 }
 
-export function startDots({ canvas, stage, scene, calm, lite, onStep }: Options) {
+export function startDots({ canvas, stage, scene, calm, lite, photo, onStep }: Options) {
   const painter = gpuPainter(canvas) ?? plainPainter(canvas)
   if (!painter) return () => {}
   const list = new Float32Array(COUNT * 5)
   let shapes: Shape[] = []
+  let portrait: Portrait3d | null = null
+  let bornAt = 0 // start of the arrival; -1 = skip it
+  let face = { x: 0, y: 0, w: 0, h: 0 }
+  let ratio = 1
 
   // a fixed cloud (seeded, so it never jumps between visits), ordered left to right like the shapes
   let seed = 11
@@ -180,7 +192,8 @@ export function startDots({ canvas, stage, scene, calm, lite, onStep }: Options)
   let late = 0
   let W = 0, H = 0, sceneTop = 1, stepPx = 1, box = { x: 0, y: 0, w: 1, h: 1 }
   const measure = () => {
-    const dpr = Math.min(window.devicePixelRatio || 1, quality === 2 ? (lite ? 1.5 : 2) : 1)
+    const dpr = Math.min(window.devicePixelRatio || 1, quality === 2 ? (lite ? 1.5 : 2) : lite ? 1.25 : 1)
+    ratio = dpr
     W = canvas.clientWidth
     H = canvas.clientHeight
     canvas.width = Math.round(W * dpr)
@@ -188,6 +201,11 @@ export function startDots({ canvas, stage, scene, calm, lite, onStep }: Options)
     painter.resize(W, H, dpr)
     settled = false // resizing wipes the canvas, so it must be drawn again
     sceneTop = scene.offsetTop
+    if (photo) {
+      const a = photo.getBoundingClientRect()
+      const b = stage.getBoundingClientRect()
+      face = { x: a.left - b.left, y: a.top - b.top, w: a.width, h: a.height }
+    }
     const view = (scene.firstElementChild as HTMLElement).offsetHeight
     stepPx = (scene.offsetHeight - view) / LAST
     const wide = W >= 1024 || W > H * 1.25
@@ -206,7 +224,12 @@ export function startDots({ canvas, stage, scene, calm, lite, onStep }: Options)
     return Math.min(LAST, 1 + k + smooth(clamp((u - k - 0.55) / 0.45)))
   }
 
+  /** 0 → 1 while the hero scrolls away */
+  const leaving = () => clamp(-stage.getBoundingClientRect().top / sceneTop)
+
   let g = 0
+  let q = 0
+  let heat = 0 // how fast the pointer moves: the photo opens under it and heals when it rests
   let step = -1
   let px = -9999, py = -9999, mx = 0, my = 0, tx = 0, ty = 0
   let cosA = 1, sinA = 0, cosB = 1, sinB = 0
@@ -285,6 +308,27 @@ export function startDots({ canvas, stage, scene, calm, lite, onStep }: Options)
       n++
     }
     painter.paint(list, n)
+    if (portrait && q < 1) {
+      const age = calm || bornAt < 0 ? 99 : (performance.now() - bornAt) / 1000
+      const size = shapes[0] ? Math.min(box.w / shapes[0].w, box.h) : 1
+      const sway = calm ? 0 : Math.sin(time * 0.5)
+      portrait.draw({
+        box: face,
+        view: { w: W, h: H, dpr: ratio },
+        number: { x: box.x, y: box.y, size },
+        tiltX: -tx * 0.2 + sway * 0.022,
+        tiltY: -ty * 0.13 + (calm ? 0 : Math.cos(time * 0.4) * 0.012),
+        lens: { x: mx, y: my, power: heat },
+        arrive: 1 - (1 - clamp(age / 1.9)) ** 3,
+        scan: age > 4 ? 2 : clamp((age - 1.35) / 1.5) * 1.25,
+        leave: calm ? 0 : q,
+        alpha: calm ? clamp(1 - q * 2.4) : 1,
+        time,
+        motion: calm ? 0 : 1,
+        under: W >= 1024 ? 1 : 0.4,
+        share: quality === 2 ? 1 : 0.6,
+      })
+    }
   }
 
   const report = () => {
@@ -312,8 +356,14 @@ export function startDots({ canvas, stage, scene, calm, lite, onStep }: Options)
       }
     }
     const to = target()
-    if (calm) g = to
-    else {
+    const away = leaving()
+    if (calm) {
+      g = to
+      q = away
+    } else {
+      q += (away - q) * (1 - Math.exp(-dt * 9))
+      if (away === 1 && q > 0.997) q = 1
+      heat = clamp(heat * Math.exp(-dt * 2.2) + Math.min(0.12, Math.hypot(px - mx, py - my) / 900))
       g += (to - g) * (1 - Math.exp(-dt * 9))
       const k = 1 - Math.exp(-dt * 7)
       mx += (px - mx) * k
@@ -325,7 +375,8 @@ export function startDots({ canvas, stage, scene, calm, lite, onStep }: Options)
     }
     report()
     odd = !odd
-    const resting = Math.abs(to - g) < 0.002
+    const arriving = !!portrait && bornAt > 0 && now - bornAt < 4000
+    const resting = Math.abs(to - g) < 0.002 && Math.abs(away - q) < 0.002 && !arriving
     const skip = !calm && resting && (quality === 0 ? settled : lite && odd)
     settled = resting
     if (!skip) draw(calm ? 0 : now / 1000)
@@ -360,6 +411,26 @@ export function startDots({ canvas, stage, scene, calm, lite, onStep }: Options)
     shapes = [pick(text('500'), 500), pick(text('0'), COUNT), pick(text('685'), COUNT), pick(check, COUNT)]
     play()
   }
+  /** swap the plain photo for the living one */
+  const raise = async () => {
+    if (!photo || !painter.gl) return
+    await photo.decode().catch(() => {})
+    if (stopped || !photo.naturalWidth) return
+    portrait = createPortrait(painter.gl, photo, lite ? 7000 : 17000, shapes[0])
+    if (!portrait) return
+    measure()
+    // the photo is already on screen (slow network) or the hero has passed: no arrival, just take its place
+    const shown = Number(getComputedStyle(photo).opacity) > 0.05
+    bornAt = calm || shown || q > 0.1 ? -1 : performance.now()
+    photo.dataset.live = ''
+    settled = false
+    play()
+  }
+  const lost = () => {
+    portrait = null
+    if (photo) delete photo.dataset.live
+  }
+  canvas.addEventListener('webglcontextlost', lost)
   let stopped = false
   // the numbers are cut from the heading font, so wait for it (a fallback is fine if it never comes)
   Promise.race([document.fonts?.load('800 100px "Inter Tight Variable"', '0568'), new Promise((r) => setTimeout(r, 2500))])
@@ -368,7 +439,9 @@ export function startDots({ canvas, stage, scene, calm, lite, onStep }: Options)
       if (stopped) return
       build()
       g = target()
+      q = leaving()
       canvas.classList.add('is-on')
+      void raise()
     })
   resize.observe(stage)
   resize.observe(canvas)
@@ -379,6 +452,9 @@ export function startDots({ canvas, stage, scene, calm, lite, onStep }: Options)
 
   return () => {
     stopped = true
+    canvas.removeEventListener('webglcontextlost', lost)
+    portrait?.stop()
+    lost()
     painter.stop()
     cancelAnimationFrame(raf)
     visible = false

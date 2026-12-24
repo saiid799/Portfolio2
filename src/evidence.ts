@@ -11,7 +11,7 @@ type Copy = {
     shown: string; size: string; outside: string; jump: string; smooth: string
     good: string; slow: string; unknown: string; again: string; measuring: string
   }
-  settings: { open: string; language: string; motion: string }
+  settings: { open: string; language: string; motion: string; play: string }
 }
 
 export const evidence: Record<Lang, Copy> = {
@@ -28,7 +28,7 @@ export const evidence: Record<Lang, Copy> = {
       shown: 'Main content appeared after', size: 'Downloaded so far', outside: 'Requests to other companies', jump: 'Layout jump score', smooth: 'Smoothness right now',
       good: 'Fast and steady. Measured, not claimed.', slow: 'Not my best result. I show it anyway.', unknown: 'not shared', again: 'Measure again', measuring: 'Measuring…',
     },
-    settings: { open: 'Settings', language: 'Language', motion: 'Animation' },
+    settings: { open: 'Settings', language: 'Language', motion: 'Animation', play: 'Bring it to life' },
   },
   ar: {
     steps: [
@@ -43,7 +43,7 @@ export const evidence: Record<Lang, Copy> = {
       shown: 'ظهر المحتوى الرئيسي بعد', size: 'حجم ما تم تنزيله', outside: 'طلبات إلى شركات أخرى', jump: 'درجة اهتزاز الصفحة', smooth: 'السلاسة الآن',
       good: 'سريعة وثابتة. مقاسة لا مُدّعاة.', slow: 'ليست أفضل نتائجي، وأعرضها كما هي.', unknown: 'غير متاح', again: 'قِس مرة أخرى', measuring: 'جارٍ القياس…',
     },
-    settings: { open: 'الإعدادات', language: 'اللغة', motion: 'الحركة' },
+    settings: { open: 'الإعدادات', language: 'اللغة', motion: 'الحركة', play: 'شغّل الحركة' },
   },
   tr: {
     steps: [
@@ -58,7 +58,7 @@ export const evidence: Record<Lang, Copy> = {
       shown: 'Ana içeriğin görünme süresi', size: 'Şu ana kadar indirilen', outside: 'Başka şirketlere giden istek', jump: 'Sayfa kayma puanı', smooth: 'Şu anki akıcılık',
       good: 'Hızlı ve sabit. İddia değil, ölçüm.', slow: 'En iyi sonucum değil. Yine de gösteriyorum.', unknown: 'paylaşılmıyor', again: 'Yeniden ölç', measuring: 'Ölçülüyor…',
     },
-    settings: { open: 'Ayarlar', language: 'Dil', motion: 'Animasyon' },
+    settings: { open: 'Ayarlar', language: 'Dil', motion: 'Animasyon', play: 'Canlandır' },
   },
   so: {
     steps: [
@@ -73,6 +73,6 @@ export const evidence: Record<Lang, Copy> = {
       shown: 'Nuxurka weyni wuxuu soo muuqday kadib', size: 'Inta la soo dejiyay', outside: 'Codsiyo loo diray shirkado kale', jump: 'Dhibcaha dhaqaaqa bogga', smooth: 'Jilicsanaanta hadda',
       good: 'Degdeg iyo xasilloon. Waa la cabbiray.', slow: 'Ma aha natiijadaydii ugu fiicnayd. Haddana waan tusayaa.', unknown: 'lama wadaagin', again: 'Mar kale cabbir', measuring: 'Waa la cabbirayaa…',
     },
-    settings: { open: 'Dejinta', language: 'Luqadda', motion: 'Dhaqaaqa' },
+    settings: { open: 'Dejinta', language: 'Luqadda', motion: 'Dhaqaaqa', play: 'Dhaqaaji' },
   },
 }
