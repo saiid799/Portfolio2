@@ -1,5 +1,4 @@
-import { Icon } from './Icon'
-import { Roll } from './fx'
+import { AnimatePresence, m } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 import { useI18n } from '../i18n'
 
@@ -49,49 +48,55 @@ export function Cv() {
   }, [open])
 
   return (
-    open && (
-        <div className="on-ink fixed inset-0 z-[110] flex items-center justify-center p-3 text-paper sm:p-6" role="dialog" aria-modal="true" aria-label={t.cv.hero}>
-          <div className="absolute inset-0 bg-black/80" onClick={close} />
-          <div className="relative flex max-h-full w-full max-w-2xl flex-col overflow-hidden rounded-3xl bg-ink">
-            <div className="flex items-start justify-between gap-4 p-4 sm:p-6">
+    <AnimatePresence>
+      {open && (
+        <m.div className="fixed inset-0 z-[110] flex items-center justify-center p-3 sm:p-6" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} role="dialog" aria-modal="true" aria-label={t.cv.hero}>
+          <div className="absolute inset-0 bg-black/85 backdrop-blur-sm" onClick={close} />
+          <m.div
+            className="relative flex max-h-full w-full max-w-2xl flex-col overflow-hidden rounded-3xl border border-white/15 bg-ink"
+            initial={{ y: 60, scale: 0.94 }}
+            animate={{ y: 0, scale: 1 }}
+            exit={{ y: 30, scale: 0.96 }}
+            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <div className="flex items-start justify-between gap-4 p-4 sm:p-5">
               <div>
                 <h2 className="display text-xl sm:text-2xl">{t.cv.hero}</h2>
                 <p className="mt-1 text-sm text-paper/70">{t.cv.intro}</p>
               </div>
-              <button ref={closeBtn} type="button" onClick={close} aria-label={t.cv.close} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/25">
+              <button ref={closeBtn} type="button" onClick={close} aria-label={t.cv.close} className="glass flex h-10 w-10 shrink-0 items-center justify-center rounded-full">
                 ✕
               </button>
             </div>
             <div className="flex flex-wrap items-center justify-between gap-3 px-4 pb-4 sm:px-5">
               <div role="group" aria-label={t.cv.language} className="flex flex-wrap gap-2">
                 {LANGS.map(([code, name]) => (
-                  <button key={code} type="button" lang={code} aria-pressed={cvLang === code} onClick={() => setCvLang(code)} className={`min-h-11 rounded-full border px-4 text-base font-medium ${cvLang === code ? 'border-lime bg-lime text-ink' : 'border-white/20 text-paper'}`}>
+                  <button key={code} type="button" lang={code} aria-pressed={cvLang === code} onClick={() => setCvLang(code)} className={`min-h-11 rounded-full border px-4 text-base font-medium ${cvLang === code ? 'border-acid bg-acid text-ink' : 'border-white/20 text-paper'}`}>
                     {name}
                   </button>
                 ))}
               </div>
               <label className="flex min-h-11 cursor-pointer items-center gap-2 text-base">
-                <input type="checkbox" checked={photo} onChange={(e) => setPhoto(e.target.checked)} className="size-5 accent-lime" />
+                <input type="checkbox" checked={photo} onChange={(e) => setPhoto(e.target.checked)} className="size-5 accent-acid" />
                 {t.cv.photo}
               </label>
             </div>
             <div className="min-h-0 flex-1 overflow-y-auto px-4 sm:px-5">
               <a href={pdf} target="_blank" rel="noopener">
-                <img src={`/cv/preview${tag(cvLang, photo)}.png`} alt="CV — Ali Mahmoud Ali" width={1191} height={1685} className="w-full rounded-xl border-2 border-white/30 bg-white transition hover:border-lime" />
+                <img src={`/cv/preview${tag(cvLang, photo)}.png`} alt="CV — Ali Mahmoud Ali" width={1191} height={1685} className="w-full rounded-xl bg-white" />
               </a>
             </div>
             <div className="flex flex-wrap gap-3 p-4 sm:p-5">
-              <a href={pdf} download className="btn btn-lime">
-                <Roll>{t.cv.download}</Roll>
-                <span aria-hidden className="disc"><Icon name="down" className="size-5" /></span>
+              <a href={pdf} download className="rounded-full bg-acid px-6 py-3 font-semibold text-ink no-underline">
+                {t.cv.download} ↓
               </a>
-              <a href={pdf} target="_blank" rel="noopener" className="btn btn-line">
-                <Roll>{t.cv.full}</Roll>
-                <span aria-hidden className="disc"><Icon name="out" className="size-5" /></span>
+              <a href={pdf} target="_blank" rel="noopener" className="glass rounded-full px-6 py-3 font-medium text-paper no-underline">
+                {t.cv.full} ↗
               </a>
             </div>
-          </div>
-        </div>
-    )
+          </m.div>
+        </m.div>
+      )}
+    </AnimatePresence>
   )
 }

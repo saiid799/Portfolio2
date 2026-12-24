@@ -1,84 +1,117 @@
-import { useCallback, useEffect, useRef, type ReactNode } from 'react'
+import {
+  m,
+  useMotionValue,
+  useScroll,
+  useSpring,
+  useTransform,
+  useVelocity,
+  animate,
+  useInView,
+} from 'motion/react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { usePerf } from '../perf'
 
-/** A label that rolls over to a second copy of itself on hover. */
-export const Roll = ({ children }: { children: ReactNode }) => (
-  <span className="roll">
-    <span>{children}</span>
-  </span>
-)
+export const ease = [0.16, 1, 0.3, 1] as const
 
-/** One listener for the whole site: buttons lean to the mouse, light follows it, a press sends out a ring. */
-export function usePointerFx() {
-  useEffect(() => {
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)')
-    let last: HTMLElement | null = null
-    const find = (t: EventTarget | null) => (t instanceof Element ? t.closest<HTMLElement>('.btn, .card, .key, .tilt') : null)
-    const rest = (el: HTMLElement) => ['--dx', '--dy', '--rx', '--ry'].forEach((v) => el.style.removeProperty(v))
-    const aim = (el: HTMLElement, e: PointerEvent) => {
-      const r = el.getBoundingClientRect()
-      const x = e.clientX - r.left
-      const y = e.clientY - r.top
-      el.style.setProperty('--x', `${x}px`)
-      el.style.setProperty('--y', `${y}px`)
-      return { px: x / r.width - 0.5, py: y / r.height - 0.5, r }
-    }
-    const move = (e: PointerEvent) => {
-      if (e.pointerType !== 'mouse') return
-      const el = find(e.target)
-      if (last && last !== el) rest(last)
-      last = el
-      if (!el) return
-      const { px, py, r } = aim(el, e)
-      if (still.matches) return
-      if (el.matches('.btn')) {
-        el.style.setProperty('--dx', `${px * Math.min(r.width, 220) * 0.1}px`)
-        el.style.setProperty('--dy', `${py * r.height * 0.22}px`)
-      } else if (el.matches('.tilt')) {
-        el.style.setProperty('--rx', `${py * -9}deg`)
-        el.style.setProperty('--ry', `${px * 11}deg`)
-      }
-    }
-    const down = (e: PointerEvent) => {
-      const el = find(e.target)
-      if (!el?.matches('.btn, .key')) return
-      aim(el, e)
-      if (!still.matches) el.animate([{ boxShadow: '0 0 0 0 rgb(217 255 67 / 0.7)' }, { boxShadow: '0 0 0 18px rgb(217 255 67 / 0)' }], { duration: 550, easing: 'ease-out' })
-    }
-    addEventListener('pointermove', move, { passive: true })
-    addEventListener('pointerdown', down, { passive: true })
-    return () => {
-      removeEventListener('pointermove', move)
-      removeEventListener('pointerdown', down)
-    }
-  }, [])
+/* ───────── Scroll progress bar ───────── */
+export function ScrollProgress() {
+  const { scrollYProgress } = useScroll()
+  const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 30 })
+  return (
+    <m.div
+      className="fixed inset-x-0 top-0 z-[80] h-[3px] origin-left bg-acid rtl:origin-right"
+      style={{ scaleX }}
+    />
+  )
 }
 
-/** A thumb that slides to whichever choice is on: the box's ::before reads these four variables. */
-export function useThumb() {
-  const stop = useRef<() => void>(undefined)
-  return useCallback((box: HTMLElement | null) => {
-    stop.current?.()
-    if (!box) return
-    const place = () => {
-      const on = box.querySelector<HTMLElement>('[aria-current="page"], [aria-pressed="true"]')
-      box.style.setProperty('--to', on ? '1' : '0')
-      if (!on || !on.offsetWidth) return
-      const a = box.getBoundingClientRect()
-      const b = on.getBoundingClientRect()
-      box.style.setProperty('--tx', `${b.left - a.left - box.clientLeft}px`)
-      box.style.setProperty('--ty', `${b.top - a.top - box.clientTop}px`)
-      box.style.setProperty('--tw', `${b.width}px`)
-      box.style.setProperty('--th', `${b.height}px`)
-    }
-    const changes = new MutationObserver(place)
-    changes.observe(box, { subtree: true, childList: true, characterData: true, attributeFilter: ['aria-current', 'aria-pressed'] })
-    const sizes = new ResizeObserver(place)
-    sizes.observe(box)
-    box.querySelectorAll('a, button').forEach((c) => sizes.observe(c))
-    place()
-    stop.current = () => {
-      changes.disconnect()
-      sizes.disconnect()
-    }
-  }, [])
+/* ───────── Magnetic wrapper ───────── */
+export function Magnetic({ children, strength = 0.35 }: { children: ReactNode; strength?: number }) {
+  const ref = useRef<HTMLDivElement>(null)
+  const x = useSpring(useMotionValue(0), { stiffness: 220, damping: 15, mass: 0.3 })
+  const y = useSpring(useMotionValue(0), { stiffness: 220, damping: 15, mass: 0.3 })
+  return (
+    <m.div
+      ref={ref}
+      className="inline-block"
+      style={{ x, y }}
+      onPointerMove={(e) => {
+        if (e.pointerType !== 'mouse') return
+        const r = ref.current!.getBoundingClientRect()
+        x.set((e.clientX - (r.left + r.width / 2)) * strength)
+        y.set((e.clientY - (r.top + r.height / 2)) * strength)
+      }}
+      onPointerLeave={() => {
+        x.set(0)
+        y.set(0)
+      }}
+    >
+      {children}
+    </m.div>
+  )
+}
+
+/* ───────── Fade/slide in view ───────── */
+export function Reveal({
+  children,
+  delay = 0,
+  y = 40,
+  className = '',
+}: {
+  children: ReactNode
+  delay?: number
+  y?: number
+  className?: string
+}) {
+  return (
+    <m.div
+      className={className}
+      initial={{ opacity: 0, y }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-60px' }}
+      transition={{ duration: 0.9, ease, delay }}
+    >
+      {children}
+    </m.div>
+  )
+}
+
+/* ───────── Counter ───────── */
+export function Counter({ to, suffix = '' }: { to: number; suffix?: string }) {
+  const ref = useRef<HTMLSpanElement>(null)
+  const inView = useInView(ref, { once: true })
+  const [v, setV] = useState(0)
+  useEffect(() => {
+    if (!inView) return
+    const c = animate(0, to, { duration: 1.8, ease, onUpdate: (n) => setV(Math.round(n)) })
+    return () => c.stop()
+  }, [inView, to])
+  return (
+    <span ref={ref} dir="ltr" className="inline-block">
+      {v}
+      {suffix}
+    </span>
+  )
+}
+
+/* ───────── Velocity-reactive marquee (always LTR so the loop works in RTL pages) ───────── */
+export function Marquee({ items, className = '', mark = 'text-acid' }: { items: string[]; className?: string; mark?: string }) {
+  const { lite } = usePerf()
+  const { scrollY } = useScroll()
+  const velocity = useVelocity(scrollY)
+  const smooth = useSpring(velocity, { damping: 50, stiffness: 300 })
+  const skew = useTransform(smooth, [-3000, 3000], [-10, 10])
+  const row = [...items, ...items]
+  return (
+    <m.div dir="ltr" style={{ skewX: lite ? 0 : skew }} className={`overflow-hidden ${className}`}>
+      <div className="marquee-track flex w-max gap-8 whitespace-nowrap pe-8 sm:gap-10 sm:pe-10">
+        {row.map((t, i) => (
+          <span key={i} className="flex items-center gap-8 sm:gap-10">
+            {t}
+            <span aria-hidden className={mark}>✦</span>
+          </span>
+        ))}
+      </div>
+    </m.div>
+  )
 }

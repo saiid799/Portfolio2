@@ -1,73 +1,73 @@
-import type { CSSProperties } from 'react'
-import type { Project } from '../data'
-import { useI18n, type Lang } from '../i18n'
-import { Icon, type IconName } from './Icon'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { evidence } from '../evidence'
+import { useI18n } from '../i18n'
+import { usePerf } from '../perf'
 
-type Kind = Project['kind']
+const VALUES = ['500', '0', '685', '']
+const LINKS = ['/daliil', '/daliil', 'https://github.com/saiid799/mcp-vulnbench', '#receipt']
 
-const ICONS: Record<Kind, [IconName, IconName, IconName]> = {
-  proof: ['money', 'bill', 'check'],
-  scan: ['puzzle', 'search', 'alert'],
-  bench: ['list', 'search', 'star'],
-  ring: ['camera', 'spark', 'flame'],
-  wave: ['word', 'sound', 'check'],
-  plan: ['target', 'spark', 'days'],
-}
-
-const WORDS: Record<Lang, Record<Kind, [string, string, string]>> = {
-  en: {
-    proof: ['Payment', 'Bill', 'Matched'],
-    scan: ['AI add-on', 'Check', 'Danger found'],
-    bench: ['Test cases', 'Scanner', 'Score'],
-    ring: ['Food photo', 'AI', 'Calories'],
-    wave: ['New word', 'Listen', 'Quiz'],
-    plan: ['Your goal', 'AI', 'Day plan'],
-  },
-  ar: {
-    proof: ['دفعة', 'فاتورة', 'تطابق'],
-    scan: ['إضافة ذكاء', 'فحص', 'كشف الخطر'],
-    bench: ['حالات اختبار', 'الماسح', 'النتيجة'],
-    ring: ['صورة الطعام', 'ذكاء', 'السعرات'],
-    wave: ['كلمة جديدة', 'استمع', 'اختبار'],
-    plan: ['هدفك', 'ذكاء', 'خطة الأيام'],
-  },
-  tr: {
-    proof: ['Ödeme', 'Fatura', 'Eşleşti'],
-    scan: ['AI eklentisi', 'Tarama', 'Tehlike bulundu'],
-    bench: ['Test örnekleri', 'Tarayıcı', 'Puan'],
-    ring: ['Yemek fotoğrafı', 'Yapay zekâ', 'Kalori'],
-    wave: ['Yeni kelime', 'Dinle', 'Sınav'],
-    plan: ['Hedefin', 'Yapay zekâ', 'Günlük plan'],
-  },
-  so: {
-    proof: ['Lacag', 'Qaansheeg', 'Waa isu aadan'],
-    scan: ['Kaabaha AI', 'Baadhis', 'Khatar la helay'],
-    bench: ['Tijaabooyin', 'Baadhaha', 'Dhibcaha'],
-    ring: ['Sawirka cuntada', 'AI', 'Kalooriga'],
-    wave: ['Eray cusub', 'Dhegeyso', 'Imtixaan'],
-    plan: ['Hadafkaaga', 'AI', 'Jadwalka maalmaha'],
-  },
-}
-
-const DOTS = ['bg-paper text-ink', 'bg-violet text-ink', 'bg-lime text-ink']
-
-export function Evidence({ p }: { p: Project }) {
+/**
+ * The hero and the scene after it share one canvas, so the cloud behind the headline
+ * is the same set of dots that later builds each number.
+ */
+export function Evidence({ children }: { children: ReactNode }) {
   const { lang } = useI18n()
+  const { lite, calm } = usePerf()
+  const c = evidence[lang]
+  const stage = useRef<HTMLDivElement>(null)
+  const scene = useRef<HTMLElement>(null)
+  const canvas = useRef<HTMLCanvasElement>(null)
+  const [step, setStep] = useState(0)
+
+  useEffect(() => {
+    let stop = () => {}
+    let gone = false
+    // separate chunk: the headline and photo never wait for it
+    void import('./dots').then((m) => {
+      if (!gone) stop = m.startDots({ canvas: canvas.current!, stage: stage.current!, scene: scene.current!, calm, lite, onStep: setStep })
+    })
+    return () => {
+      gone = true
+      stop()
+    }
+  }, [calm, lite, lang])
+
   return (
-    <ol className="on-ink m-0 flex items-start justify-between gap-1 glass rounded-2xl px-3 py-4 text-paper sm:px-5">
-      {WORDS[lang][p.kind].map((word, i) => (
-        <li key={word} className="contents">
-          <span className="flex min-w-0 flex-1 list-none flex-col items-center gap-2 text-center">
-            <span className={`step grid size-14 place-items-center rounded-full ${DOTS[i]}`} style={{ '--i': i } as CSSProperties}>
-              <Icon name={ICONS[p.kind][i]} className="size-7" />
-            </span>
-            <span className="text-sm font-medium leading-snug">{word}</span>
-          </span>
-          {i < 2 && (
-            <span aria-hidden className="wire" style={{ '--i': i } as CSSProperties} />
-          )}
-        </li>
-      ))}
-    </ol>
+    <div ref={stage} className="relative">
+      <div aria-hidden className="pointer-events-none absolute inset-0 z-0">
+        <canvas ref={canvas} className="dots sticky top-0 block w-full" />
+      </div>
+      <div className="relative z-[1]">{children}</div>
+
+      <section ref={scene} id="proof" className="scene relative z-[1]">
+        <div className="sticky top-0 h-[calc(var(--svh)*100)] overflow-hidden">
+          <ul className="sr-only">
+            {c.steps.map((s, i) => (
+              <li key={i}>{VALUES[i]} {s.title} {s.text}</li>
+            ))}
+          </ul>
+          {c.steps.map((s, i) => {
+            const on = step === i + 1
+            const external = LINKS[i].startsWith('http')
+            return (
+              <div key={i} inert={!on} aria-hidden={!on} className={`scene-step section-pad ${on ? 'is-on' : ''}`}>
+                <p className="display text-[clamp(1.75rem,3.9vw,3.9rem)] leading-[1.05]">
+                  {i === 3 ? <span className="accent">{s.title}</span> : s.title}
+                </p>
+                <p className="mt-4 max-w-[34ch] text-base leading-relaxed text-paper/85 sm:text-xl">{s.text}</p>
+                <a href={LINKS[i]} target={external ? '_blank' : undefined} rel="noopener noreferrer" className="link-line mt-5 inline-flex min-h-11 items-center">
+                  {s.link}
+                </a>
+              </div>
+            )
+          })}
+          <div aria-hidden className="absolute bottom-[calc(var(--svh)*4)] start-0 section-pad flex gap-2">
+            {c.steps.map((_, i) => (
+              <span key={i} className={`h-1 w-8 rounded-full transition-colors duration-300 ${i < step ? 'bg-acid' : 'bg-white/20'}`} />
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
   )
 }

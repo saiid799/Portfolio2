@@ -1,6 +1,9 @@
 # Design notes
 - Product: portfolio of a developer whose claim is "software that proves it works". Character: evidential, direct.
-- Layout: cinematic home. Opening scene (portrait between the name and the claim), then one full-screen scene per project stacking over the last; list view for scanning. Floating bar on top, tab bar on phones.
-- Phones: same film, one column per scene.
-- Palette: navy #070a1f stage; each project lights its scene with its accent; lime = act, violet = links. References: Awwwards SOTD Nov-Dec 2026 (herasymenkox.com full-screen project slider with slider/list toggle).
-- Signature: real screenshots of the live apps, plus three pictures that say what each one does.
+- Brand (existing, styles.css): navy studio, electric glow, lime accent, Inter Tight + Instrument Serif italic.
+- Dials: variance 7, motion 6, density 4.
+- Big idea: the page proves its own claim. 685 dots drift behind the hero, then build 500 → 0 → 685 → ✓ on scroll (components/dots.ts, WebGL points with a 2D fallback); a receipt then prints this visit's real measurements (components/Receipt.tsx).
+- Every number has a public source, and bad results are shown too.
+- Speed: no loading screen, fonts served from the site, no live blur, animation only on transform/opacity.
+- Motion: follows the system setting; the Animation switch in Settings overrides it. Calm mode cross-fades the numbers.
+- Signature: evidence is visible. Try: each bill shows name / amount / note agreeing or not. Numbers are drawn one dot per unit.
