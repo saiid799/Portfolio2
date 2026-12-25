@@ -20,7 +20,7 @@ function CopyCommand() {
           setTimeout(() => setDone(false), 1600)
         })
       }
-      className="glass flex items-center gap-3 rounded-xl px-4 py-2.5 font-mono text-sm text-paper transition hover:border-acid"
+      className="glass flex items-center gap-3 btn rounded-xl px-4 py-2.5 font-mono text-sm text-paper"
     >
       <span aria-hidden className="text-acid">$</span>
       {command}
@@ -90,7 +90,7 @@ export function Hero() {
             <a
               href="#work"
              
-              className="inline-block rounded-full bg-acid px-6 py-3 font-semibold text-ink no-underline sm:px-8 sm:py-4"
+              className="btn btn-lime inline-block rounded-full bg-acid px-6 py-3 font-semibold text-ink no-underline sm:px-8 sm:py-4"
             >
               {t.hero.cta1} ↓
             </a>
@@ -98,12 +98,12 @@ export function Hero() {
           <Magnetic>
             <a
               href="#contact"
-              className="glass inline-block rounded-full px-6 py-3 font-medium text-paper no-underline transition hover:border-acid hover:text-acid sm:px-8 sm:py-4"
+              className="btn glass inline-block rounded-full px-6 py-3 font-medium text-paper no-underline sm:px-8 sm:py-4"
             >
               {t.hero.cta2}
             </a>
           </Magnetic>
-          <button type="button" onClick={openCv} className="min-h-10 self-center px-1 py-2 text-sm text-paper underline decoration-acid decoration-2 underline-offset-8 hover:text-acid sm:text-base">
+          <button type="button" onClick={openCv} className="min-h-10 self-center px-1 py-2 text-sm link-dots text-paper underline decoration-acid decoration-2 underline-offset-8 sm:text-base">
             {t.cv.hero}
           </button>
         </div>

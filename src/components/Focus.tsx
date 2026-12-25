@@ -48,7 +48,7 @@ export function Focus() {
           const external = area.link.startsWith('http')
           return (
             <Reveal key={area.link} delay={i * 0.06} y={24}>
-              <li className="grid gap-x-10 gap-y-4 border-t border-white/15 py-8 sm:py-10 lg:grid-cols-[3rem_minmax(0,1fr)_minmax(0,1.1fr)]">
+              <li className="lit grid gap-x-10 gap-y-4 border-t border-white/15 py-8 sm:py-10 lg:grid-cols-[3rem_minmax(0,1fr)_minmax(0,1.1fr)]">
                 <span className="font-mono text-xs text-mute lg:pt-3">0{i + 1}</span>
                 <h3 className="display text-3xl sm:text-4xl">{item.title}</h3>
                 <div>
@@ -74,7 +74,7 @@ export function Focus() {
                     href={area.link}
                     target={external ? '_blank' : undefined}
                     rel="noopener noreferrer"
-                    className="mt-3 inline-flex min-h-11 items-center gap-2 text-acid underline underline-offset-4"
+                    className="mt-3 inline-flex min-h-11 items-center gap-2 link-dots text-acid underline underline-offset-4"
                   >
                     {item.link}
                     <span aria-hidden className="rtl:-scale-x-100">→</span>

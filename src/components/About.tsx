@@ -20,7 +20,7 @@ export function About() {
           <dl>
             {t.about.does.map((x, i) => (
               <Reveal key={x.k} delay={i * 0.05} y={14}>
-                <div className="border-t border-white/15 py-5">
+                <div className="lit border-t border-white/15 py-5">
                   <dt className="display text-xl text-acid sm:text-2xl">{x.k}</dt>
                   <dd className="ms-0 mt-1.5 max-w-xl leading-relaxed text-paper/85 sm:text-lg">{x.v}</dd>
                 </div>

@@ -1,4 +1,4 @@
-import { AnimatePresence, m, useMotionTemplate, useMotionValue, useScroll, useSpring, useTransform } from 'motion/react'
+import { AnimatePresence, m, useMotionValue, useScroll, useSpring, useTransform } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 import { useInView } from 'motion/react'
 import { createPortal } from 'react-dom'
@@ -283,7 +283,7 @@ function Focus({ p, i, from, onClose }: { p: P; i: number; from: DOMRect | null;
           type="button"
           onClick={onClose}
           aria-label={t.work.close}
-          className="glass absolute end-3 top-3 z-20 flex h-10 w-10 items-center justify-center rounded-full text-lg"
+          className="btn glass absolute end-3 top-3 z-20 flex h-10 w-10 items-center justify-center rounded-full text-lg"
         >
           ✕
         </button>
@@ -312,16 +312,16 @@ function Focus({ p, i, from, onClose }: { p: P; i: number; from: DOMRect | null;
             </div>
           </div>
           <div className="mt-6 flex flex-wrap gap-3">
-            <a href={p.demo ?? p.code} target="_blank" rel="noopener noreferrer" className="rounded-full px-6 py-3 text-sm font-medium text-black no-underline" style={{ background: p.accent }}>
+            <a href={p.demo ?? p.code} target="_blank" rel="noopener noreferrer" className="btn btn-paper rounded-full px-6 py-3 text-sm font-medium text-black no-underline" style={{ background: p.accent }}>
               {p.demo ? t.work.live : t.work.github}
             </a>
             {p.story && (
-              <a href={p.story} className="rounded-full border border-white/25 px-6 py-3 text-sm font-medium text-paper no-underline transition hover:border-acid hover:text-acid">
+              <a href={p.story} className="btn rounded-full border border-white/25 px-6 py-3 text-sm font-medium text-paper no-underline">
                 {t.work.story}
               </a>
             )}
             {p.demo && p.code && (
-              <a href={p.code} target="_blank" rel="noopener noreferrer" className="rounded-full border border-white/25 px-6 py-3 text-sm font-medium text-paper no-underline transition hover:border-acid hover:text-acid">
+              <a href={p.code} target="_blank" rel="noopener noreferrer" className="btn rounded-full border border-white/25 px-6 py-3 text-sm font-medium text-paper no-underline">
                 {t.work.code}
               </a>
             )}
@@ -370,12 +370,9 @@ function Card({ p, i, total }: { p: P; i: number; total: number }) {
   const scale = useTransform(scrollYProgress, [0, 1], [1, lg && !last ? 0.92 : 1])
   const dim = useTransform(scrollYProgress, [0, 1], [0, lg && !last ? 0.55 : 0])
 
-  // tilt + glare (mouse only)
+  // tilt (mouse only); the dots that light up come from .lit
   const rx = useSpring(useMotionValue(0), { stiffness: 200, damping: 20 })
   const ry = useSpring(useMotionValue(0), { stiffness: 200, damping: 20 })
-  const gx = useMotionValue(50)
-  const gy = useMotionValue(50)
-  const glare = useMotionTemplate`radial-gradient(500px circle at ${gx}% ${gy}%, rgba(255,255,255,0.1), transparent 55%)`
 
   const onMove = (e: React.PointerEvent) => {
     if (e.pointerType !== 'mouse') return
@@ -384,8 +381,6 @@ function Card({ p, i, total }: { p: P; i: number; total: number }) {
     const py = (e.clientY - r.top) / r.height
     ry.set((px - 0.5) * 5)
     rx.set(-(py - 0.5) * 5)
-    gx.set(px * 100)
-    gy.set(py * 100)
   }
   const onLeave = () => {
     rx.set(0)
@@ -413,11 +408,11 @@ function Card({ p, i, total }: { p: P; i: number; total: number }) {
           rotateX: rx,
           rotateY: ry,
           transformOrigin: 'top center',
+          ['--dot' as string]: p.accent,
           background: `radial-gradient(90% 90% at 100% 110%, ${p.accent}30, transparent 65%), linear-gradient(135deg, #0e1648, #070a16 75%)`,
         }}
-        className="relative grid overflow-hidden rounded-[1.5rem] border border-white/10 sm:rounded-[2rem] lg:mb-[10vh] lg:min-h-[68vh] lg:grid-cols-[1.05fr_1fr]"
+        className="lit relative grid overflow-hidden rounded-[1.5rem] border border-white/10 sm:rounded-[2rem] lg:mb-[10vh] lg:min-h-[68vh] lg:grid-cols-[1.05fr_1fr]"
       >
-        <m.div className="pointer-events-none absolute inset-0 z-20" style={{ background: glare }} />
         <m.div className="pointer-events-none absolute inset-0 z-30 bg-black" style={{ opacity: dim }} />
 
         <span aria-hidden dir="ltr" className="outline-text pointer-events-none absolute end-6 top-2 z-0 hidden font-serif text-[9rem] italic leading-none opacity-50 lg:block">
@@ -454,13 +449,13 @@ function Card({ p, i, total }: { p: P; i: number; total: number }) {
               href={p.demo ?? p.code}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-full px-6 py-3 text-sm font-medium text-black no-underline"
+              className="btn btn-paper rounded-full px-6 py-3 text-sm font-medium text-black no-underline"
               style={{ background: accent }}
             >
               {p.demo ? t.work.live : t.work.github}
             </a>
             {p.story && (
-              <a href={p.story} className="rounded-full border border-white/25 px-6 py-3 text-sm font-medium text-paper no-underline transition hover:border-acid hover:text-acid">
+              <a href={p.story} className="btn rounded-full border border-white/25 px-6 py-3 text-sm font-medium text-paper no-underline">
                 {t.work.story}
               </a>
             )}
@@ -469,7 +464,7 @@ function Card({ p, i, total }: { p: P; i: number; total: number }) {
                 href={p.code}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-full border border-white/25 px-6 py-3 text-sm font-medium text-paper no-underline transition hover:border-acid hover:text-acid"
+                className="btn rounded-full border border-white/25 px-6 py-3 text-sm font-medium text-paper no-underline"
               >
                 {t.work.code}
               </a>
@@ -515,14 +510,14 @@ export function Projects() {
         {projects.map(
           (p, i) =>
             !p.featured && (
-              <li key={p.title} className="more-card grid rounded-3xl md:max-lg:grid-cols-2 lg:flex lg:flex-col border border-white/10 p-3">
+              <li key={p.title} style={{ ['--dot' as string]: p.accent }} className="lit more-card grid rounded-3xl md:max-lg:grid-cols-2 lg:flex lg:flex-col border border-white/10 p-3">
                 <Visual p={p} />
                 <div className="flex flex-1 flex-col p-3 pt-5">
                 <h4 className="display text-2xl" dir="ltr" style={{ textAlign: 'start', color: p.accent }}>{p.title}</h4>
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-paper/80">{t.work.items[i].plain}</p>
                 <div className="mt-4 flex flex-wrap gap-4 text-sm">
-                  <a href={p.demo} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-acid underline underline-offset-4">{t.work.live}</a>
-                  <a href={p.code} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-paper underline underline-offset-4">{t.work.code}</a>
+                  <a href={p.demo} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center link-dots text-acid underline underline-offset-4">{t.work.live}</a>
+                  <a href={p.code} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center link-dots text-paper underline underline-offset-4">{t.work.code}</a>
                 </div>
                 </div>
               </li>

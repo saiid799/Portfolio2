@@ -64,14 +64,14 @@ export function Cv() {
                 <h2 className="display text-xl sm:text-2xl">{t.cv.hero}</h2>
                 <p className="mt-1 text-sm text-paper/70">{t.cv.intro}</p>
               </div>
-              <button ref={closeBtn} type="button" onClick={close} aria-label={t.cv.close} className="glass flex h-10 w-10 shrink-0 items-center justify-center rounded-full">
+              <button ref={closeBtn} type="button" onClick={close} aria-label={t.cv.close} className="btn glass flex h-10 w-10 shrink-0 items-center justify-center rounded-full">
                 ✕
               </button>
             </div>
             <div className="flex flex-wrap items-center justify-between gap-3 px-4 pb-4 sm:px-5">
               <div role="group" aria-label={t.cv.language} className="flex flex-wrap gap-2">
                 {LANGS.map(([code, name]) => (
-                  <button key={code} type="button" lang={code} aria-pressed={cvLang === code} onClick={() => setCvLang(code)} className={`min-h-11 rounded-full border px-4 text-base font-medium ${cvLang === code ? 'border-acid bg-acid text-ink' : 'border-white/20 text-paper'}`}>
+                  <button key={code} type="button" lang={code} aria-pressed={cvLang === code} onClick={() => setCvLang(code)} className={`min-h-11 rounded-full border px-3 text-sm sm:px-4 sm:text-base font-medium ${cvLang === code ? 'border-acid bg-acid text-ink' : 'btn border-white/20 text-paper'}`}>
                     {name}
                   </button>
                 ))}
@@ -82,15 +82,15 @@ export function Cv() {
               </label>
             </div>
             <div className="min-h-0 flex-1 overflow-y-auto px-4 sm:px-5">
-              <a href={pdf} target="_blank" rel="noopener">
-                <img src={`/cv/preview${tag(cvLang, photo)}.png`} alt="CV — Ali Mahmoud Ali" width={1191} height={1685} className="w-full rounded-xl bg-white" />
+              <a href={pdf} target="_blank" rel="noopener" className="group block">
+                <img src={`/cv/preview${tag(cvLang, photo)}.jpg`} alt="CV — Ali Mahmoud Ali" width={1191} height={1685} className="w-full rounded-xl bg-white transition-transform duration-300 ease-out group-hover:scale-[1.012]" />
               </a>
             </div>
             <div className="flex flex-wrap gap-3 p-4 sm:p-5">
-              <a href={pdf} download className="rounded-full bg-acid px-6 py-3 font-semibold text-ink no-underline">
+              <a href={pdf} download className="btn btn-lime rounded-full bg-acid px-4 py-3 text-center max-sm:flex-1 max-sm:text-sm sm:px-6 font-semibold text-ink no-underline">
                 {t.cv.download} ↓
               </a>
-              <a href={pdf} target="_blank" rel="noopener" className="glass rounded-full px-6 py-3 font-medium text-paper no-underline">
+              <a href={pdf} target="_blank" rel="noopener" className="btn glass rounded-full px-4 py-3 text-center max-sm:flex-1 max-sm:text-sm sm:px-6 font-medium text-paper no-underline">
                 {t.cv.full} ↗
               </a>
             </div>

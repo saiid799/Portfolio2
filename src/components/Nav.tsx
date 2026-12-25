@@ -28,7 +28,7 @@ function SoundToggle() {
         setOn(!on)
         play('right') // silent when just turned off
       }}
-      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/25 text-white/80 hover:text-white"
+      className="btn flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/25 text-white/80"
     >
       <svg aria-hidden viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <path d="M4 9v6h4l5 4V5L8 9z" />
@@ -80,7 +80,7 @@ function TextSize({ className = '' }: { className?: string }) {
     document.documentElement.style.fontSize = SIZES[i] === 100 ? '' : `${SIZES[i]}%`
     localStorage.setItem('fs', String(i))
   }, [i])
-  const btn = 'flex h-8 w-8 items-center justify-center rounded-full font-mono text-white/80 transition-colors hover:text-white disabled:opacity-30'
+  const btn = 'btn flex h-8 w-8 items-center justify-center rounded-full font-mono text-white/80 disabled:opacity-30'
   return (
     <div dir="ltr" className={`items-center rounded-full border border-white/25 p-0.5 ${className}`} role="group" aria-label={t.nav.textSize}>
       <button type="button" className={`${btn} text-[0.6875rem]`} disabled={i === 0} onClick={() => setI(i - 1)} aria-label={`${t.nav.textSize} −`}>
@@ -135,7 +135,7 @@ function Settings() {
   }, [open])
   return (
     <div ref={box} className="relative hidden lg:block">
-      <button type="button" aria-expanded={open} aria-label={evidence[lang].settings.open} onClick={() => setOpen(!open)} className="flex h-10 items-center gap-2 rounded-full border border-white/30 px-3.5 text-sm font-medium transition-colors duration-200 hover:border-white">
+      <button type="button" aria-expanded={open} aria-label={evidence[lang].settings.open} onClick={() => setOpen(!open)} className="btn flex h-10 items-center gap-2 rounded-full border border-white/30 px-3.5 text-sm font-medium">
         <svg aria-hidden viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" /></svg>
         {LANGS.find((l) => l.code === lang)!.native}
       </button>
@@ -195,20 +195,20 @@ export function Nav() {
           {links.map(([l, h]) => (
             <a key={h} href={h} className="group relative font-mono text-[0.6875rem] uppercase tracking-[0.1em] text-white no-underline xl:text-xs xl:tracking-[0.18em]">
               {l}
-              <span className="absolute -bottom-1 left-0 h-px w-full origin-right scale-x-0 bg-acid transition-transform duration-500 group-hover:origin-left group-hover:scale-x-100" />
+              <span className="nav-dots" />
             </a>
           ))}
         </nav>
 
         <div className="flex items-center gap-2 sm:gap-3">
-          <button type="button" onClick={openCv} aria-label={t.cv.open} className="flex h-10 shrink-0 items-center rounded-full border border-acid px-3.5 font-mono text-xs font-semibold text-acid hover:bg-acid hover:text-ink">
+          <button type="button" onClick={openCv} aria-label={t.cv.open} className="btn flex h-10 shrink-0 items-center rounded-full border border-acid px-3.5 font-mono text-xs font-semibold text-acid">
             CV
           </button>
           <Settings />
           <Magnetic strength={0.25}>
             <a
               href="#contact"
-              className="hidden rounded-full border border-white/60 px-4 py-2 font-mono text-xs uppercase tracking-[0.18em] text-white no-underline transition hover:bg-white hover:text-black md:inline-block lg:hidden xl:inline-block"
+              className="btn hidden rounded-full border border-white/60 px-4 py-2 font-mono text-xs uppercase tracking-[0.18em] text-white no-underline md:inline-block lg:hidden xl:inline-block"
             >
               {t.nav.talk}
             </a>
@@ -217,7 +217,7 @@ export function Nav() {
             onClick={() => setOpen((o) => !o)}
             aria-label={open ? t.nav.close : t.nav.menu}
             aria-expanded={open}
-            className="relative flex h-10 w-10 items-center justify-center rounded-full border border-white/50 lg:hidden"
+            className="btn btn-lime relative flex h-10 w-10 items-center justify-center rounded-full border border-white/50 lg:hidden"
           >
             <span className={`absolute h-px w-4 bg-white transition-transform duration-300 ${open ? 'rotate-45' : '-translate-y-1'}`} />
             <span className={`absolute h-px w-4 bg-white transition-transform duration-300 ${open ? '-rotate-45' : 'translate-y-1'}`} />

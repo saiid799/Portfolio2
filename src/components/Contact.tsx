@@ -75,7 +75,7 @@ export function Contact() {
             <a
               href={`mailto:${profile.email}?subject=${encodeURIComponent(t.contact.subject)}`}
               dir="ltr"
-              className="inline-block max-w-full break-all rounded-full bg-acid px-6 py-4 text-base font-medium text-black no-underline sm:px-8 sm:py-5 sm:text-lg"
+              className="btn btn-lime inline-block max-w-full break-all rounded-full bg-acid px-6 py-4 text-base font-medium text-black no-underline sm:px-8 sm:py-5 sm:text-lg"
             >
               {profile.email}
             </a>
@@ -85,18 +85,18 @@ export function Contact() {
               href={wa}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 rounded-full glass px-6 py-4 text-base font-medium text-paper no-underline transition hover:border-[#25D366] [&>svg]:text-[#25D366] sm:px-8 sm:py-5 sm:text-lg"
+              className="btn btn-wa inline-flex items-center gap-3 rounded-full glass px-6 py-4 text-base font-medium text-paper no-underline [&>svg]:text-[#25D366] sm:px-8 sm:py-5 sm:text-lg"
             >
               <WhatsAppIcon className="h-5 w-5" />
               {t.contact.wa}
             </a>
           </Magnetic>
-          <button type="button" onClick={openCv} className="glass h-12 rounded-full px-6 font-medium text-paper transition hover:border-acid hover:text-acid sm:h-14">
+          <button type="button" onClick={openCv} className="btn glass h-12 rounded-full px-6 font-medium text-paper sm:h-14">
             {t.cv.open}
           </button>
           <button
             onClick={copy}
-            className="relative h-12 min-w-36 rounded-full border border-white/25 px-6 font-mono text-xs uppercase tracking-[0.18em] transition hover:border-acid hover:text-acid sm:h-14"
+            className="btn relative h-12 min-w-36 rounded-full border border-white/25 px-6 font-mono text-xs uppercase tracking-[0.18em] sm:h-14"
           >
             <AnimatePresence mode="wait">
               <m.span
@@ -120,7 +120,7 @@ export function Contact() {
               href={h}
               target={h.startsWith('http') ? '_blank' : undefined}
               rel="noopener noreferrer"
-              className="group flex items-center justify-between gap-2 bg-ink/70 p-5 text-paper no-underline transition-colors hover:bg-acid hover:text-black sm:p-8"
+              className="btn btn-wide group flex items-center justify-between gap-2 bg-ink/70 p-5 text-paper no-underline sm:p-8"
             >
               <span className="flex items-center gap-3">
                 <SocialIcon index={i} />
@@ -138,7 +138,7 @@ export function Contact() {
       />
       <footer className="section-pad flex flex-wrap justify-between gap-4 border-t border-white/10 py-6 font-mono text-[0.6875rem] uppercase tracking-[0.18em] text-mute sm:py-8 sm:text-xs">
         <span>© {new Date().getFullYear()} {t.name}</span>
-        <a href="#top" className="text-mute no-underline hover:text-acid">{t.contact.top}</a>
+        <a href="#top" className="link-dots text-mute no-underline">{t.contact.top}</a>
       </footer>
     </section>
   )

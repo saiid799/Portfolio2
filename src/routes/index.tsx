@@ -51,6 +51,19 @@ function App() {
       document.removeEventListener('click', jump, true)
     }
   }, [])
+  // tells the hovered button or card where the pointer is, so its dots start there (.btn and .lit in styles.css)
+  useEffect(() => {
+    const at = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') return
+      for (let el = (e.target as Element).closest<HTMLElement>('.btn, .lit'); el; el = el.parentElement?.closest<HTMLElement>('.btn, .lit') ?? null) {
+        const r = el.getBoundingClientRect()
+        el.style.setProperty('--px', `${Math.round(e.clientX - r.left)}px`)
+        el.style.setProperty('--py', `${Math.round(e.clientY - r.top)}px`)
+      }
+    }
+    document.addEventListener('pointermove', at, { passive: true })
+    return () => document.removeEventListener('pointermove', at)
+  }, [])
   // one listener for the whole page: every button and link gets the same quiet tap and spark
   useEffect(() => {
     const click = (e: MouseEvent) => {

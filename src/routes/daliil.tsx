@@ -110,7 +110,7 @@ function Daliil() {
           <p className="mt-3 text-lg leading-relaxed text-paper/85">{p}</p>
         </section>
       ))}
-      <a href="https://daliil.mahmet5ahmet55.workers.dev/" target="_blank" rel="noopener noreferrer" className="mt-12 inline-block rounded-full bg-acid px-7 py-3.5 font-semibold text-ink no-underline">
+      <a href="https://daliil.mahmet5ahmet55.workers.dev/" target="_blank" rel="noopener noreferrer" className="btn btn-lime mt-12 inline-block rounded-full bg-acid px-7 py-3.5 font-semibold text-ink no-underline">
         {c.try}
       </a>
     </main>

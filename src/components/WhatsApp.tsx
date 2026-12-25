@@ -42,10 +42,10 @@ export function WhatsAppFab() {
           animate={{ scale: 1, opacity: 1 }}
           exit={{ scale: 0.8, opacity: 0 }}
           transition={{ duration: 0.25, ease }}
-          className="group fixed bottom-5 end-5 z-[75] flex items-center gap-3 rounded-full bg-[#25D366] p-3.5 text-black sm:p-4 no-underline shadow-[0_10px_40px_rgba(37,211,102,0.45)] sm:bottom-8 sm:end-8"
+          className="btn btn-paper group fixed bottom-5 end-5 z-[75] flex items-center rounded-full bg-[#25D366] p-3.5 text-black sm:p-4 no-underline shadow-[0_10px_40px_rgba(37,211,102,0.45)] sm:bottom-8 sm:end-8"
         >
           <WhatsAppIcon className="h-6 w-6" />
-          <span className="hidden max-w-0 overflow-hidden whitespace-nowrap font-medium transition-all duration-500 group-hover:max-w-[14rem] group-hover:pe-2 sm:inline">
+          <span className="hidden max-w-0 overflow-hidden whitespace-nowrap font-medium transition-all duration-500 group-hover:max-w-[14rem] group-hover:pe-2 group-hover:ps-3 sm:inline">
             {t.contact.wa}
           </span>
         </m.a>

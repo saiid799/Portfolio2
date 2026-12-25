@@ -55,7 +55,7 @@ export function Play() {
   }
 
   const tone = (value: Pick) => {
-    if (!answered) return 'border-white/15 bg-white/[0.04] hover:border-acid active:scale-[0.98]'
+    if (!answered) return 'lit border-white/15 bg-white/[0.04] active:scale-[0.98]'
     if (value === round.answer) return 'border-acid bg-acid/15'
     if (value === pick) return 'border-[#ff8a7a] bg-[#ff8a7a]/10'
     return 'border-white/10 bg-white/[0.02] opacity-55'
@@ -133,7 +133,7 @@ export function Play() {
                       <strong className={pick === round.answer ? 'text-acid' : 'text-[#ff8a7a]'}>{pick === round.answer ? p.right : p.wrong}</strong>{' '}
                       {p.why[step]}
                     </p>
-                    <button type="button" onClick={next} className="min-h-11 rounded-full bg-acid px-6 py-2.5 font-semibold text-ink active:scale-[0.97]">
+                    <button type="button" onClick={next} className="btn btn-lime min-h-11 rounded-full bg-acid px-6 py-2.5 font-semibold text-ink active:scale-[0.97]">
                       {step === rounds.length - 1 ? p.finish : p.next}
                     </button>
                   </div>
@@ -149,10 +149,10 @@ export function Play() {
               <h3 className="display mt-5 text-2xl sm:text-4xl">{p.doneTitle}</h3>
               <p className="mx-auto mt-4 max-w-md leading-relaxed text-paper/85">{p.doneText}</p>
               <div className="mt-7 flex flex-wrap justify-center gap-3">
-                <a href={projects[0].demo} target="_blank" rel="noopener noreferrer" className="rounded-full bg-acid px-6 py-3 font-semibold text-ink no-underline">
+                <a href={projects[0].demo} target="_blank" rel="noopener noreferrer" className="btn btn-lime rounded-full bg-acid px-6 py-3 font-semibold text-ink no-underline">
                   {p.cta} ↗
                 </a>
-                <button type="button" onClick={restart} className="glass rounded-full px-6 py-3 font-medium">
+                <button type="button" onClick={restart} className="btn glass rounded-full px-6 py-3 font-medium">
                   {p.again}
                 </button>
               </div>

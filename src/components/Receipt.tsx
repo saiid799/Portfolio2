@@ -106,7 +106,7 @@ export function Receipt() {
           <p className="flex min-h-[3.6em] items-start gap-2.5 border-t border-dashed border-ink/35 pt-4 font-semibold">
             {data ? (good ? r.good : r.slow) : r.measuring}
           </p>
-          <button type="button" onClick={run} disabled={!data} className="mt-3 min-h-11 w-full rounded-full bg-ink px-5 font-semibold text-paper disabled:opacity-50">
+          <button type="button" onClick={run} disabled={!data} className="btn mt-3 min-h-11 w-full rounded-full bg-ink px-5 font-semibold text-paper disabled:opacity-50">
             {r.again}
           </button>
         </div>

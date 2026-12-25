@@ -159,7 +159,7 @@ function Scene({ i, active, pinned }: { i: number; active: boolean; pinned: bool
         <button
           type="button"
           onClick={() => setRun((r) => r + 1)}
-          className="absolute bottom-3 end-3 flex min-h-9 items-center gap-1.5 rounded-full border border-white/20 px-3 font-mono text-[0.6875rem] uppercase tracking-wider text-paper/80 transition hover:border-acid hover:text-acid"
+          className="btn absolute bottom-3 end-3 flex min-h-9 items-center gap-1.5 rounded-full border border-white/20 px-3 font-mono text-[0.6875rem] uppercase tracking-wider text-paper/80"
         >
           <span aria-hidden>↻</span> {s.replay}
         </button>

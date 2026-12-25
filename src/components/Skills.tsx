@@ -51,7 +51,7 @@ export function Skills() {
                     aria-expanded={on}
                     aria-controls={`skill-${gi}`}
                     onClick={() => setOpen(on ? -1 : gi)}
-                    className={`skill-row flex w-full items-center gap-4 py-4 text-start sm:py-5 ${on ? 'text-acid' : 'text-paper'}`}
+                    className={`skill-row lit flex w-full items-center gap-4 py-4 text-start sm:py-5 ${on ? 'text-acid' : 'text-paper'}`}
                   >
                     <SkillIcon index={gi} />
                     <span className="flex-1">{t.skills.groups[gi]}</span>

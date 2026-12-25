@@ -14,3 +14,7 @@
 - Dots use only site colours; skin colour always comes untouched from the real photo. Nothing opens a hole in or covers the face.
 - The plain `<img>` stays in the page for search engines, weak devices and browsers without WebGL, and looks finished by itself.
 - Calm mode is a still picture with a "Bring it to life" button.
+
+## Hover and CV
+- Hover speaks the portrait's language: `.btn` fills with dots that grow from the pointer until they are the new surface (lime buttons turn blue, the rest turn lime); `.lit` cards show faint dots under the pointer; text links get a dotted lime line. Mouse only; calm mode changes colour at once.
+- CV (`cv/cv.html`, export with `node cv/build.mjs`): night header with the photo melting into dots (a dot check mark in the no-photo version), lime contact ribbon, 685 dots for the 685 test cases, white body for printing. One A4 page, real selectable text.

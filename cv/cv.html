@@ -1,61 +1,74 @@
 <!doctype html>
 <html lang="en" dir="ltr"><head><meta charset="utf-8"><title>Ali Mahmoud Ali — CV</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Instrument+Serif:ital@1&family=Geist:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+/* fonts come from this project (served by cv/build.mjs), so the export never depends on another site */
+@import "/node_modules/@fontsource-variable/inter-tight/index.css";
+@import "/node_modules/@fontsource-variable/geist/index.css";
+@import "/node_modules/@fontsource/instrument-serif/400-italic.css";
+@import "/node_modules/@fontsource/ibm-plex-sans-arabic/arabic-400.css";
+@import "/node_modules/@fontsource/ibm-plex-sans-arabic/arabic-500.css";
+@import "/node_modules/@fontsource/ibm-plex-sans-arabic/arabic-600.css";
+@import "/node_modules/@fontsource/ibm-plex-sans-arabic/arabic-700.css";
 /* One column, large type: easy for any reader and for applicant tracking systems.
+   Same look as the site's first screen: night studio, photo melting into dots, lime ribbon.
    cv.html?lang=en|ar|tr|so[&nophoto] — export every version with `node cv/build.mjs`. */
 @page { size: A4; margin: 0 }
 * { margin:0; padding:0; box-sizing:border-box; -webkit-print-color-adjust:exact; print-color-adjust:exact }
-:root { --ink:#05071a; --paper:#f6f7ff; --acid:#d9ff43; --blue:#2f3ad6; --text:#1c1f38; --soft:#474b6b; --line:#dcdff0;
-  --body:Geist,Arial,sans-serif; --head:'Inter Tight',Geist,Arial,sans-serif; --accent:'Instrument Serif',Georgia,serif }
-:lang(so) body, body:lang(so) { font-size:9.9pt }
-:lang(ar) { --body:'IBM Plex Sans Arabic',Tahoma,sans-serif; --head:var(--body); --accent:var(--body) }
-body { width:210mm; height:297mm; overflow:hidden; display:flex; flex-direction:column; font:10.4pt/1.45 var(--body); color:var(--text); background:#fff }
+:root { --ink:#05071a; --paper:#f6f7ff; --acid:#d9ff43; --blue:#2f3ad6; --text:#1c1f38; --soft:#474b6b; --line:#d9dcf0; --mute:#b4bae0;
+  --body:'Geist Variable',Arial,sans-serif; --head:'Inter Tight Variable','Geist Variable',Arial,sans-serif; --accent:'Instrument Serif',Georgia,serif }
+:lang(ar) { --body:'IBM Plex Sans Arabic','Geist Variable',Tahoma,sans-serif; --head:var(--body); --accent:var(--body) }
+body { width:210mm; height:297mm; overflow:hidden; display:flex; flex-direction:column; font:9.9pt/1.4 var(--body); color:var(--text); background:#fff }
+body:lang(so) { font-size:9.5pt }
+body:lang(ar) { line-height:1.48; font-size:9.8pt }
 a { color:inherit; text-decoration:none }
 b, bdi { unicode-bidi:isolate }
 b { font-weight:600; color:var(--ink) }
 
-header { display:flex; justify-content:space-between; align-items:center; gap:8mm; padding:8mm 13mm; color:var(--paper);
-  background:radial-gradient(90mm 70mm at 85% 0,#2c32b4,transparent),var(--ink) }
-:dir(rtl) header { background:radial-gradient(90mm 70mm at 15% 0,#2c32b4,transparent),var(--ink) }
-h1 { font:800 30pt/1.1 var(--head); letter-spacing:-.025em }
-.role { margin-top:2mm; font:700 13pt var(--head) }
-.tag { margin-top:1mm; font:italic 400 18pt/1.2 var(--accent); color:var(--acid) }
-:lang(ar) h1, :lang(ar) h2 { letter-spacing:0 }
-:lang(ar) .tag { font-style:normal; font-size:14pt }
-.open { display:inline-block; margin-top:3mm; padding:.8mm 3.4mm; border-radius:9mm; background:var(--acid); color:var(--ink); font-weight:600; font-size:9.4pt }
-.photo { flex:none; width:34mm; height:43mm; border-radius:19mm 19mm 4mm 4mm; border:.8mm solid var(--acid); object-fit:cover }
-.nophoto .photo { display:none }
+header { position:relative; flex:none; height:59mm; padding:0 13mm; display:flex; align-items:center; color:var(--paper); background:var(--ink) }
+.art { position:absolute; inset:0; width:100%; height:100% }
+.who { position:relative; max-width:126mm }
+.open { display:inline-flex; align-items:center; gap:2mm; margin-bottom:3.4mm; padding:.9mm 3.6mm; border-radius:9mm; border:.25mm solid #59609c; background:#262d6b; font-weight:500; font-size:9pt }
+.open::before { content:''; width:1.9mm; height:1.9mm; border-radius:50%; background:var(--acid) }
+h1 { font:800 36pt/1.02 var(--head); letter-spacing:-.038em }
+.role { margin-top:2.6mm; font:600 12.4pt/1.3 var(--head); color:#d5d9f5 }
+.tag { margin-top:1mm; font:italic 400 21pt/1.15 var(--accent); color:var(--acid) }
+:lang(ar) h1, :lang(ar) h2, :lang(ar) h3 { letter-spacing:0 }
+:lang(ar) h1 { font-size:32pt; line-height:1.25; font-weight:700 }
+:lang(ar) .tag { font-style:normal; font-weight:700; font-size:15pt; line-height:1.4 }
 
-.contact { display:grid; grid-template-columns:1fr auto; gap:1mm 6mm; padding:3.2mm 13mm; list-style:none; background:var(--acid); color:var(--ink); font-weight:500 }
-.contact span { display:inline-block; min-width:17mm; margin-inline-end:2mm; font-weight:700 }
+.contact { flex:none; display:flex; justify-content:space-between; padding:2.5mm 13mm; list-style:none; background:var(--acid); color:var(--ink); font-weight:600; font-size:9.3pt }
+.contact li { display:flex; gap:1.6mm }
+.contact i { font-style:normal; color:var(--blue) }
 
-main { flex:1; display:flex; flex-direction:column; justify-content:space-between; gap:3mm; padding:5mm 13mm 7mm }
-.summary { font-size:11.2pt }
-.stats { display:grid; grid-template-columns:repeat(4,1fr); border:.3mm solid var(--line); border-radius:3mm }
-.stats div { padding:2.2mm 3.4mm; border-inline-start:.3mm solid var(--line) }
-.stats div:first-child { border:0 }
-.stats strong { display:block; font:800 21pt/1.1 var(--head); color:var(--blue) }
-.stats span { display:block; font-size:8.8pt; line-height:1.3; color:var(--soft) }
+main { flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between; gap:3mm; padding:5mm 13mm 8mm }
+.summary { font-size:11pt }
+.proof { padding:3.2mm 5mm 3mm; border-radius:4.5mm; color:var(--paper); background:linear-gradient(100deg,#0a0e30,#1b2272) }
+:dir(rtl) .proof { background:linear-gradient(-100deg,#0a0e30,#1b2272) }
+.stats { display:grid; grid-template-columns:repeat(4,1fr); gap:5mm }
+.stats strong { display:block; font:800 23pt/1.08 var(--head); letter-spacing:-.03em }
+.stats div:nth-child(2) strong { color:var(--acid) }
+.stats span { display:block; font-size:8.5pt; line-height:1.3; color:#cfd4f3 }
+.cases { display:block; width:100%; margin-top:2.4mm }
+.legend { margin-top:1.4mm; font-size:8.3pt; color:var(--mute) }
 
-h2 { display:flex; align-items:center; gap:3mm; margin-bottom:2.4mm; font:800 13pt var(--head); color:var(--ink) }
-h2::before { content:''; width:3.4mm; height:3.4mm; border-radius:1mm; background:var(--acid); border:.4mm solid var(--ink) }
-h2::after { content:''; flex:1; height:.3mm; background:var(--line) }
-.item { margin-bottom:2.6mm; padding-inline-start:3.6mm; border-inline-start:1.1mm solid var(--c,var(--blue)) }
-.item:last-child { margin-bottom:0 }
+h2 { margin-bottom:1.4mm; font:800 14.5pt/1.1 var(--head); letter-spacing:-.03em; color:var(--ink) }
+h2::after { content:'.'; color:var(--blue) }
+.item { padding:1.45mm 0; border-top:.25mm solid var(--line) }
+.item:last-child { padding-bottom:0 }
 .top { display:flex; justify-content:space-between; align-items:baseline; gap:4mm }
-h3 { font:700 11.4pt var(--head); color:var(--ink) }
-h3 em { font:500 10pt var(--body); color:var(--soft) }
-.link { flex:none; font-size:8.8pt; font-weight:500; color:var(--blue) }
+h3 { font:700 11.8pt/1.3 var(--head); letter-spacing:-.015em; color:var(--ink) }
+h3 em { font:500 10pt var(--body); letter-spacing:0; color:var(--soft) }
+.link { flex:none; font-size:8.8pt; font-weight:600; color:var(--blue) }
 .stack { font-size:8.8pt; color:var(--soft) }
 .two { display:grid; grid-template-columns:1fr 1fr; gap:8mm }
-.skills { display:grid; grid-template-columns:34mm 1fr; gap:.8mm 3mm }
-.skills dt { font-weight:700; color:var(--ink) }
+.skills { display:grid; grid-template-columns:34mm 1fr; gap:.5mm 3mm; padding-top:1.6mm; border-top:.25mm solid var(--line) }
+.skills dt { font-weight:600; color:var(--ink) }
 </style></head><body>
 <script>
 const L = (s) => `<bdi dir="ltr">${s}</bdi>`
 const T = {
   en: {
+    legend: 'The 685 cases, one dot each: blue has a known hole, lime is clean.',
     name: 'Ali Mahmoud Ali', role: 'Computer Engineer · AI & Full-Stack Developer', tag: 'Software that proves it works.', open: 'Open to work',
     c: ['Email', 'Phone', 'GitHub', 'LinkedIn'],
     summary: 'I build <b>AI, security and money tools that show the proof behind every result</b>. I build the whole product: the screen, the server and the data between them.',
@@ -71,6 +84,7 @@ const T = {
     k: ['Programming', 'AI & security', 'Web & data', 'Tools', 'Also'], ai: 'AI agents, MCP servers, Gemini and OpenAI APIs, benchmarks', cnc: 'CNC lathe programming (FANUC 18-T, Doosan Lynx)',
   },
   ar: {
+    legend: 'الحالات الـ685، نقطة لكل حالة: الزرقاء فيها ثغرة معروفة، والليمونية سليمة.',
     name: 'علي محمود علي', role: 'مهندس حاسوب · مطوّر ويب متكامل وذكاء اصطناعي', tag: 'برمجيات تثبت أنها تعمل.', open: 'متاح للعمل',
     c: ['البريد', 'الهاتف', 'GitHub', 'LinkedIn'],
     summary: 'أبني <b>أدوات ذكاء اصطناعي وأمن ومال تعرض الدليل وراء كل نتيجة</b>. أبني المنتج كاملاً: الواجهة والخادم والبيانات بينهما.',
@@ -86,6 +100,7 @@ const T = {
     k: ['البرمجة', 'الذكاء والأمن', 'الويب والبيانات', 'الأدوات', 'وأيضاً'], ai: 'وكلاء ذكاء اصطناعي، خوادم MCP، واجهتا Gemini وOpenAI، معايير تقييم', cnc: 'برمجة مخارط CNC (FANUC 18-T وDoosan Lynx)',
   },
   tr: {
+    legend: '685 vaka, her biri bir nokta: mavide bilinen bir açık var, limon rengi temiz.',
     name: 'Ali Mahmoud Ali', role: 'Bilgisayar Mühendisi · Yapay Zekâ & Full-Stack Geliştirici', tag: 'Çalıştığını kanıtlayan yazılım.', open: 'İş fırsatlarına açık',
     c: ['E-posta', 'Telefon', 'GitHub', 'LinkedIn'],
     summary: '<b>Her sonucun kanıtını gösteren yapay zekâ, güvenlik ve finans araçları</b> geliştiriyorum. Ürünün tamamını yaparım: ekran, sunucu ve aradaki veri.',
@@ -101,6 +116,7 @@ const T = {
     k: ['Programlama', 'YZ & güvenlik', 'Web & veri', 'Araçlar', 'Ayrıca'], ai: 'YZ ajanları, MCP sunucuları, Gemini ve OpenAI API’leri, kıyaslama testleri', cnc: 'CNC torna programlama (FANUC 18-T, Doosan Lynx)',
   },
   so: {
+    legend: '685-ta kiis, dhibic kastaa waa hal kiis: buluuggu wuxuu leeyahay dalool la yaqaan, liinta-midabka ahi waa nadiif.',
     name: 'Ali Mahmoud Ali', role: 'Injineer Kombiyuutar · Horumariye AI iyo Full-Stack', tag: 'Software caddeeya inuu shaqeeyo.', open: 'Shaqo ayaan diyaar u ahay',
     c: ['Iimayl', 'Telefoon', 'GitHub', 'LinkedIn'],
     summary: 'Waxaan dhisaa <b>qalab AI, amni iyo lacag oo muujiya caddaynta natiija kasta</b>. Waxaan dhisaa badeecada oo dhan: shaashadda, server-ka iyo xogta u dhexeysa.',
@@ -121,7 +137,7 @@ const lang = T[q.get('lang')] ? q.get('lang') : 'en'
 const t = T[lang]
 document.documentElement.lang = lang
 document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr'
-if (q.has('nophoto')) document.body.classList.add('nophoto')
+const photo = !q.has('nophoto')
 
 const GH = 'github.com/saiid799'
 const contacts = [
@@ -139,15 +155,23 @@ const projects = [
 const apps = { Savor: 'savor-app', 'Speech Spark': 'speech-spark', BodyFlow: 'bodyflow-planner' }
 const linkApps = (s) => s.replace(/<b>(Savor|Speech Spark|BodyFlow)<\/b>/g, (_, n) => `<a href="https://${apps[n]}.vercel.app/"><b>${L(n + ' ↗')}</b></a>`)
 
+// 685 dots, one per test case: 446 with a known hole (blue), 239 clean (lime), as on the site
+const COLS = 137
+const cases = Array.from({ length: 685 }, (_, i) => `<circle cx="${(i % COLS) + 0.5}" cy="${Math.floor(i / COLS) + 0.5}" r=".34" fill="${(i * 239) % 685 < 239 ? '#d9ff43' : '#8791ff'}"/>`).join('')
+
 document.body.insertAdjacentHTML('beforeend', `
 <header>
-  <div><h1>${t.name}</h1><p class="role">${t.role}</p><p class="tag">${t.tag}</p><p class="open">${t.open}</p></div>
-  <img class="photo" src="../public/images/portrait.webp" alt="">
+  <img class="art" alt="">
+  <div class="who"><p class="open">${t.open}</p><h1>${t.name}</h1><p class="role">${t.role}</p><p class="tag">${t.tag}</p></div>
 </header>
-<ul class="contact">${contacts.map(([href, text], i) => `<li><span>${t.c[i]}</span><a href="${href}">${L(text)}</a></li>`).join('')}</ul>
+<ul class="contact">${contacts.map(([href, text], i) => `<li>${i ? '<i aria-hidden="true">✦</i>' : ''}<a href="${href}" title="${t.c[i]}">${L(text)}</a></li>`).join('')}</ul>
 <main>
   <p class="summary">${t.summary}</p>
-  <div class="stats">${['685', '0', '4', '4'].map((n, i) => `<div><strong>${n}</strong><span>${t.stats[i]}</span></div>`).join('')}</div>
+  <div class="proof">
+    <div class="stats">${['685', '0', '4', '4'].map((n, i) => `<div><strong>${n}</strong><span>${t.stats[i]}</span></div>`).join('')}</div>
+    <svg class="cases" viewBox="0 0 ${COLS} 5" aria-hidden="true">${cases}</svg>
+    <p class="legend">${t.legend}</p>
+  </div>
   <section><h2>${t.h[0]}</h2>${projects.map(([name, color, url, label, stack], i) => `
     <div class="item" style="--c:${color}">
       <div class="top"><h3>${name ? `${L(name)} <em>— ${t.p[i][0]}</em>` : t.p[i][0]}</h3>${url ? `<a class="link" href="${url}">${L(label + ' ↗')}</a>` : ''}</div>
@@ -166,5 +190,92 @@ document.body.insertAdjacentHTML('beforeend', `
     t.cnc,
   ].map((v, i) => `<dt>${t.k[i]}</dt><dd>${v}</dd>`).join('')}</dl></section>
 </main>`)
+
+/**
+ * The header picture, painted once at 300 dpi and flattened to one JPEG so the PDF stays small.
+ * With photo: the portrait melts into a halftone of growing dots (same edge as shape() in portrait3d.ts).
+ * Without: the dots build the site's check mark.
+ */
+const smooth = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x) }
+async function paintHeader() {
+  const MM = 300 / 25.4
+  const W = Math.round(210 * MM), H = Math.round(59 * MM)
+  const canvas = Object.assign(document.createElement('canvas'), { width: W, height: H })
+  const c = canvas.getContext('2d')
+  const rtl = lang === 'ar'
+  const side = (x) => (rtl ? 210 - x : x) * MM
+  c.fillStyle = '#05071a'
+  c.fillRect(0, 0, W, H)
+  const glow = (x, y, r, color) => {
+    const g = c.createRadialGradient(side(x), y * MM, 0, side(x), y * MM, r * MM)
+    g.addColorStop(0, color)
+    g.addColorStop(1, 'rgba(5,7,26,0)')
+    c.fillStyle = g
+    c.fillRect(0, 0, W, H)
+  }
+  glow(168, 34, 78, 'rgba(56,66,232,.75)')
+  glow(210, 66, 70, 'rgba(68,82,255,.45)')
+  glow(0, 66, 70, 'rgba(24,36,120,.6)')
+
+  let seed = 7
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647
+  const dot = (x, y, r, color, a = 1) => {
+    c.globalAlpha = a
+    c.fillStyle = color
+    c.beginPath()
+    c.arc(x, y, r * MM, 0, 7)
+    c.fill()
+    c.globalAlpha = 1
+  }
+  // photo box in mm, measured from the start side
+  const box = { x: 134, y: -1.5, w: 64, h: 80 }
+  // stray dots: many near the subject, few far away, none behind the text
+  for (let i = 0; i < 1500; i++) {
+    const a = rnd() * 6.283, far = photo ? 0.36 + rnd() ** 1.7 * 0.62 : rnd() * 0.98
+    const x = box.x + box.w * (0.5 + Math.cos(a) * far), y = box.y + box.h * (0.43 + Math.sin(a) * far)
+    if (x < 118 || x > 212) continue
+    const lime = rnd() > 0.88
+    dot(side(x), y * MM, 0.16 + rnd() * 0.3, lime ? '#d9ff43' : '#8f9aff', (0.25 + rnd() * 0.6) * (1 - smooth(0.55, 0.98, far)) * smooth(118, 132, x))
+  }
+  if (photo) {
+    const img = new Image()
+    img.src = '/public/images/portrait.webp'
+    await img.decode()
+    const cut = Object.assign(document.createElement('canvas'), { width: W, height: H })
+    const k = cut.getContext('2d')
+    const step = 0.62
+    for (let y = 0; y < box.h; y += step)
+      for (let x = 0; x < box.w; x += step) {
+        const u = (x + step / 2) / box.w, v = (y + step / 2) / box.h
+        const cover = 1 - smooth(0.62, 1, Math.hypot((u - 0.5) / 0.5, (v - 0.47) / 0.52))
+        if (cover < 0.03) continue
+        const px = (rtl ? 210 - box.x - box.w + x : box.x + x) * MM, py = (box.y + y) * MM
+        k.beginPath()
+        if (cover > 0.97) k.rect(px - 0.6, py - 0.6, step * MM + 1.2, step * MM + 1.2)
+        else k.arc(px + (step * MM) / 2, py + (step * MM) / 2, cover * step * 0.74 * MM, 0, 7)
+        k.fill()
+      }
+    k.globalCompositeOperation = 'source-in'
+    const s = Math.max(box.w / img.width, box.h / img.height)
+    k.imageSmoothingQuality = 'high'
+    k.drawImage(img, (rtl ? 210 - box.x - box.w : box.x) * MM + ((box.w - img.width * s) / 2) * MM, box.y * MM, img.width * s * MM, img.height * s * MM)
+    c.drawImage(cut, 0, 0)
+  } else {
+    // distance to the two strokes of the check mark
+    const seg = (x, y, x1, y1, x2, y2) => {
+      const t = Math.min(1, Math.max(0, ((x - x1) * (x2 - x1) + (y - y1) * (y2 - y1)) / ((x2 - x1) ** 2 + (y2 - y1) ** 2)))
+      return Math.hypot(x - x1 - t * (x2 - x1), y - y1 - t * (y2 - y1))
+    }
+    for (let y = 6; y < 54; y += 1.15)
+      for (let x = 0; x < 62; x += 1.15) {
+        const d = Math.min(seg(x, y, 12, 31, 24, 43), seg(x, y, 24, 43, 50, 14))
+        if (d < 4) dot((rtl ? 12 + x : 136 + x) * MM, y * MM, 0.47, '#d9ff43', 1)
+      }
+  }
+  const art = document.querySelector('.art')
+  art.src = canvas.toDataURL('image/jpeg', 0.9)
+  await art.decode()
+}
+window.ready = Promise.all([paintHeader(), document.fonts.ready])
 </script>
 </body></html>

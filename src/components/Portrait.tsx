@@ -30,7 +30,7 @@ export function Portrait() {
         {/* phones: the greeting drops the job title, so the caption carries it */}
         <span className="mt-0.5 block text-xs text-paper/85 sm:hidden">{t.role}</span>
         {calm && (
-          <button type="button" onClick={() => setMotion(true)} className="mt-1 inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-acid">
+          <button type="button" onClick={() => setMotion(true)} className="mt-1 inline-flex min-h-10 items-center gap-2 link-dots text-sm font-semibold text-acid">
             <span aria-hidden>▶</span>
             {evidence[lang].settings.play}
           </button>
