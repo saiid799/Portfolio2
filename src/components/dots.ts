@@ -416,7 +416,7 @@ export function startDots({ canvas, stage, scene, calm, lite, photo, onStep }: O
     if (!photo || !painter.gl) return
     await photo.decode().catch(() => {})
     if (stopped || !photo.naturalWidth) return
-    portrait = createPortrait(painter.gl, photo, lite ? 7000 : 17000, shapes[0])
+    portrait = createPortrait(painter.gl, photo, lite ? 3500 : 17000, shapes[0])
     if (!portrait) return
     measure()
     // the photo is already on screen (slow network) or the hero has passed: no arrival, just take its place

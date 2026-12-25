@@ -9,7 +9,7 @@
 - Signature: evidence is visible. Try: each bill shows name / amount / note agreeing or not. Numbers are drawn one dot per unit.
 
 ## Living portrait (hero)
-- No frame: the photo melts into the night. `portrait3d.ts` draws it with 17,000 dots (7,000 on phones) in the shared canvas.
+- No frame: the photo melts into the night. `portrait3d.ts` draws it with 17,000 dots (3,500 on phones) in the shared canvas.
 - Story: dots draw the face → a lime scan line turns them into the real photo → scrolling breaks it into dots that become "500".
 - Dots use only site colours; skin colour always comes untouched from the real photo. Nothing opens a hole in or covers the face.
 - The plain `<img>` stays in the page for search engines, weak devices and browsers without WebGL, and looks finished by itself.
